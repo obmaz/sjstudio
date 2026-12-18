@@ -53,15 +53,15 @@
     .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
     .card h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
     .card p{font-size:13px;color:var(--muted);margin:0}
-    .gallery{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
-    .gallery img{height:320px;width:auto;border-radius:10px;border:1px solid var(--line);scroll-snap-align:start;flex-shrink:0}
+    .gallery{display:flex;gap:14px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+    .gallery img{height:520px;width:auto;border-radius:12px;border:1px solid var(--line);scroll-snap-align:start;flex-shrink:0}
     .coming{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:56px 24px;text-align:center}
     .coming h2{margin:0 0 8px;font-size:22px}
     .coming p{margin:0;font-size:14px;color:var(--muted)}
     footer{border-top:1px solid var(--line);background:#08101a;padding:24px 0;font-size:13px;color:var(--soft)}
     .foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     .foot-links{display:flex;flex-wrap:wrap;gap:16px}
-    @media(max-width:600px){.hero-title{font-size:22px}.hero-icon{width:58px;height:58px}.gallery img{height:260px}}
+    @media(max-width:600px){.hero-title{font-size:22px}.hero-icon{width:58px;height:58px}.gallery img{height:420px}}
   </style>
 </head>
 <body>
@@ -104,7 +104,6 @@ var GAMES = [
     name: '1945 Area26',
     icon: './area26/assets/icon.png',
     assetDir: './area26/assets',
-    privacyUrl: './area26/privacy.html',
     playUrl: 'https://play.google.com/store/apps/details?id=com.sjstudio.area26',
     screenshotCount: 8,
     i18n: {
@@ -168,10 +167,10 @@ var GAMES = [
 ];
 
 var UI = {
-  ko: { sub: 'GAMES', privacyBtn: '개인정보처리방침', playBtn: 'Google Play', playSoon: 'Google Play 준비 중', features: '주요 특징', shots: '스크린샷' },
-  en: { sub: 'GAMES', privacyBtn: 'Privacy Policy', playBtn: 'Google Play', playSoon: 'Coming to Google Play', features: 'Key Features', shots: 'Screenshots' },
-  ja: { sub: 'GAMES', privacyBtn: 'プライバシーポリシー', playBtn: 'Google Play', playSoon: 'Google Play 準備中', features: '主な特徴', shots: 'スクリーンショット' },
-  es: { sub: 'GAMES', privacyBtn: 'Política de Privacidad', playBtn: 'Google Play', playSoon: 'Próximamente en Google Play', features: 'Características', shots: 'Capturas' }
+  ko: { sub: 'GAMES', playBtn: 'Google Play', playSoon: 'Google Play 준비 중', features: '주요 특징', shots: '스크린샷' },
+  en: { sub: 'GAMES', playBtn: 'Google Play', playSoon: 'Coming to Google Play', features: 'Key Features', shots: 'Screenshots' },
+  ja: { sub: 'GAMES', playBtn: 'Google Play', playSoon: 'Google Play 準備中', features: '主な特徴', shots: 'スクリーンショット' },
+  es: { sub: 'GAMES', playBtn: 'Google Play', playSoon: 'Próximamente en Google Play', features: 'Características', shots: 'Capturas' }
 };
 
 var SUPPORTED = ['ko', 'en', 'ja', 'es'];
@@ -226,7 +225,6 @@ function render() {
   var ui = UI[state.lang];
   document.documentElement.lang = state.lang;
   document.getElementById('studio-sub').textContent = ui.sub;
-  var privacyLang = state.lang === 'ko' ? 'ko' : 'en';
   document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
     btn.setAttribute('aria-pressed', btn.getAttribute('data-set-lang') === state.lang ? 'true' : 'false');
   });
@@ -245,8 +243,6 @@ function render() {
   var playEl = game.playUrl
     ? '<a class="btn btn-primary" href="' + esc(game.playUrl) + '" target="_blank" rel="noopener">' + esc(ui.playBtn) + '</a>'
     : '<span class="btn btn-disabled">' + esc(ui.playSoon) + '</span>';
-  var privacyCls = game.playUrl ? 'btn' : 'btn btn-primary';
-  var privacyHref = game.privacyUrl + '?lang=' + privacyLang;
   var bannerSrc = game.assetDir + '/' + state.lang + '/feature.jpg';
   var screenshots = [];
   for (var si = 1; si <= game.screenshotCount; si++) {
@@ -266,7 +262,6 @@ function render() {
         '</div>' +
         '<div class="actions">' +
           playEl +
-          '<a class="' + privacyCls + '" href="' + esc(privacyHref) + '">' + esc(ui.privacyBtn) + '</a>' +
         '</div>' +
       '</div>' +
     '</section>' +
