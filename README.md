@@ -1,10 +1,10 @@
 # SJ Studio — Games & Privacy Policies
-SJ Studio 게임 홍보 마이크로 사이트 및 앱별 개인정보처리방침 전용 공개 저장소입니다. (GitHub Pages: `https://obmaz.github.io/sjstudio_privacy/`)
+SJ Studio 게임 홍보 마이크로 사이트 및 앱별 개인정보처리방침 전용 공개 저장소입니다. (GitHub Pages: `https://obmaz.github.io/sjstudio/`)
 
 ## 주요 주소
-- 마이크로 사이트: `https://obmaz.github.io/sjstudio_privacy/`
-- 개인정보처리방침 목록: `https://obmaz.github.io/sjstudio_privacy/privacy/`
-- 1945 Area26 개인정보처리방침 (딥링크): `https://obmaz.github.io/sjstudio_privacy/privacy/area26.html` (`?lang=ko|en|ja|es` 지원)
+- 마이크로 사이트: `https://obmaz.github.io/sjstudio/`
+- 개인정보처리방침 목록: `https://obmaz.github.io/sjstudio/privacy/`
+- 1945 Area26 개인정보처리방침 (딥링크): `https://obmaz.github.io/sjstudio/privacy/area26.html` (`?lang=ko|en|ja|es` 지원)
 
 ## 새 게임 추가 방법
 - `assets/<slug>/`에 아이콘(`icon.png`), 배너(`feature.jpg`), 스크린샷을 추가합니다.
