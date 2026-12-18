@@ -145,7 +145,7 @@
   <hr>
   <footer>
     <span>© 2026 SJ Studio</span>
-    <a href="../privacy/?lang=en" id="all-policies">All Privacy Policies</a>
+    <a href="mailto:commuzip@gmail.com">commuzip@gmail.com</a>
   </footer>
 </main>
 <script>
@@ -153,10 +153,6 @@
   var TITLES = {
     en: '1945 Area26 — Privacy Policy',
     ko: '1945 Area26 — 개인정보처리방침'
-  };
-  var ALL = {
-    en: 'All Privacy Policies',
-    ko: '전체 앱 개인정보처리방침'
   };
   function detectLang() {
     var q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
@@ -167,8 +163,6 @@
     document.title = TITLES[lang];
     document.getElementById('back-link').textContent = '← SJ Studio · 1945 Area26';
     document.getElementById('back-link').href = '../?game=area26&lang=' + lang;
-    document.getElementById('all-policies').textContent = ALL[lang];
-    document.getElementById('all-policies').href = '../privacy/?lang=' + lang;
     document.querySelectorAll('.policy-section').forEach(function (el) {
       el.hidden = el.getAttribute('data-lang') !== lang;
     });

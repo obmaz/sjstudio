@@ -95,7 +95,6 @@
   <div class="wrap foot-row">
     <span>© 2026 SJ Studio</span>
     <div class="foot-links">
-      <a href="./privacy/" id="foot-privacy">개인정보처리방침</a>
       <a href="mailto:commuzip@gmail.com">commuzip@gmail.com</a>
     </div>
   </div>
@@ -210,10 +209,10 @@ var GAMES = [
 ];
 
 var UI = {
-  ko: { sub: 'GAMES & PRIVACY', privacyBtn: '개인정보처리방침', playBtn: 'Google Play', playSoon: 'Google Play 준비 중', features: '주요 특징', shots: '스크린샷', info: '앱 정보', footPrivacy: '전체 개인정보처리방침' },
-  en: { sub: 'GAMES & PRIVACY', privacyBtn: 'Privacy Policy', playBtn: 'Google Play', playSoon: 'Coming to Google Play', features: 'Key Features', shots: 'Screenshots', info: 'App Info', footPrivacy: 'All Privacy Policies' },
-  ja: { sub: 'GAMES & PRIVACY', privacyBtn: 'プライバシーポリシー', playBtn: 'Google Play', playSoon: 'Google Play 準備中', features: '主な特徴', shots: 'スクリーンショット', info: 'アプリ情報', footPrivacy: '全プライバシーポリシー' },
-  es: { sub: 'GAMES & PRIVACY', privacyBtn: 'Política de Privacidad', playBtn: 'Google Play', playSoon: 'Próximamente en Google Play', features: 'Características', shots: 'Capturas', info: 'Información', footPrivacy: 'Todas las políticas' }
+  ko: { sub: 'GAMES & PRIVACY', privacyBtn: '개인정보처리방침', playBtn: 'Google Play', playSoon: 'Google Play 준비 중', features: '주요 특징', shots: '스크린샷', info: '앱 정보' },
+  en: { sub: 'GAMES & PRIVACY', privacyBtn: 'Privacy Policy', playBtn: 'Google Play', playSoon: 'Coming to Google Play', features: 'Key Features', shots: 'Screenshots', info: 'App Info' },
+  ja: { sub: 'GAMES & PRIVACY', privacyBtn: 'プライバシーポリシー', playBtn: 'Google Play', playSoon: 'Google Play 準備中', features: '主な特徴', shots: 'スクリーンショット', info: 'アプリ情報' },
+  es: { sub: 'GAMES & PRIVACY', privacyBtn: 'Política de Privacidad', playBtn: 'Google Play', playSoon: 'Próximamente en Google Play', features: 'Características', shots: 'Capturas', info: 'Información' }
 };
 
 var SUPPORTED = ['ko', 'en', 'ja', 'es'];
@@ -268,9 +267,7 @@ function render() {
   var ui = UI[state.lang];
   document.documentElement.lang = state.lang;
   document.getElementById('studio-sub').textContent = ui.sub;
-  document.getElementById('foot-privacy').textContent = ui.footPrivacy;
   var privacyLang = state.lang === 'ko' ? 'ko' : 'en';
-  document.getElementById('foot-privacy').href = './privacy/?lang=' + privacyLang;
   document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
     btn.setAttribute('aria-pressed', btn.getAttribute('data-set-lang') === state.lang ? 'true' : 'false');
   });
