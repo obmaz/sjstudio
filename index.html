@@ -269,7 +269,8 @@ function render() {
   document.documentElement.lang = state.lang;
   document.getElementById('studio-sub').textContent = ui.sub;
   document.getElementById('foot-privacy').textContent = ui.footPrivacy;
-  document.getElementById('foot-privacy').href = './privacy/?lang=' + state.lang;
+  var privacyLang = state.lang === 'ko' ? 'ko' : 'en';
+  document.getElementById('foot-privacy').href = './privacy/?lang=' + privacyLang;
   document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
     btn.setAttribute('aria-pressed', btn.getAttribute('data-set-lang') === state.lang ? 'true' : 'false');
   });
@@ -289,7 +290,7 @@ function render() {
     ? '<a class="btn btn-primary" href="' + esc(game.playUrl) + '" target="_blank" rel="noopener">' + esc(ui.playBtn) + '</a>'
     : '<span class="btn btn-disabled">' + esc(ui.playSoon) + '</span>';
   var privacyCls = game.playUrl ? 'btn' : 'btn btn-primary';
-  var privacyHref = game.privacyUrl + '?lang=' + state.lang;
+  var privacyHref = game.privacyUrl + '?lang=' + privacyLang;
   root.innerHTML =
     '<section class="hero">' +
       '<img class="hero-banner" src="' + esc(game.banner) + '" alt="' + esc(game.name) + '">' +

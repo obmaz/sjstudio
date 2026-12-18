@@ -1,18 +1,23 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0d1c2e">
   <link rel="icon" type="image/png" href="../area26/assets/icon.png">
-  <title>SJ Studio — 개인정보처리방침 / Privacy Policies</title>
+  <title>SJ Studio — Privacy Policies</title>
   <style>
     :root{--brand:#133252;--text:#141d26;--muted:#425161;--soft:#6b7a8a;--line:#dde4ec;--bg:#f2f5f8;--card:#ffffff}
     *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR","Hiragino Sans","Meiryo",sans-serif;line-height:1.6}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.6}
     main{max-width:720px;margin:0 auto;padding:36px 20px 64px}
     a{color:inherit;text-decoration:none;outline:none}
-    .back{display:inline-block;margin-bottom:20px;font-size:14px;font-weight:600;color:var(--brand)}
+    button{font:inherit;cursor:pointer;outline:none}
+    .topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+    .back{font-size:14px;font-weight:600;color:var(--brand)}
+    .langs{display:flex;flex-wrap:wrap;gap:6px}
+    .lang-btn{padding:6px 11px;font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:6px;background:#f7f9fb;color:var(--muted)}
+    .lang-btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
     h1{font-size:26px;margin:0 0 6px}
     .sub{font-size:14px;color:var(--muted);margin:0 0 24px}
     .list{display:grid;gap:12px}
@@ -27,22 +32,66 @@
 </head>
 <body>
 <main>
-  <a class="back" href="../">← SJ Studio</a>
-  <h1>개인정보처리방침 · Privacy Policies</h1>
-  <p class="sub">SJ Studio에서 출시한 각 앱의 개인정보처리방침입니다.</p>
+  <div class="topbar">
+    <a class="back" href="../" id="back-link">← SJ Studio</a>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">English</button>
+      <button type="button" class="lang-btn" data-set-lang="ko" aria-pressed="false">한국어</button>
+    </div>
+  </div>
+  <h1 id="page-title">Privacy Policies</h1>
+  <p class="sub" id="page-sub">Privacy policies for apps published by SJ Studio.</p>
   <div class="list">
-    <a class="item" href="../area26/privacy.html">
+    <a class="item" href="../area26/privacy.html?lang=en" data-policy-link="../area26/privacy.html">
       <div class="item-left">
         <img src="../area26/assets/icon.png" alt="1945 Area26" width="48" height="48">
         <div>
           <div class="item-title">1945 Area26</div>
-          <div class="item-meta">SJ Studio · KO / EN / JA / ES</div>
+          <div class="item-meta">SJ Studio · EN / KO</div>
         </div>
       </div>
-      <span class="arrow">열기 →</span>
+      <span class="arrow" data-open-label>Open →</span>
     </a>
   </div>
   <footer>© 2026 SJ Studio · <a href="mailto:commuzip@gmail.com">commuzip@gmail.com</a></footer>
 </main>
+<script>
+(function () {
+  var COPY = {
+    en: { doc: 'SJ Studio — Privacy Policies', title: 'Privacy Policies', sub: 'Privacy policies for apps published by SJ Studio.', open: 'Open →' },
+    ko: { doc: 'SJ Studio — 개인정보처리방침', title: '개인정보처리방침', sub: 'SJ Studio에서 출시한 각 앱의 개인정보처리방침입니다.', open: '열기 →' }
+  };
+  function detectLang() {
+    var q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+    return q === 'ko' ? 'ko' : 'en';
+  }
+  function apply(lang, pushUrl) {
+    var c = COPY[lang];
+    document.documentElement.lang = lang;
+    document.title = c.doc;
+    document.getElementById('page-title').textContent = c.title;
+    document.getElementById('page-sub').textContent = c.sub;
+    document.getElementById('back-link').href = '../?lang=' + lang;
+    document.querySelectorAll('[data-policy-link]').forEach(function (a) {
+      a.href = a.getAttribute('data-policy-link') + '?lang=' + lang;
+    });
+    document.querySelectorAll('[data-open-label]').forEach(function (el) {
+      el.textContent = c.open;
+    });
+    document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-set-lang') === lang ? 'true' : 'false');
+    });
+    if (pushUrl && history.replaceState) {
+      var u = new URL(location.href);
+      u.searchParams.set('lang', lang);
+      history.replaceState(null, '', u.toString());
+    }
+  }
+  document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
+    btn.addEventListener('click', function () { apply(btn.getAttribute('data-set-lang'), true); });
+  });
+  apply(detectLang(), false);
+})();
+</script>
 </body>
 </html>
