@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0d1c2e">
-  <link rel="icon" type="image/png" href="../assets/area26/icon.png">
-  <link rel="apple-touch-icon" href="../assets/area26/icon.png">
+  <link rel="icon" type="image/png" href="./assets/icon.png">
+  <link rel="apple-touch-icon" href="./assets/icon.png">
   <meta name="description" content="1945 Area26 Privacy Policy / 개인정보처리방침 / プライバシーポリシー / Política de Privacidad">
   <title>1945 Area26 — 개인정보처리방침 / Privacy Policy</title>
   <style>
@@ -53,7 +53,7 @@
   <!-- KO -->
   <section class="policy-section" data-lang="ko" lang="ko">
     <div class="app-head">
-      <img src="../assets/area26/icon.png" alt="1945 Area26 아이콘" width="52" height="52">
+      <img src="./assets/icon.png" alt="1945 Area26 아이콘" width="52" height="52">
       <div>
         <h1>1945 Area26 개인정보처리방침</h1>
         <div class="app-meta">SJ Studio</div>
@@ -100,7 +100,7 @@
   <!-- EN -->
   <section class="policy-section" data-lang="en" lang="en" hidden>
     <div class="app-head">
-      <img src="../assets/area26/icon.png" alt="1945 Area26 icon" width="52" height="52">
+      <img src="./assets/icon.png" alt="1945 Area26 icon" width="52" height="52">
       <div>
         <h1>1945 Area26 Privacy Policy</h1>
         <div class="app-meta">SJ Studio</div>
@@ -147,7 +147,7 @@
   <!-- JA -->
   <section class="policy-section" data-lang="ja" lang="ja" hidden>
     <div class="app-head">
-      <img src="../assets/area26/icon.png" alt="1945 Area26 アイコン" width="52" height="52">
+      <img src="./assets/icon.png" alt="1945 Area26 アイコン" width="52" height="52">
       <div>
         <h1>1945 Area26 プライバシーポリシー</h1>
         <div class="app-meta">SJ Studio</div>
@@ -194,7 +194,7 @@
   <!-- ES -->
   <section class="policy-section" data-lang="es" lang="es" hidden>
     <div class="app-head">
-      <img src="../assets/area26/icon.png" alt="Icono de 1945 Area26" width="52" height="52">
+      <img src="./assets/icon.png" alt="Icono de 1945 Area26" width="52" height="52">
       <div>
         <h1>Política de Privacidad — 1945 Area26</h1>
         <div class="app-meta">SJ Studio</div>
@@ -241,7 +241,7 @@
   <hr>
   <footer>
     <span>© 2026 SJ Studio</span>
-    <a href="./" id="all-policies">모든 개인정보처리방침</a>
+    <a href="../privacy/" id="all-policies">모든 개인정보처리방침</a>
   </footer>
 </main>
 <script>
@@ -277,7 +277,7 @@
     document.getElementById('back-link').textContent = BACK[lang];
     document.getElementById('back-link').href = '../?game=area26&lang=' + lang;
     document.getElementById('all-policies').textContent = ALL[lang];
-    document.getElementById('all-policies').href = './?lang=' + lang;
+    document.getElementById('all-policies').href = '../privacy/?lang=' + lang;
     document.querySelectorAll('.policy-section').forEach(function (el) {
       el.hidden = el.getAttribute('data-lang') !== lang;
     });
