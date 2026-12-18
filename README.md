@@ -4,6 +4,7 @@ SJ Studio 게임 홍보 마이크로 사이트 및 앱별 개인정보처리방�
 ## 주요 주소
 - 마이크로 사이트: `https://obmaz.github.io/sjstudio/`
 - 1945 Area26 개인정보처리방침 (딥링크): `https://obmaz.github.io/sjstudio/area26/privacy.html` (`?lang=en|ko` 지원, 기본 `en`)
+- Overrun '26 개인정보처리방침 (딥링크): `https://obmaz.github.io/sjstudio/overrun26/privacy.html` (`?lang=en|ko` 지원, 기본 `en`)
 
 ## 폴더 구조 (앱별)
 - `<slug>/assets/`: 공용 아이콘(`icon.png`) 및 언어별 하위 폴더(`<lang>/feature.jpg`, `<lang>/shot_01.jpg`~`shot_08.jpg`)

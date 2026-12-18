@@ -152,6 +152,58 @@ var GAMES = [
     }
   },
   {
+    id: 'overrun26',
+    status: 'released',
+    name: "Overrun '26",
+    icon: './overrun26/assets/icon.png',
+    assetDir: './overrun26/assets',
+    assetLangs: ['en', 'ko'],
+    playUrl: 'https://play.google.com/store/apps/details?id=com.sjstudio.overrun26',
+    screenshotCount: 8,
+    i18n: {
+      ko: {
+        tagline: '해변에서 화산까지, 손맛 살아 있는 3D 아케이드 레이싱',
+        lead: '매 갈림길마다 경로를 고르는 분기형 타임어택 투어와 5개의 개성 넘치는 서킷을 8종의 가상 스포츠 머신으로 질주하세요. 광고와 인앱 결제 없이 모든 차량과 부품을 RP로 해금할 수 있습니다.',
+        features: [
+          ['분기형 투어 · 16개 경로', '5구간 15개 지역을 거쳐 5개 목적지에 도달하는 ~21km 대장정. 투어 여권을 채워 전용 도색과 번호판을 해금하세요.'],
+          ['5개 서킷 · 날씨 & 시간대', '알파인 레이크, 16대 롤링 스타트의 선코스트 스피드웨이, 미드나이트 하버, 애저 리비에라, 스칼렛 고지까지.'],
+          ['8종 차량 & 튜닝샵', '고유 니트로를 지닌 8대 머신과 10종 도장·휠·윙·리버리·이펙트·툰 셰이딩. 완주 RP는 소모 없이 누적됩니다.'],
+          ['3종 시점 & 가로·세로 전환', '쿼터뷰·아케이드·후드 시점과 FOV 조절, 모바일 가로·세로 즉시 전환, 터치·게임패드·키보드와 고스트 기록 지원.']
+        ]
+      },
+      en: {
+        tagline: 'Responsive 3D arcade racing from sunny beaches to volcanic sunsets',
+        lead: 'Tear through a branching five-stage time-attack Tour and five distinct circuits in eight fictional sports machines. Zero ads and zero in-app purchases — unlock every car and tuning part with earned RP.',
+        features: [
+          ['Branching Tour · 16 Routes', 'Cross 5 stages and 15 regions toward 5 destinations (~21 km). Stamp your Tour Passport to unlock paints and license plates.'],
+          ['5 Circuits · Time & Weather', 'Race Alpine Lake, 16-car rolling-start Suncoast Speedway, Midnight Harbor, Azure Riviera, and Scarlet Gorge.'],
+          ['8 Cars & Tuning Shop', 'Eight machines with distinct nitro systems plus paints, wheels, wings, liveries, FX, and toon shading — RP is never spent.'],
+          ['3 Views & Instant Rotation', 'Quarter, Arcade, and Hood cameras with per-view FOV, instant mobile landscape/portrait flip, touch, gamepad, and keyboard.']
+        ]
+      },
+      ja: {
+        tagline: '海辺から火山まで駆け抜ける3Dアーケードレーシング',
+        lead: '分岐する5区間のタイムアタックツアーと5つのサーキットを、8台のオリジナルマシンで疾走。広告・アプリ内課金なしで、全車両とチューニングパーツをRPで解放できます。',
+        features: [
+          ['分岐ツアー · 全16ルート', '5区間・15地域を経て5つの目的地を目指す約21kmの旅。パスポートを埋めて限定ペイントやナンバープレートを獲得。'],
+          ['5サーキット · 時間と天候', 'アルパインレイク、16台ローリングスタートのサンコースト・スピードウェイ、ミッドナイトハーバーなど全5コース。'],
+          ['8車種 & チューニング', '固有ニトロを持つ8台と、塗装・ホイール・ウィング・リバリー・エフェクト・トゥーン調切替。RPは消費されません。'],
+          ['3視点 & 縦横即切替', 'クォーター・アーケード・フード視点とFOV調整、モバイル縦横ワンタップ切替、タッチ・パッド・キーボード対応。']
+        ]
+      },
+      es: {
+        tagline: 'Carreras arcade 3D desde playas soleadas hasta atardeceres volcánicos',
+        lead: 'Recorre un Tour contrarreloj ramificado de 5 tramos y 5 circuitos en 8 autos ficticios. Sin anuncios ni compras integradas: desbloquea cada auto y pieza con RP acumulado.',
+        features: [
+          ['Tour ramificado · 16 rutas', 'Atraviesa 5 tramos y 15 regiones hacia 5 destinos (~21 km). Completa el pasaporte para desbloquear pinturas y placas.'],
+          ['5 circuitos · Clima y hora', 'Compite en Alpine Lake, Suncoast Speedway (16 autos), Midnight Harbor, Azure Riviera y Scarlet Gorge.'],
+          ['8 autos y taller de tuning', 'Ocho máquinas con nitro único más pinturas, rines, alerones, vinilos, efectos y modo toon. El RP nunca se gasta.'],
+          ['3 cámaras y giro al instante', 'Vistas Quarter, Arcade y Hood con FOV por cámara, cambio inmediato horizontal/vertical, táctil, mando y teclado.']
+        ]
+      }
+    }
+  },
+  {
     id: 'upcoming',
     status: 'soon',
     name: 'Next Project',
@@ -242,10 +294,11 @@ function render() {
   var playEl = game.playUrl
     ? '<a class="play-badge" href="' + esc(game.playUrl) + '" target="_blank" rel="noopener"><img src="' + esc(badgeUrl) + '" alt="' + esc(ui.playAlt) + '"></a>'
     : '<span class="btn btn-disabled">' + esc(ui.playSoon) + '</span>';
-  var bannerSrc = game.assetDir + '/' + state.lang + '/feature.jpg';
+  var assetLang = (!game.assetLangs || game.assetLangs.indexOf(state.lang) !== -1) ? state.lang : game.assetLangs[0];
+  var bannerSrc = game.assetDir + '/' + assetLang + '/feature.jpg';
   var screenshots = [];
   for (var si = 1; si <= game.screenshotCount; si++) {
-    screenshots.push(game.assetDir + '/' + state.lang + '/shot_' + (si < 10 ? '0' + si : si) + '.jpg');
+    screenshots.push(game.assetDir + '/' + assetLang + '/shot_' + (si < 10 ? '0' + si : si) + '.jpg');
   }
   root.innerHTML =
     '<section class="hero">' +
