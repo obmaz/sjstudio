@@ -55,18 +55,13 @@
     .card p{font-size:13px;color:var(--muted);margin:0}
     .gallery{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
     .gallery img{height:320px;width:auto;border-radius:10px;border:1px solid var(--line);scroll-snap-align:start;flex-shrink:0}
-    .specs{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
-    .specs th,.specs td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left}
-    .specs tr:last-child th,.specs tr:last-child td{border-bottom:0}
-    .specs th{width:180px;color:var(--soft);font-weight:600;background:#0f1d2f}
-    .specs td{color:var(--text)}
     .coming{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:56px 24px;text-align:center}
     .coming h2{margin:0 0 8px;font-size:22px}
     .coming p{margin:0;font-size:14px;color:var(--muted)}
     footer{border-top:1px solid var(--line);background:#08101a;padding:24px 0;font-size:13px;color:var(--soft)}
     .foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     .foot-links{display:flex;flex-wrap:wrap;gap:16px}
-    @media(max-width:600px){.hero-title{font-size:22px}.hero-icon{width:58px;height:58px}.gallery img{height:260px}.specs th{width:120px}}
+    @media(max-width:600px){.hero-title{font-size:22px}.hero-icon{width:58px;height:58px}.gallery img{height:260px}}
   </style>
 </head>
 <body>
@@ -74,7 +69,7 @@
   <div class="wrap head-row">
     <div class="brand">
       <div class="brand-mark">SJ <span>STUDIO</span></div>
-      <div class="brand-sub" id="studio-sub">GAMES &amp; PRIVACY</div>
+      <div class="brand-sub" id="studio-sub">GAMES</div>
     </div>
     <div class="langs" role="group" aria-label="Language">
       <button type="button" class="lang-btn" data-set-lang="ko" aria-pressed="true">한국어</button>
@@ -108,18 +103,10 @@ var GAMES = [
     status: 'released',
     name: '1945 Area26',
     icon: './area26/assets/icon.png',
-    banner: './area26/assets/feature.jpg',
+    assetDir: './area26/assets',
     privacyUrl: './area26/privacy.html',
-    playUrl: '', // Google Play 출시 후 URL을 입력하세요.
-    version: '1.0.0',
-    screenshots: [
-      './area26/assets/shot_01.jpg',
-      './area26/assets/shot_02.jpg',
-      './area26/assets/shot_03.jpg',
-      './area26/assets/shot_04.jpg',
-      './area26/assets/shot_05.jpg',
-      './area26/assets/shot_06.jpg'
-    ],
+    playUrl: 'https://play.google.com/store/apps/details?id=com.sjstudio.area26',
+    screenshotCount: 8,
     i18n: {
       ko: {
         tagline: '90년대 오락실 감성의 2D 횡스크롤 전투기 슈팅',
@@ -130,13 +117,6 @@ var GAMES = [
           ['7종 전투기 × 6명 파일럿', '고유 주포·보조 공격·체력계·2초 무적 회피를 지닌 7종 기체(2회 임대 체험)와 고유 능력·엔딩을 지닌 6명 파일럿.'],
           ['보급소 15종 · 5단계 강화', '공용 주포 4종, 회피 모듈, 보조 장비, 소모성 특수 무장을 조합하고 최대 5단계까지 강화해 자유롭게 장착·보관.'],
           ['정밀 전투 & 맞춤 조작', '완벽 회피, 스치기, 3단계 난이도, 로컬 2인 협동 퀵플레이, 터치 버튼 크기·진하기 조절 및 게임패드·키보드 지원.']
-        ],
-        specs: [
-          ['개발사', 'SJ Studio'],
-          ['장르', '2D 횡스크롤 아케이드 슈팅'],
-          ['버전', '1.0.0'],
-          ['지원 언어', '한국어, English, 日本語, Español'],
-          ['개인정보', '수집 안 함 (기기 내 로컬 저장 전용)']
         ]
       },
       en: {
@@ -148,13 +128,6 @@ var GAMES = [
           ['7 Fighter Jets × 6 Pilots', 'Distinct cannons, secondary attacks, hull gauges, 2-second invulnerable evades (with 2-sortie rentals), and unique pilot perks & endings.'],
           ['15 Upgrades · 5-Tier Tuning', 'Mix 4 shared primaries, evade modules, support gear, and expendable strikes—upgradable up to Level 5 and freely swappable.'],
           ['Precision Combat & Controls', 'Perfect evade, graze bonuses, 3 difficulty modes, local 2-player co-op Quick Play, and customizable touch, gamepad, and keyboard controls.']
-        ],
-        specs: [
-          ['Developer', 'SJ Studio'],
-          ['Genre', '2D Horizontal Arcade Shooter'],
-          ['Version', '1.0.0'],
-          ['Languages', 'English, 한국어, 日本語, Español'],
-          ['Privacy', 'No data collected (local save only)']
         ]
       },
       ja: {
@@ -166,13 +139,6 @@ var GAMES = [
           ['7機体 × 6パイロット', '固有主砲・サブ武装・2秒無敵回避を備えた7機体（2回レンタル可）と、固有スキル・エンディングを持つ6名のパイロット。'],
           ['補給15種 · 5段階強化', '共用主砲4種、回避モジュール、補助装備、消耗型特殊兵器を組み合わせて最大レベル5まで強化し、自由に装備・保管。'],
           ['爽快アクション & カスタム操作', 'パーフェクト回避、グレイズ、3難易度、ローカル2人協力クイックプレイ、タッチボタンのサイズ・透明度調整やパッド対応。']
-        ],
-        specs: [
-          ['開発', 'SJ Studio'],
-          ['ジャンル', '2D横スクロールシューティング'],
-          ['バージョン', '1.0.0'],
-          ['対応言語', '日本語, 한국어, English, Español'],
-          ['プライバシー', '個人情報非収集（端末内保存のみ）']
         ]
       },
       es: {
@@ -184,13 +150,6 @@ var GAMES = [
           ['7 cazas × 6 pilotos', 'Cañones y ataques secundarios únicos, evasión invulnerable de 2 segundos (con alquiler de 2 salidas) y habilidades y finales por piloto.'],
           ['15 mejoras · Nivel 5', 'Combina 4 armas principales compartidas, módulos de evasión, equipo de apoyo y armas especiales mejorables hasta nivel 5.'],
           ['Combate preciso y controles', 'Evasión perfecta, bonos por roce, 3 dificultades, cooperativo local de 2 jugadores y controles táctiles, mando y teclado.']
-        ],
-        specs: [
-          ['Desarrollador', 'SJ Studio'],
-          ['Género', 'Shooter arcade 2D lateral'],
-          ['Versión', '1.0.0'],
-          ['Idiomas', 'Español, English, 한국어, 日本語'],
-          ['Privacidad', 'No recopila datos (solo guardado local)']
         ]
       }
     }
@@ -209,10 +168,10 @@ var GAMES = [
 ];
 
 var UI = {
-  ko: { sub: 'GAMES & PRIVACY', privacyBtn: '개인정보처리방침', playBtn: 'Google Play', playSoon: 'Google Play 준비 중', features: '주요 특징', shots: '스크린샷', info: '앱 정보' },
-  en: { sub: 'GAMES & PRIVACY', privacyBtn: 'Privacy Policy', playBtn: 'Google Play', playSoon: 'Coming to Google Play', features: 'Key Features', shots: 'Screenshots', info: 'App Info' },
-  ja: { sub: 'GAMES & PRIVACY', privacyBtn: 'プライバシーポリシー', playBtn: 'Google Play', playSoon: 'Google Play 準備中', features: '主な特徴', shots: 'スクリーンショット', info: 'アプリ情報' },
-  es: { sub: 'GAMES & PRIVACY', privacyBtn: 'Política de Privacidad', playBtn: 'Google Play', playSoon: 'Próximamente en Google Play', features: 'Características', shots: 'Capturas', info: 'Información' }
+  ko: { sub: 'GAMES', privacyBtn: '개인정보처리방침', playBtn: 'Google Play', playSoon: 'Google Play 준비 중', features: '주요 특징', shots: '스크린샷' },
+  en: { sub: 'GAMES', privacyBtn: 'Privacy Policy', playBtn: 'Google Play', playSoon: 'Coming to Google Play', features: 'Key Features', shots: 'Screenshots' },
+  ja: { sub: 'GAMES', privacyBtn: 'プライバシーポリシー', playBtn: 'Google Play', playSoon: 'Google Play 準備中', features: '主な特徴', shots: 'スクリーンショット' },
+  es: { sub: 'GAMES', privacyBtn: 'Política de Privacidad', playBtn: 'Google Play', playSoon: 'Próximamente en Google Play', features: 'Características', shots: 'Capturas' }
 };
 
 var SUPPORTED = ['ko', 'en', 'ja', 'es'];
@@ -288,9 +247,14 @@ function render() {
     : '<span class="btn btn-disabled">' + esc(ui.playSoon) + '</span>';
   var privacyCls = game.playUrl ? 'btn' : 'btn btn-primary';
   var privacyHref = game.privacyUrl + '?lang=' + privacyLang;
+  var bannerSrc = game.assetDir + '/' + state.lang + '/feature.jpg';
+  var screenshots = [];
+  for (var si = 1; si <= game.screenshotCount; si++) {
+    screenshots.push(game.assetDir + '/' + state.lang + '/shot_' + (si < 10 ? '0' + si : si) + '.jpg');
+  }
   root.innerHTML =
     '<section class="hero">' +
-      '<img class="hero-banner" src="' + esc(game.banner) + '" alt="' + esc(game.name) + '">' +
+      '<img class="hero-banner" src="' + esc(bannerSrc) + '" alt="' + esc(game.name) + '">' +
       '<div class="hero-body">' +
         '<div class="hero-id">' +
           '<img class="hero-icon" src="' + esc(game.icon) + '" alt="' + esc(game.name) + '" width="72" height="72">' +
@@ -313,12 +277,8 @@ function render() {
     '</div>' +
     '<h2 class="section-title">' + esc(ui.shots) + '</h2>' +
     '<div class="gallery">' +
-      game.screenshots.map(function (s, i) { return '<img src="' + esc(s) + '" alt="' + esc(game.name) + ' screenshot ' + (i + 1) + '" loading="lazy">'; }).join('') +
-    '</div>' +
-    '<h2 class="section-title">' + esc(ui.info) + '</h2>' +
-    '<table class="specs">' +
-      t.specs.map(function (r) { return '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>'; }).join('') +
-    '</table>';
+      screenshots.map(function (s, i) { return '<img src="' + esc(s) + '" alt="' + esc(game.name) + ' screenshot ' + (i + 1) + '" loading="lazy">'; }).join('') +
+    '</div>';
 }
 
 document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
