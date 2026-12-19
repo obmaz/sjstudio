@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060d16">
+<title>1945 Area26 · Mission 01</title>
+<link rel="icon" href="../assets/icon.png">
+<style>
+* {box-sizing:border-box}
+html,body {margin:0;width:100%;height:100%;overflow:hidden;background:#03070d;color:#fff;font-family:system-ui,sans-serif;overscroll-behavior:none}
+canvas {display:block;outline:none;touch-action:none}
+section {position:fixed;inset:0;display:grid;place-content:center;text-align:center;padding:20px;background:linear-gradient(#071429b0,#060e19ee),url(../assets/demo/canyon_flight.webp) center/cover}
+[hidden] {display:none}
+b {font-size:12px;letter-spacing:.2em;color:#ffc059}
+h1 {font-size:clamp(20px,4vw,34px);margin:10px auto}
+progress {width:min(65vw,390px);height:8px;accent-color:#ffb437;margin:15px auto}
+p,a {color:#c7e6fc;font-size:14px}
+a {padding:12px;display:inline-block}
+#rotate {pointer-events:none;position:fixed;bottom:9vh;left:0;right:0;text-align:center;padding:12px;display:none}
+@media (orientation:portrait){#rotate {display:block}}
+</style>
+</head>
+<body>
+<canvas tabindex="0" id="canvas" aria-label="1945 Area26"></canvas>
+<section id="loading" role="status">
+  <b>1945 AREA26 &nbsp; / &nbsp; 01</b>
+  <h1 id="title">Desert Canyon Raid</h1>
+  <progress id="progress" max="100" aria-label="Loading"></progress>
+  <p id="status"></p>
+  <div><a id="back" href="../">← Area26</a></div>
+</section>
+<p id="rotate"></p>
+<script src="game.js"></script>
+<script src="launch.js"></script>
+</body>
+</html>

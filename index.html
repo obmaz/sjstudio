@@ -11,32 +11,36 @@
   <style>
     :root{
       --bg:#0b1420;--bg-soft:#101d2e;--card:#132338;--line:#263f5b;
-      --text:#f0f5fa;--muted:#a4b7cb;--soft:#7990a8;--accent:#f4a62a;--accent-ink:#120b04;--cyan:#4fd1f5
+      --text:#f0f5fa;--muted:#a4b7cb;--soft:#7990a8;--cyan:#4fd1f5
     }
     *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
     html,body{margin:0;padding:0;overflow-x:hidden;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR","Hiragino Sans","Meiryo",sans-serif;line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
+    html:lang(ja) body{word-break:normal}
     a{color:inherit;text-decoration:none;outline:none}
     button{font:inherit;cursor:pointer;outline:none}
     .wrap{max-width:980px;margin:0 auto;padding-inline:20px}
-    header{border-bottom:1px solid var(--line);background:#08101a}
-    .head-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-block:16px}
-    .brand{display:flex;align-items:baseline;gap:10px}
-    .brand-mark{font-size:18px;font-weight:800;letter-spacing:1.4px;color:var(--text)}
-    .brand-mark span{color:var(--accent)}
-    .brand-sub{font-size:12px;font-weight:600;color:var(--soft);letter-spacing:0.8px}
-    .langs{display:flex;flex-wrap:wrap;gap:6px}
-    .lang-btn{padding:6px 11px;font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:6px;background:var(--bg-soft);color:var(--muted);white-space:nowrap}
-    .lang-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-    .tabs-bar{border-bottom:1px solid var(--line);background:var(--bg-soft)}
-    .tabs{display:flex;gap:8px;overflow-x:auto;padding-block:10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    :focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+    header{background:#090f19;border-bottom:1px solid #223448}
+    .head-row,.brand,.language,.tab-btn,.tabs{display:flex;align-items:center}
+    .head-row{justify-content:space-between;min-height:62px}
+    .brand{gap:14px}
+    .brand-mark{font-size:19px;font-weight:900;letter-spacing:1px}
+    .brand-mark span{color:#a2deef}
+    .brand-sub{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--muted);border-left:1px solid #34485e;padding-left:14px}
+    .language{position:relative;color:#cbdae9;gap:7px}
+    .language svg{pointer-events:none;position:absolute;left:0}
+    .language select{font:inherit;font-size:13px;color:inherit;cursor:pointer;border:none;background:transparent;padding:8px 2px 8px 24px;color-scheme:dark}
+    .tabs{gap:28px;overflow-x:auto;scrollbar-width:none}
     .tabs::-webkit-scrollbar{display:none}
-    .tab-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--muted);font-size:13px;font-weight:700;white-space:nowrap;flex-shrink:0}
-    .tab-btn img{width:20px;height:20px;border-radius:5px;flex-shrink:0}
-    .tab-btn[aria-selected="true"]{background:var(--card);border-color:var(--accent);color:var(--text)}
-    .tab-badge{font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;background:#1b314b;color:var(--soft)}
+    .tab-btn{position:relative;flex-shrink:0;padding:13px 0 16px;gap:9px;background:none;border:0;color:var(--muted);font-size:14px;font-weight:650;white-space:nowrap}
+    .tab-btn img{width:24px;height:24px;border-radius:6px}
+    .tab-btn[aria-selected="true"],.tab-btn:hover{color:white}
+    .tab-btn[aria-selected="true"]:after{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--cyan);border-radius:4px 4px 0 0}
+    .tab-btn:focus-visible,.shot:focus-visible{outline-offset:-3px}
     main{padding-top:28px;padding-bottom:max(64px,env(safe-area-inset-bottom))}
     .hero{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:24px}
-    .hero-banner{width:100%;aspect-ratio:1024/500;display:block;object-fit:cover;border-bottom:1px solid var(--line)}
+    .art{overflow:hidden;aspect-ratio:1024/500}
+    .hero-banner{width:100%;height:100%;display:block;object-fit:cover;transform:scale(1.014)}
     .hero-body{padding:22px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
     .hero-id{display:flex;align-items:center;gap:16px;min-width:0;flex:1}
     .hero-id>div{min-width:0}
@@ -45,19 +49,45 @@
     .hero-tag{font-size:14px;line-height:1.45;color:var(--muted);margin:5px 0 0}
     .actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;flex-shrink:0}
     .btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;border-radius:8px;font-size:14px;font-weight:700;border:1px solid var(--line);background:#0d1a2a;color:var(--text)}
-    .btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+    .demo{gap:9px;color:#051a27;background:#7de4ff;border:0;min-height:52px;white-space:nowrap}
+    .demo:hover{background:#a6efff}
+    .demo svg{width:14px;height:14px;fill:currentColor}
     .btn-disabled{opacity:0.65;cursor:default}
     .play-badge{display:inline-block;line-height:0}
     .play-badge img{height:68px;width:auto;display:block}
     .section-title{font-size:18px;font-weight:800;margin:30px 0 12px;color:var(--text);letter-spacing:-0.2px}
     .lead{font-size:15px;line-height:1.7;color:var(--muted);margin:0 0 20px;max-width:780px}
     .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-    .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-    .card h3{font-size:15px;line-height:1.35;margin:0 0 6px;color:var(--accent)}
+    .card{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+    .card h3{font-size:15px;line-height:1.35;margin:0 0 6px;color:#aee7fa}
     .card p{font-size:13.5px;line-height:1.6;color:var(--muted);margin:0}
     .gallery{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
     .gallery::-webkit-scrollbar{display:none}
-    .gallery img{height:520px;width:auto;aspect-ratio:9/16;object-fit:cover;border-radius:12px;border:1px solid var(--line);scroll-snap-align:start;flex-shrink:0}
+    .gallery-head{display:flex;justify-content:space-between;align-items:center;margin:30px 0 12px;gap:8px}
+    .gallery-head h2{margin:0}
+    .gallery-nav{display:flex;gap:8px}
+    .circle{background:#101f31;color:#def1ff;border:1px solid #40566f;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;font:24px/1 system-ui;padding:0}
+    .circle:hover{background:#284766}
+    .circle:disabled{opacity:.4;cursor:default}
+    .shot{position:relative;background:none;padding:0;border:none;border-radius:12px;overflow:hidden;cursor:zoom-in;scroll-snap-align:start;flex:0 0 calc((100% - 42px)/4)}
+    .shot img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}
+    .shot:after{content:"";position:absolute;inset:0;border:1px solid #ffffff24;border-radius:inherit}
+    .shot:hover:after{border-color:var(--cyan)}
+    html:has(#viewer[open]){overflow:hidden}
+    #viewer{color:white;padding:0;border:0;background:transparent;max-width:none;max-height:none;width:100%;height:100dvh}
+    #viewer::backdrop{background:#030914f5}
+    #viewer[open]{display:grid;grid-template-rows:1fr auto;justify-items:center;gap:12px;padding:12px 10px max(10px,env(safe-area-inset-bottom))}
+    .photo{display:grid;overflow:auto;place-items:safe center;width:100%;min-height:0;overscroll-behavior:contain}
+    .photo img{display:block;width:min(calc((100dvh - 82px)*9/16),100%);height:auto;cursor:zoom-in;touch-action:pan-y pinch-zoom}
+    .photo.zoom img{width:max(150vw,90vh);max-width:1080px;cursor:zoom-out;touch-action:auto}
+    .viewer-tools{display:flex;align-items:center;gap:12px}
+    .viewer-tools span{font-variant-numeric:tabular-nums;min-width:55px;text-align:center;color:#d4e8ff;font-weight:600;font-size:14px}
+    .close{position:fixed;top:max(15px,env(safe-area-inset-top));right:14px;background:#071324ed}
+    @media(max-width:880px){
+      .hero-body{flex-direction:column;align-items:stretch;padding:18px;gap:12px}
+      .actions{justify-content:center}
+      .shot{flex-basis:calc((100% - 28px)/3)}
+    }
     .coming{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:56px 24px;text-align:center}
     .coming h2{margin:0 0 8px;font-size:22px}
     .coming p{margin:0;font-size:14px;color:var(--muted)}
@@ -67,14 +97,13 @@
     .trademark{margin-top:8px;font-size:11px;line-height:1.45;color:var(--soft)}
     @media(max-width:640px){
       .wrap{padding-inline:16px}
-      .head-row{flex-direction:column;align-items:stretch;gap:10px;padding-block:12px}
-      .brand{justify-content:center}
-      .brand-mark{font-size:17px}
-      .langs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-      .lang-btn{padding:7px 4px;font-size:12px;text-align:center}
-      .tabs{padding-block:9px;gap:8px;scroll-padding-left:16px}
-      .tab-btn{padding:7px 12px;font-size:12.5px}
-      .tab-btn img{width:18px;height:18px}
+      .head-row{min-height:53px}
+      .brand-mark{font-size:16px}
+      .brand,.language{gap:9px}
+      .brand-sub{padding-left:9px;font-size:10px}
+      .tabs{gap:clamp(12px,4vw,20px);margin-right:-16px;padding-right:16px}
+      .tab-btn{font-size:12.5px;gap:6px;padding:9px 0 13px}
+      .tab-btn img{width:20px;height:20px}
       main{padding-top:16px;padding-bottom:max(44px,env(safe-area-inset-bottom))}
       .hero{border-radius:14px;margin-bottom:18px}
       .hero-body{flex-direction:column;align-items:stretch;padding:16px;gap:12px}
@@ -84,15 +113,17 @@
       .hero-tag{font-size:13px;margin-top:3px}
       .actions{justify-content:center;margin-top:2px;padding-top:10px;border-top:1px solid rgba(38,63,91,0.65)}
       .play-badge{margin:-6px 0}
-      .play-badge img{height:64px}
+      .play-badge img{height:clamp(50px,15vw,64px)}
+      .demo{font-size:13px;min-height:clamp(38px,11.6vw,50px);padding:8px 14px}
+      .actions{gap:10px}
       .lead{font-size:14px;line-height:1.68;margin-bottom:16px}
       .section-title{font-size:16px;margin:24px 0 10px}
-      .grid{grid-template-columns:1fr;gap:10px}
+      .grid{grid-template-columns:minmax(0,1fr);gap:10px}
       .card{padding:14px 15px;border-radius:11px}
       .card h3{font-size:14.5px;margin-bottom:4px}
       .card p{font-size:13px;line-height:1.58}
       .gallery{margin:0 -16px;padding:0 16px 4px;gap:12px;scroll-padding-left:16px}
-      .gallery img{width:76vw;max-width:300px;height:auto;border-radius:12px}
+      .shot{flex-basis:min(64vw,280px)}
       .coming{padding:40px 18px;border-radius:14px}
       .coming h2{font-size:19px}
       footer{padding:20px 0 max(24px,env(safe-area-inset-bottom));text-align:center}
@@ -108,18 +139,29 @@
       <div class="brand-mark">SJ <span>STUDIO</span></div>
       <div class="brand-sub" id="studio-sub">GAMES</div>
     </div>
-    <div class="langs" role="group" aria-label="Language">
-      <button type="button" class="lang-btn" data-set-lang="ko" aria-pressed="true">한국어</button>
-      <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">English</button>
-      <button type="button" class="lang-btn" data-set-lang="ja" aria-pressed="false">日本語</button>
-      <button type="button" class="lang-btn" data-set-lang="es" aria-pressed="false">Español</button>
-    </div>
+    <label class="language">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>
+      <select aria-label="Language" id="language">
+        <option value="ko">한국어</option><option value="en">English</option>
+        <option value="ja">日本語</option><option value="es">Español</option>
+      </select>
+    </label>
   </div>
+  <nav class="wrap" aria-label="Games">
+    <div class="tabs" id="game-tabs" role="tablist"></div>
+  </nav>
 </header>
 
-<nav class="tabs-bar" aria-label="Games">
-  <div class="wrap tabs" id="game-tabs" role="tablist"></div>
-</nav>
+<dialog id="viewer">
+  <div class="photo"><img id="full-shot" alt=""></div>
+  <div class="viewer-tools">
+    <button class="circle" id="prev">‹</button>
+    <span id="count" aria-live="polite"></span>
+    <button class="circle" id="next">›</button>
+    <button class="circle" id="zoom">+</button>
+  </div>
+  <button class="circle close" id="close" autofocus>×</button>
+</dialog>
 
 <main class="wrap" id="app-root"></main>
 
@@ -133,6 +175,7 @@
   <div class="wrap trademark">Google Play and the Google Play logo are trademarks of Google LLC.</div>
 </footer>
 
+<script src="./gallery.js"></script>
 <script>
 // 새 게임을 추가할 때 이 배열에 객체를 추가하면 상단 탭이 자동으로 생성됩니다.
 var GAMES = [
@@ -259,6 +302,12 @@ var UI = {
   es: { sub: 'GAMES', playAlt: 'Disponible en Google Play', playSoon: 'Próximamente en Google Play', features: 'Características', shots: 'Capturas' }
 };
 
+var CONTROLS = {
+  ko: ['웹 체험판', '이전 사진', '다음 사진', '닫기', '확대', '축소'],
+  en: ['Play demo', 'Previous screenshot', 'Next screenshot', 'Close', 'Zoom in', 'Zoom out'],
+  ja: ['体験版を遊ぶ', '前の画像', '次の画像', '閉じる', '拡大', '縮小'],
+  es: ['Jugar demo', 'Captura anterior', 'Captura siguiente', 'Cerrar', 'Ampliar', 'Reducir']
+};
 var SUPPORTED = ['ko', 'en', 'ja', 'es'];
 var state = { lang: 'ko', game: 'area26' };
 
@@ -293,7 +342,7 @@ function renderTabs() {
     var selected = g.id === state.game;
     if (g.status === 'soon') {
       return '<button type="button" class="tab-btn" role="tab" aria-selected="' + selected + '" data-game="' + g.id + '">' +
-        esc(g.i18n[state.lang].tab) + '<span class="tab-badge">SOON</span></button>';
+        esc(g.i18n[state.lang].tab) + '</button>';
     }
     return '<button type="button" class="tab-btn" role="tab" aria-selected="' + selected + '" data-game="' + g.id + '">' +
       '<img src="' + esc(g.icon) + '" alt="" width="20" height="20">' + esc(g.name) + '</button>';
@@ -311,9 +360,8 @@ function render() {
   var ui = UI[state.lang];
   document.documentElement.lang = state.lang;
   document.getElementById('studio-sub').textContent = ui.sub;
-  document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
-    btn.setAttribute('aria-pressed', btn.getAttribute('data-set-lang') === state.lang ? 'true' : 'false');
-  });
+  document.getElementById('language').value = state.lang;
+  var controls = CONTROLS[state.lang];
   renderTabs();
 
   var game = GAMES.find(function (g) { return g.id === state.game; }) || GAMES[0];
@@ -330,6 +378,8 @@ function render() {
   var playEl = game.playUrl
     ? '<a class="play-badge" href="' + esc(game.playUrl) + '" target="_blank" rel="noopener"><img src="' + esc(badgeUrl) + '" alt="' + esc(ui.playAlt) + '"></a>'
     : '<span class="btn btn-disabled">' + esc(ui.playSoon) + '</span>';
+  var trial = game.id === 'area26' ? '<a class="btn demo" href="./area26/?lang=' + state.lang + '">' +
+    '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1v14l13-7z"/></svg>' + controls[0] + '</a>' : '';
   var assetLang = (!game.assetLangs || game.assetLangs.indexOf(state.lang) !== -1) ? state.lang : game.assetLangs[0];
   var bannerSrc = game.assetDir + '/' + assetLang + '/feature.jpg';
   var screenshots = [];
@@ -338,7 +388,7 @@ function render() {
   }
   root.innerHTML =
     '<section class="hero">' +
-      '<img class="hero-banner" src="' + esc(bannerSrc) + '" alt="' + esc(game.name) + '">' +
+      '<div class="art"><img class="hero-banner" src="' + esc(bannerSrc) + '" alt="' + esc(game.name) + '"></div>' +
       '<div class="hero-body">' +
         '<div class="hero-id">' +
           '<img class="hero-icon" src="' + esc(game.icon) + '" alt="' + esc(game.name) + '" width="72" height="72">' +
@@ -348,7 +398,7 @@ function render() {
           '</div>' +
         '</div>' +
         '<div class="actions">' +
-          playEl +
+          trial + playEl +
         '</div>' +
       '</div>' +
     '</section>' +
@@ -357,18 +407,21 @@ function render() {
     '<div class="grid">' +
       t.features.map(function (f) { return '<div class="card"><h3>' + esc(f[0]) + '</h3><p>' + esc(f[1]) + '</p></div>'; }).join('') +
     '</div>' +
-    '<h2 class="section-title">' + esc(ui.shots) + '</h2>' +
+    '<div class="gallery-head"><h2 class="section-title">' + esc(ui.shots) + '</h2>' +
+      '<div class="gallery-nav"><button class="circle" aria-label="' + controls[1] + '">‹</button>' +
+      '<button class="circle" aria-label="' + controls[2] + '">›</button></div></div>' +
     '<div class="gallery">' +
-      screenshots.map(function (s, i) { return '<img src="' + esc(s) + '" alt="' + esc(game.name) + ' screenshot ' + (i + 1) + '" loading="lazy">'; }).join('') +
+      screenshots.map(function (src, i) {
+        return '<button class="shot"><img src="' + esc(src) + '" alt="' + esc(game.name + ' ' + ui.shots) + ' ' + (i + 1) + '" loading="lazy"></button>';
+      }).join('') +
     '</div>';
+  setupGallery(controls);
 }
 
-document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
-  btn.addEventListener('click', function () {
-    state.lang = btn.getAttribute('data-set-lang');
-    syncUrl();
-    render();
-  });
+document.getElementById('language').addEventListener('change', function () {
+  state.lang = this.value;
+  syncUrl();
+  render();
 });
 
 initState();

@@ -1,0 +1,99 @@
+:root{color-scheme:dark;--line:#263f5b;--sky:#7de4ff;--muted:#aec0d5}
+*{box-sizing:border-box}
+body{margin:0;background:#0b1420;color:#f3f8ff;font:15px/1.5 system-ui,-apple-system,sans-serif;word-break:keep-all}
+html:lang(ja) body{word-break:normal}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--sky)}
+header{background:#090f19;border-bottom:1px solid #223448}
+nav,main{width:min(940px,92%);margin:auto}
+nav,footer,.launch,.models label,button,li,.mission{display:flex;align-items:center}
+nav,.launch{justify-content:space-between;gap:16px}
+nav{min-height:60px}
+nav a{font-weight:800;letter-spacing:1px;display:flex;align-items:center;gap:9px}
+nav span{font-size:26px;color:var(--sky)}
+select{color:var(--muted);border:0;background:none;font:inherit;font-size:13px;cursor:pointer;padding:8px 0}
+.sortie{margin:24px 0;border:1px solid var(--line);border-radius:16px;background:#112137;overflow:hidden}
+.sky{position:relative;isolation:isolate;min-height:262px;display:flex;align-items:center;overflow:hidden;background:linear-gradient(90deg,#051022fa 0%,#0a1b34d9 30%,#0c1d3522 75%),linear-gradient(transparent 62%,#11213799),url(assets/demo/canyon_flight.webp) center 60%/cover}
+.brief{max-width:56%;padding:32px}
+#jet{position:absolute;z-index:-1;right:1%;width:50%;bottom:6%;filter:drop-shadow(6px 12px 15px #07183380)}
+.mission{gap:12px;font-weight:800;letter-spacing:2px;font-size:12px;color:var(--sky)}
+.mission i{height:2px;width:28px;background:currentColor}
+h1{margin:12px 0 10px;line-height:1.12;letter-spacing:-.04em;font-size:clamp(30px,4vw,46px);text-shadow:0 2px 8px #00132c}
+p{margin:0}
+.brief p{color:#e4f1ff;max-width:36ch;text-shadow:0 1px 4px #081329}
+form{padding:22px 28px 26px}
+fieldset{padding:0;border:0;margin:0;min-width:0}
+legend,h2{font-weight:750;font-size:17px;letter-spacing:-.3px;margin:0 0 12px;padding:0}
+.models{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.models label{position:relative;cursor:pointer;border:1px solid #385474;border-radius:11px;background:#0c1728;min-height:107px;padding:18px;gap:17px}
+.models label:hover{background:#172e47}
+.models label:has(:checked){border-color:var(--sky);box-shadow:inset 0 0 0 1px var(--sky);background:#14324a}
+.models label:has(:focus-visible){outline:2px solid white;outline-offset:3px}
+.models input{appearance:none;position:absolute;right:12px;top:12px;margin:0;border-radius:50%;width:14px;height:14px;border:1px solid #62809c;cursor:pointer}
+.models input:checked{background:var(--sky);border:3px solid #16344f;outline:1px solid var(--sky)}
+.models img{width:38%;filter:drop-shadow(0 7px 5px #0006)}
+.models span{color:#b8ccdf;font-size:13px}
+strong{font-size:21px;color:#fff;margin-right:4px}
+small{display:block;font-size:13px;margin-top:3px;color:#a8d9ee}
+.launch{margin-top:22px}
+.launch b{font-size:15px}
+.launch p span,.controls p{color:var(--muted);font-size:14px}
+button{font:inherit;font-weight:800;font-size:17px;color:#041a29;border:0;background:var(--sky);min-height:52px;min-width:206px;justify-content:center;border-radius:9px;gap:10px;cursor:pointer}
+button:hover{background:#aeedff}
+.controls{padding:0 4px}
+.controls h2{margin-bottom:5px}
+ul{display:flex;flex-wrap:wrap;gap:12px 22px;list-style:none;padding:0;margin:15px 0 0}
+li{font-size:13px;gap:7px}
+kbd{font:bold 12px/1.6 system-ui;min-width:26px;text-align:center;background:#192c42;padding:2px 7px;border-radius:5px;border:1px solid #3a5673;border-bottom-width:3px}
+footer{padding:18px 0 30px;margin-top:24px;border-top:1px solid var(--line);gap:18px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+footer a:first-child{color:var(--sky);font-weight:700;margin-right:auto}
+@media(max-width:730px){
+ nav{min-height:50px}
+ .sortie{margin:14px 0 18px}
+ .sky{min-height:188px;align-items:end}
+ .brief{padding:20px;max-width:62%}
+ .mission{gap:6px;letter-spacing:1px;font-size:10px}
+ .mission i{width:12px}
+ .brief p{font-size:13px}
+ #jet{bottom:auto;top:-5%;right:-3%;width:55%}
+ form{padding:16px}
+ .models{gap:10px}
+ .models label{flex-direction:column;align-items:start;padding:12px;gap:5px}
+ .models label img{width:88%;height:48px;object-fit:contain;margin:10px auto 0}
+ .models span{font-size:11px}
+ strong{font-size:17px}
+ small{font-size:12px}
+ .launch{margin-top:15px;gap:12px}
+ .launch p span,.controls p{font-size:13px}
+ button{min-width:145px}
+ ul{gap:10px 14px}
+ footer{gap:10px;font-size:12px}
+}
+@media(max-width:510px){
+ .sky{min-height:197px;background-image:linear-gradient(90deg,#071528a6,transparent 76%),linear-gradient(transparent 18%,#0b172ce8 100%),url(assets/demo/canyon_flight.webp)}
+ #jet{width:min(55%,204px);top:-19px;right:0}
+ .mission{font-size:9px;letter-spacing:.5px;gap:5px;text-shadow:0 1px 5px #071528}
+ .mission i{display:none}
+ .brief{padding:80px 16px 16px;max-width:none}
+ h1{font-size:26px;margin:9px 0}
+ .launch{align-items:stretch;flex-direction:column}
+ .launch b{font-size:14px}
+ button{min-height:46px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ nav{min-height:38px}
+ .sky{min-height:105px}
+ .brief{padding:13px 22px;max-width:70%}
+ .brief p{font-size:12px}
+ h1{font-size:24px;margin:4px 0}
+ #jet{width:29%;top:auto;bottom:3%}
+ .sortie{margin:10px 0}
+ form{padding:10px 16px}
+ legend{font-size:14px;margin-bottom:6px}
+ .models label{flex-direction:row;padding:8px;min-height:60px;gap:10px}
+ .models label img{width:32%;height:40px;margin:0}
+ .models span,small{font-size:11px}
+ strong{font-size:15px}
+ .launch{margin-top:10px}
+ button{min-height:42px}
+}

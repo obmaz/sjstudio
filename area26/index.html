@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090f19">
+<meta name="description" content="Fly the first mission of 1945 Area26 in your browser. Choose your aircraft and face Ironfang in the desert canyon.">
+<title>1945 Area26 · Web Demo</title>
+<link rel="icon" href="./assets/icon.png">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="../?game=area26" id="studio"><span aria-hidden="true">‹</span> SJ STUDIO</a>
+    <select id="language" aria-label="Language">
+      <option value="ko">한국어</option><option value="en">English</option>
+      <option value="ja">日本語</option><option value="es">Español</option>
+    </select>
+  </nav>
+</header>
+<main>
+  <section class="sortie">
+    <div class="sky">
+      <img id="jet" src="assets/demo/opening_interceptor.webp" alt="">
+      <div class="brief">
+        <div class="mission">1945 AREA26 <i></i> MISSION 01</div>
+        <h1 data-t="title">Desert Canyon Raid</h1>
+        <p data-t="mission"></p>
+      </div>
+    </div>
+    <form action="game/">
+      <input type="hidden" name="lang" id="lang">
+      <fieldset>
+        <legend data-t="choose"></legend>
+        <div class="models">
+          <label>
+            <input type="radio" name="craft" value="kestrel" checked>
+            <img src="assets/demo/f20.webp" alt="">
+            <span><strong>K-26</strong> Vanguard<small data-t="kestrel"></small></span>
+          </label>
+          <label>
+            <input type="radio" name="craft" value="swift">
+            <img src="assets/demo/f14.webp" alt="">
+            <span><strong>S-24</strong> Zephyr<small data-t="swift"></small></span>
+          </label>
+        </div>
+      </fieldset>
+      <div class="launch">
+        <p><b data-t="extras"></b><br><span data-t="ammo"></span></p>
+        <button type="submit"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 1v14l13-7z"/></svg><span data-t="launch"></span></button>
+      </div>
+    </form>
+  </section>
+  <section class="controls">
+    <h2 data-t="controls"></h2>
+    <p data-t="touch"></p>
+    <ul>
+      <li><kbd>WASD</kbd> <span data-t="move"></span></li>
+      <li><kbd>Z</kbd> <span data-t="fire"></span></li>
+      <li><kbd>X</kbd> <span data-t="sub"></span></li>
+      <li><kbd>C</kbd> <span data-t="arc"></span></li>
+      <li><kbd>V</kbd> <span data-t="nova"></span></li>
+      <li><kbd>Shift</kbd> <span data-t="dodge"></span></li>
+      <li><kbd>Esc</kbd> <span data-t="pause"></span></li>
+    </ul>
+  </section>
+  <footer>
+    <a href="https://play.google.com/store/apps/details?id=com.sjstudio.area26" target="_blank" rel="noopener">Google Play ↗</a>
+    <a id="privacy" href="privacy.html" data-t="privacy"></a>
+    <a href="https://godotengine.org/license/" target="_blank" rel="noopener">Godot Engine</a>
+  </footer>
+</main>
+<script src="demo.js"></script>
+</body>
+</html>
