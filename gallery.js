@@ -12,6 +12,7 @@ function setupGallery(labels) {
   const close = document.getElementById('close');
   const zoom = document.getElementById('zoom');
   let current = 0;
+  let closing = false;
 
   function updateArrows() {
     left.disabled = strip.scrollLeft < 2;
@@ -32,8 +33,29 @@ function setupGallery(labels) {
     photo.scrollTop = (photo.scrollHeight - photo.clientHeight) / 2;
   }
 
+  // One history entry per open viewer, even when the user browses several shots.
   function show(index) {
-    current = (index + shots.length) % shots.length;
+    if (closing) return;
+    const shot = (index + shots.length) % shots.length;
+    if (viewer.open) history.replaceState({shot}, '');
+    else history.pushState({shot}, '');
+    restoreViewer();
+  }
+
+  function dismiss() {
+    if (closing) return;
+    closing = true;
+    history.back();
+  }
+
+  function restoreViewer() {
+    closing = false;
+    const shot = history.state?.shot;
+    if (!Number.isInteger(shot) || !shots[shot]) {
+      if (viewer.open) viewer.close();
+      return;
+    }
+    current = shot;
     const thumb = shots[current].querySelector('img');
     image.src = thumb.src;
     image.alt = thumb.alt;
@@ -55,9 +77,13 @@ function setupGallery(labels) {
   prev.onclick = () => show(current - 1);
   next.onclick = () => show(current + 1);
   zoom.onclick = image.onclick = () => magnify(!photo.classList.contains('zoom'));
-  close.onclick = () => viewer.close();
+  close.onclick = dismiss;
+  viewer.oncancel = event => {
+    event.preventDefault();
+    dismiss();
+  };
   viewer.onclick = event => {
-    if (event.target === viewer || event.target === photo) viewer.close();
+    if (event.target === viewer || event.target === photo) dismiss();
   };
   viewer.onkeydown = event => {
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
@@ -76,4 +102,5 @@ function setupGallery(labels) {
     start = null;
     if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.5)) show(current + (dx < 0 ? 1 : -1));
   };
+  return restoreViewer;
 }

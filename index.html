@@ -194,7 +194,7 @@
   <div class="wrap trademark">Google Play and the Google Play logo are trademarks of Google LLC.</div>
 </footer>
 
-<script src="./gallery.js"></script>
+<script src="./gallery.js?v=2"></script>
 <script>
 // 새 게임을 추가할 때 이 배열에 객체를 추가하면 상단 탭이 자동으로 생성됩니다.
 var GAMES = [
@@ -328,31 +328,40 @@ var CONTROLS = {
   es: ['Jugar demo', 'Captura anterior', 'Captura siguiente', 'Cerrar', 'Ampliar', 'Reducir']
 };
 var SUPPORTED = ['ko', 'en', 'ja', 'es'];
-var state = { lang: 'ko', game: 'area26' };
+var state = {};
+var restoreGallery;
 
 function esc(s) {
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
-function initState() {
+function restorePage() {
   var params = new URLSearchParams(location.search);
-  var ql = (params.get('lang') || '').toLowerCase();
-  if (SUPPORTED.indexOf(ql) !== -1) state.lang = ql;
-  else {
+  var lang = (params.get('lang') || '').toLowerCase();
+  if (SUPPORTED.indexOf(lang) === -1) {
     var nav = (navigator.language || 'ko').slice(0, 2).toLowerCase();
-    state.lang = SUPPORTED.indexOf(nav) !== -1 ? nav : 'en';
+    lang = SUPPORTED.indexOf(nav) !== -1 ? nav : 'en';
   }
-  var qg = (params.get('game') || location.hash.replace('#', '') || '').toLowerCase();
-  if (GAMES.some(function (g) { return g.id === qg; })) state.game = qg;
+  var game = (params.get('game') || location.hash.slice(1)).toLowerCase();
+  if (!GAMES.some(function (g) { return g.id === game; })) game = GAMES[0].id;
+
+  // Keep the current thumbnails, focus and scroll position on viewer-only navigation.
+  if (state.game !== game || state.lang !== lang) {
+    document.getElementById('viewer').close();
+    state = { game: game, lang: lang };
+    render();
+  }
+  if (restoreGallery) restoreGallery();
 }
 
-function syncUrl() {
-  if (!history.replaceState) return;
-  var u = new URL(location.href);
-  u.searchParams.set('game', state.game);
-  u.searchParams.set('lang', state.lang);
-  u.hash = '';
-  history.replaceState(null, '', u.toString());
+function navigate(game, lang) {
+  if (state.game === game && state.lang === lang) return;
+  var url = new URL(location.href);
+  url.searchParams.set('game', game);
+  url.searchParams.set('lang', lang);
+  url.hash = '';
+  history.pushState(null, '', url);
+  restorePage();
 }
 
 function renderTabs() {
@@ -368,9 +377,7 @@ function renderTabs() {
   }).join('');
   host.querySelectorAll('[data-game]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      state.game = btn.getAttribute('data-game');
-      syncUrl();
-      render();
+      navigate(btn.getAttribute('data-game'), state.lang);
     });
   });
 }
@@ -386,6 +393,8 @@ function render() {
   var game = GAMES.find(function (g) { return g.id === state.game; }) || GAMES[0];
   var root = document.getElementById('app-root');
   if (game.status === 'soon') {
+    restoreGallery = null;
+    window.onresize = null;
     var st = game.i18n[state.lang];
     document.title = 'SJ Studio — ' + st.tab;
     root.innerHTML = '<div class="coming"><h2>' + esc(st.title) + '</h2><p>' + esc(st.desc) + '</p></div>';
@@ -434,17 +443,15 @@ function render() {
         return '<button class="shot"><img src="' + esc(src) + '" alt="' + esc(game.name + ' ' + ui.shots) + ' ' + (i + 1) + '" loading="lazy"></button>';
       }).join('') +
     '</div>';
-  setupGallery(controls);
+  restoreGallery = setupGallery(controls);
 }
 
 document.getElementById('language').addEventListener('change', function () {
-  state.lang = this.value;
-  syncUrl();
-  render();
+  navigate(state.game, this.value);
 });
 
-initState();
-render();
+window.addEventListener('popstate', restorePage);
+restorePage();
 </script>
 </body>
 </html>
