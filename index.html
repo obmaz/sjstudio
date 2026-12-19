@@ -49,9 +49,9 @@
     .hero-tag{font-size:14px;line-height:1.45;color:var(--muted);margin:5px 0 0}
     .actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;flex-shrink:0}
     .btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;border-radius:8px;font-size:14px;font-weight:700;border:1px solid var(--line);background:#0d1a2a;color:var(--text)}
-    .demo{gap:9px;color:#051a27;background:#7de4ff;border:0;min-height:52px;white-space:nowrap}
-    .demo:hover{background:#a6efff}
-    .demo svg{width:14px;height:14px;fill:currentColor}
+    .demo{gap:10px;color:#f3faff;background:#0a1624;border-color:#5385a1;min-width:150px;height:52px;white-space:nowrap;letter-spacing:-.2px}
+    .demo:is(:hover,:focus-visible){border-color:var(--cyan);background:#15354b}
+    .demo svg{width:25px;height:25px;fill:none;stroke:#82e3ff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
     .btn-disabled{opacity:0.65;cursor:default}
     .play-badge{display:inline-block;line-height:0}
     .play-badge img{height:68px;width:auto;display:block}
@@ -74,15 +74,29 @@
     .shot:after{content:"";position:absolute;inset:0;border:1px solid #ffffff24;border-radius:inherit}
     .shot:hover:after{border-color:var(--cyan)}
     html:has(#viewer[open]){overflow:hidden}
-    #viewer{color:white;padding:0;border:0;background:transparent;max-width:none;max-height:none;width:100%;height:100dvh}
-    #viewer::backdrop{background:#030914f5}
-    #viewer[open]{display:grid;grid-template-rows:1fr auto;justify-items:center;gap:12px;padding:12px 10px max(10px,env(safe-area-inset-bottom))}
-    .photo{display:grid;overflow:auto;place-items:safe center;width:100%;min-height:0;overscroll-behavior:contain}
-    .photo img{display:block;width:min(calc((100dvh - 82px)*9/16),100%);height:auto;cursor:zoom-in;touch-action:pan-y pinch-zoom}
-    .photo.zoom img{width:max(150vw,90vh);max-width:1080px;cursor:zoom-out;touch-action:auto}
-    .viewer-tools{display:flex;align-items:center;gap:12px}
-    .viewer-tools span{font-variant-numeric:tabular-nums;min-width:55px;text-align:center;color:#d4e8ff;font-weight:600;font-size:14px}
-    .close{position:fixed;top:max(15px,env(safe-area-inset-top));right:14px;background:#071324ed}
+    #viewer{color:white;position:fixed;inset:0;margin:0;padding:0;border:0;background:transparent;overflow:hidden;max-width:none;max-height:none;width:100%;height:100vh;height:100dvh;--inset:clamp(6px,2vw,30px)}
+    #viewer::backdrop{background:#030812fa}
+    .photo{display:grid;grid-template:100% / 100%;overflow:auto;place-items:safe center;width:100%;height:100%;overscroll-behavior:contain}
+    .photo img{display:block;width:min(56.25vh,100%);width:min(56.25dvh,100%);aspect-ratio:9/16;cursor:zoom-in;touch-action:pan-y pinch-zoom}
+    .photo.zoom img{width:max(150vw,90vh);max-width:max(1080px,90vh);cursor:zoom-out;touch-action:auto}
+    #viewer button{display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;background:none;color:white;font:26px/1 system-ui;touch-action:manipulation;border-radius:50%}
+    #viewer button::before{content:"";position:absolute;z-index:-1;inset:3px;border-radius:50%;background:#081528a8;border:1px solid #deedff42}
+    #viewer button:is(:hover,:focus-visible)::before{background:#153552ed;border-color:#86deff}
+    .viewer-nav{position:absolute;top:50%;transform:translateY(-50%)}
+    .viewer-nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+    #prev,#count{left:max(var(--inset),env(safe-area-inset-left))}
+    #next,.viewer-tools{right:max(var(--inset),env(safe-area-inset-right))}
+    #count,.viewer-tools{position:absolute;top:max(8px,env(safe-area-inset-top))}
+    #count{margin-top:8px;padding:3px 11px;border-radius:20px;background:#081528ba;font-variant-numeric:tabular-nums;font-size:14px;font-weight:600;pointer-events:none}
+    .viewer-tools{display:flex;gap:4px}
+    .viewer-tools button{position:relative;isolation:isolate}
+    @media(max-width:640px){
+      #viewer{--inset:0px}
+      #viewer button::before{inset:5px}
+      #viewer .viewer-nav::before{inset:6px;background:#03091480}
+      #count{margin-left:8px}
+      .viewer-tools{margin-right:4px;gap:0}
+    }
     @media(max-width:880px){
       .hero-body{flex-direction:column;align-items:stretch;padding:18px;gap:12px}
       .actions{justify-content:center}
@@ -114,8 +128,8 @@
       .actions{justify-content:center;margin-top:2px;padding-top:10px;border-top:1px solid rgba(38,63,91,0.65)}
       .play-badge{margin:-6px 0}
       .play-badge img{height:clamp(50px,15vw,64px)}
-      .demo{font-size:13px;min-height:clamp(38px,11.6vw,50px);padding:8px 14px}
-      .actions{gap:10px}
+      .demo{font-size:13px;min-width:clamp(110px,35vw,150px);height:clamp(38px,11.6vw,50px);gap:7px;padding:0 10px}
+      .demo svg{width:21px;height:21px}
       .lead{font-size:14px;line-height:1.68;margin-bottom:16px}
       .section-title{font-size:16px;margin:24px 0 10px}
       .grid{grid-template-columns:minmax(0,1fr);gap:10px}
@@ -129,6 +143,11 @@
       footer{padding:20px 0 max(24px,env(safe-area-inset-bottom));text-align:center}
       .foot-row{flex-direction:column;gap:6px}
       .trademark{margin-top:10px;font-size:10.5px}
+    }
+    @media(max-width:345px){
+      .actions{gap:7px}
+      .demo{padding:0 6px;gap:5px;font-size:12px}
+      .demo svg{width:19px}
     }
   </style>
 </head>
@@ -154,13 +173,13 @@
 
 <dialog id="viewer">
   <div class="photo"><img id="full-shot" alt=""></div>
+  <button class="viewer-nav" id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+  <button class="viewer-nav" id="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  <span id="count" aria-live="polite"></span>
   <div class="viewer-tools">
-    <button class="circle" id="prev">‹</button>
-    <span id="count" aria-live="polite"></span>
-    <button class="circle" id="next">›</button>
-    <button class="circle" id="zoom">+</button>
+    <button id="zoom">+</button>
+    <button id="close" autofocus>×</button>
   </div>
-  <button class="circle close" id="close" autofocus>×</button>
 </dialog>
 
 <main class="wrap" id="app-root"></main>
@@ -379,7 +398,7 @@ function render() {
     ? '<a class="play-badge" href="' + esc(game.playUrl) + '" target="_blank" rel="noopener"><img src="' + esc(badgeUrl) + '" alt="' + esc(ui.playAlt) + '"></a>'
     : '<span class="btn btn-disabled">' + esc(ui.playSoon) + '</span>';
   var trial = game.id === 'area26' ? '<a class="btn demo" href="./area26/?lang=' + state.lang + '">' +
-    '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1v14l13-7z"/></svg>' + controls[0] + '</a>' : '';
+    '<svg viewBox="0 0 26 24" aria-hidden="true"><path d="M7 5h12c3 0 4 3 5 10 .7 5-2.5 6-5 3l-2.2-2.5H9.2L7 18c-2.5 3-5.7 2-5-3C3 8 4 5 7 5Z"/><path d="M6 10.5h5M8.5 8v5M16 11.8h.1M19 9h.1" /></svg>' + controls[0] + '</a>' : '';
   var assetLang = (!game.assetLangs || game.assetLangs.indexOf(state.lang) !== -1) ? state.lang : game.assetLangs[0];
   var bannerSrc = game.assetDir + '/' + assetLang + '/feature.jpg';
   var screenshots = [];

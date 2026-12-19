@@ -13,6 +13,8 @@ SJ Studio 게임 홍보 마이크로 사이트 및 앱별 개인정보처리방�
 
 ## 1945 Area26 웹 체험판
 - `/?game=area26&lang=ko`의 웹 체험판 버튼은 `area26/?lang=ko`로 연결됩니다. `ko`, `en`, `ja`, `es`를 지원합니다. 게임 파일은 출격을 누른 뒤에만 불러옵니다.
-- `area26/assets/demo`의 협곡 배경과 두 기체의 측면·출격 이미지는 Area26의 `assets/flight_deck` 원본입니다. `area26/game/index.html`과 `launch.js`는 Godot 실행 및 기체 선택으로 돌아가는 동작을 담당합니다.
+- `area26/assets/demo`의 협곡 배경과 두 기체의 측면·출격 이미지는 Area26의 `assets/flight_deck` 원본입니다.
+- `area26/game/index.html`과 `guide.js`, `guide.css`에서 키보드와 터치 조작법을 안내합니다. 기체 선택 화면에서 출격하면 파일을 미리 불러오고, 전투 시작을 누르면 `frame.html`과 `launch.js`에서 준비한 Godot 게임을 실행합니다.
+- 터치 기기에서는 조작 안내와 전투 화면에서 전체화면과 가로 모드를 전환할 수 있습니다. 전체화면은 브라우저 지원이 필요합니다. 화면 방향을 고정할 수 없는 세로 화면에서는 게임과 터치 영역을 함께 회전합니다.
 - 게임 소스 저장소에서 Godot 4.8과 fonttools를 설치한 뒤 `python3 tools/export_web_demo.py --out ../sjstudio/area26/game`으로 배포 파일을 갱신합니다. 게임 데이터, gzip으로 압축한 단일 스레드 WebAssembly 엔진, Godot 로더와 오디오 스크립트, sizes.json을 한 번에 반영합니다.
 - `python3 -m http.server 8000 --bind 127.0.0.1`로 이 저장소를 열고 양쪽 게임의 스크린샷 확대, 기체 선택과 출격, 일시정지, 결과 화면의 Google Play 연결을 확인합니다. `main`에 푸시하면 Pages 워크플로가 배포합니다.
