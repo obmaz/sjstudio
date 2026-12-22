@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0b1420">
+  <meta name="theme-color" content="#edf8ff">
   <link rel="icon" type="image/png" href="./area26/assets/icon.png">
   <link rel="apple-touch-icon" href="./area26/assets/icon.png">
   <meta name="description" content="SJ Studio — Games &amp; Apps">
   <title>SJ Studio — Games &amp; Apps</title>
   <style>
     :root{
-      --bg:#0b1420;--bg-soft:#101d2e;--card:#132338;--line:#263f5b;
-      --text:#f0f5fa;--muted:#a4b7cb;--soft:#7990a8;--cyan:#4fd1f5
+      color-scheme:light;--bg:#edf8ff;--bg-soft:#e4f3ff;--card:#fff;--line:#c6def1;
+      --text:#102f53;--muted:#345574;--soft:#48617d;--accent:#1064ac;--accent-hover:#094879
     }
     *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
     html,body{margin:0;padding:0;overflow-x:hidden;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR","Hiragino Sans","Meiryo",sans-serif;line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
@@ -19,23 +19,25 @@
     a{color:inherit;text-decoration:none;outline:none}
     button{font:inherit;cursor:pointer;outline:none}
     .wrap{--gutter:20px;max-width:980px;margin:0 auto;padding-left:max(var(--gutter),env(safe-area-inset-left));padding-right:max(var(--gutter),env(safe-area-inset-right))}
-    :focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
-    header{background:#090f19;border-bottom:1px solid #223448;padding-top:env(safe-area-inset-top)}
+    :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+    header{background:var(--card);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
     .head-row,.brand,.language,.tab-btn,.tabs{display:flex;align-items:center}
     .head-row{justify-content:space-between;min-height:62px}
     .brand{gap:22px;white-space:nowrap}
-    .brand-mark{font-size:19px;font-weight:900;letter-spacing:1px}
-    .brand-mark span{color:#a2deef}
+    .brand-mark{display:flex;align-items:center;min-height:44px}
+    .brand-mark svg{display:block;width:148px;height:auto;fill:currentColor}
+    .brand-mark .monogram{fill:var(--accent)}
+    .brand-mark:hover{color:var(--accent)}
     .sections{display:grid;grid-template-columns:1fr 1fr;gap:3px;align-items:center;padding:3px;background:var(--bg-soft);border:1px solid var(--line);border-radius:10px}
     .sections a{display:flex;align-items:center;justify-content:center;gap:7px;padding:0 14px;height:32px;border-radius:6px;font-size:12px;font-weight:800;letter-spacing:.7px;color:var(--muted)}
     .sections svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
     .sections a:hover{color:var(--text)}
-    .sections a[aria-current]{color:var(--on-accent,#081b26);background:var(--cyan);box-shadow:0 1px 3px #0002}
+    .sections a[aria-current]{color:#fff;background:var(--accent);box-shadow:0 1px 3px #0002}
     .sections a:focus-visible{outline-offset:1px}
     .foot-row a:hover{text-decoration:underline}
-    .language{position:relative;color:#cbdae9;gap:7px}
+    .language{position:relative;color:var(--text);gap:7px}
     .language svg{pointer-events:none;position:absolute;left:0}
-    .language select{font:inherit;font-size:13px;color:inherit;cursor:pointer;border:none;background:transparent;padding:8px 2px 8px 24px;color-scheme:dark}
+    .language select{font:inherit;font-size:13px;color:inherit;cursor:pointer;border:none;background:transparent;padding:8px 2px 8px 24px}
     .tabs{gap:28px;overflow-x:auto;scrollbar-width:none}
     .tabs::-webkit-scrollbar{display:none}
     .tabs.has-left{--fade-left:20px}
@@ -43,8 +45,8 @@
     .tabs:is(.has-left,.has-right){mask-image:linear-gradient(to right,transparent,#000 var(--fade-left,0px),#000 calc(100% - var(--fade-right,0px)),transparent)}
     .tab-btn{position:relative;flex-shrink:0;padding:13px 0 16px;gap:9px;background:none;border:0;color:var(--muted);font-size:14px;font-weight:650;white-space:nowrap}
     .tab-btn img{width:24px;height:24px;border-radius:6px}
-    .tab-btn[aria-selected="true"],.tab-btn:hover{color:white}
-    .tab-btn[aria-selected="true"]:after{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--cyan);border-radius:4px 4px 0 0}
+    .tab-btn[aria-selected="true"],.tab-btn:hover{color:var(--accent)}
+    .tab-btn[aria-selected="true"]:after{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--accent);border-radius:4px 4px 0 0}
     .tab-btn:focus-visible,.shot:focus-visible{outline-offset:-3px}
     main{padding-top:28px;padding-bottom:max(64px,env(safe-area-inset-bottom))}
     .hero{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:24px}
@@ -60,10 +62,10 @@
     .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:362px;max-width:100%;flex:none}
     .actions>*{display:flex;align-items:center;justify-content:center;min-width:0;min-height:44px}
     .actions .btn,.play-badge span,.ios-badge img{width:100%;aspect-ratio:176/52;display:flex;align-items:center;justify-content:center}
-    .btn{padding:0 12px;border-radius:6px;font-size:14px;font-weight:700;border:1px solid var(--line);background:#0d1a2a;color:var(--text)}
-    .demo .btn{gap:10px;color:#f3faff;background:#0a1624;border-color:#5385a1;white-space:nowrap;letter-spacing:-.2px}
-    .demo:is(:hover,:focus-visible) .btn{border-color:var(--cyan);background:#15354b}
-    .demo svg{width:25px;height:25px;fill:none;stroke:#82e3ff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .btn{padding:0 12px;border-radius:6px;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--bg-soft);color:var(--text)}
+    .demo .btn{gap:10px;color:white;background:var(--accent);border-color:var(--accent);white-space:nowrap;letter-spacing:-.2px}
+    .demo:is(:hover,:focus-visible) .btn{border-color:var(--accent-hover);background:var(--accent-hover)}
+    .demo svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
     .btn-disabled{opacity:0.65;cursor:default}
     .play-badge span{overflow:hidden;position:relative}
     .play-badge img{position:absolute;width:100%;height:auto;display:block}
@@ -73,20 +75,20 @@
     .lead{font-size:15px;line-height:1.7;color:var(--muted);margin:0 0 20px;max-width:780px}
     .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
     .card{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-    .card h3{font-size:15px;line-height:1.35;margin:0 0 6px;color:#aee7fa}
+    .card h3{font-size:15px;line-height:1.35;margin:0 0 6px;color:var(--text)}
     .card p{font-size:13.5px;line-height:1.6;color:var(--muted);margin:0}
     .gallery{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
     .gallery::-webkit-scrollbar{display:none}
     .gallery-head{display:flex;justify-content:space-between;align-items:center;margin:30px 0 12px;gap:8px}
     .gallery-head h2{margin:0}
     .gallery-nav{display:flex;gap:8px}
-    .circle{background:#101f31;color:#def1ff;border:1px solid #40566f;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;padding:0}
-    .circle:hover{background:#284766}
+    .circle{background:var(--card);color:var(--accent);border:1px solid var(--line);border-radius:50%;width:44px;height:44px;display:grid;place-items:center;padding:0}
+    .circle:enabled:hover{background:var(--bg-soft)}
     .circle:disabled{opacity:.4;cursor:default}
     .shot{position:relative;background:none;padding:0;border:none;border-radius:12px;overflow:hidden;cursor:zoom-in;scroll-snap-align:start;flex:0 0 calc((100% - 42px)/4)}
     .shot img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}
     .shot:after{content:"";position:absolute;inset:0;border:1px solid #ffffff24;border-radius:inherit}
-    .shot:hover:after{border-color:var(--cyan)}
+    .shot:hover:after{border-color:var(--accent)}
     html:has(#viewer[open]){overflow:hidden}
     #viewer{color:white;position:fixed;inset:0;margin:0;padding:0;border:0;background:transparent;overflow:hidden;max-width:none;max-height:none;width:100%;height:100vh;height:100dvh;--inset:clamp(6px,2vw,30px)}
     #viewer::backdrop{background:#030812fa}
@@ -120,7 +122,6 @@
       .viewer-nav{top:calc(var(--tools-height) + var(--photo-height) / 2)}
     }
     @media(max-width:880px),(pointer:coarse){
-      .brand-mark{line-height:44px}
       .sections a{position:relative;height:36px}
       .sections a::after{content:"";position:absolute;inset:-4px 0}
       .language select{min-height:44px}
@@ -131,18 +132,21 @@
       .actions{width:min(100%,420px);align-self:center;gap:12px}
       .shot{flex-basis:calc((100% - 28px)/3)}
     }
-    .coming{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:56px 24px;text-align:center}
-    .coming h2{margin:0 0 8px;font-size:22px}
-    .coming p{margin:0;font-size:14px;color:var(--muted)}
-    footer{border-top:1px solid var(--line);background:#08101a;padding:24px 0 max(28px,env(safe-area-inset-bottom));font-size:13px;color:var(--soft)}
+    html[data-theme="upcoming"] body{display:flex;flex-direction:column;min-height:100svh}
+    [data-theme="upcoming"] main{width:100%}
+    [data-theme="upcoming"] footer{margin-top:auto}
+    .coming{background:linear-gradient(#defaf1,white 75%);border:1px solid var(--line);border-radius:16px;padding:60px 24px 72px;text-align:center}
+    .coming img{display:block;width:min(248px,84%);height:auto;margin:0 auto 22px}
+    .coming h1{margin:0 0 8px;font-size:26px;line-height:1.35;text-wrap:balance}
+    .coming p{margin:0;font-size:15px;color:var(--muted);text-wrap:balance}
+    footer{border-top:1px solid var(--line);background:var(--card);padding:24px 0 max(28px,env(safe-area-inset-bottom));font-size:13px;color:var(--soft)}
     .foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
     .trademark{margin-top:8px;font-size:11px;line-height:1.45;color:var(--soft)}
     @media(max-width:640px){
       .wrap{--gutter:16px}
       .head-row{min-height:56px}
-      .brand-mark{font-size:16px}
+      .brand-mark svg{width:112px}
       .brand,.language{gap:9px}
-      .brand-mark{letter-spacing:.45px}
       .sections a{padding:0 9px;font-size:11px;gap:5px}
       .sections svg{width:16px;height:16px}
       .tabs{gap:clamp(12px,4vw,20px);margin-right:-16px;padding-right:16px}
@@ -167,12 +171,14 @@
       .gallery{margin:0 -16px;padding:0 16px 4px;gap:12px;scroll-padding-left:16px}
       .shot{flex-basis:min(64vw,280px)}
       .coming{padding:40px 18px;border-radius:14px}
-      .coming h2{font-size:19px}
+      .coming h1{font-size:19px}
+      .coming p{font-size:14px}
       footer{padding:20px 0 max(24px,env(safe-area-inset-bottom));text-align:center}
       .foot-row{flex-direction:column;gap:6px}
       .trademark{margin-top:10px;font-size:10.5px}
     }
     @media(max-width:455px){
+      .brand-mark svg{width:102px}
       .sections a{padding-inline:7px}
       .sections svg{display:none}
       .language select{font-size:12px;padding-left:20px}
@@ -183,23 +189,37 @@
       .language svg{left:6px;width:18px;height:18px}
       .language:after{content:"";position:absolute;right:5px;top:17px;width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
       .language select{position:absolute;inset:0;width:100%;opacity:0}
-      .language:focus-within{outline:2px solid var(--cyan);outline-offset:1px}
+      .language:focus-within{outline:2px solid var(--accent);outline-offset:1px}
     }
     @media(max-width:360px){
+      .brand-mark svg{width:94px}
       .hero-body{--inset:12px}
       .actions{gap:8px}
       .demo .btn{padding:0 6px;gap:6px;font-size:12px}
       .demo svg{width:19px}
     }
   </style>
-  <link rel="stylesheet" href="./possiblemission/theme.css?v=2">
-  <link rel="stylesheet" href="./commuzip/theme.css?v=2">
+  <link rel="stylesheet" href="./possiblemission/theme.css?v=3">
+  <link rel="stylesheet" href="./commuzip/theme.css?v=3">
+  <link rel="stylesheet" href="./assets/game-themes.css">
 </head>
 <body>
 <header>
   <div class="wrap head-row">
     <div class="brand">
-      <a class="brand-mark" id="studio-link" href="./">SJ <span>STUDIO</span></a>
+      <a class="brand-mark" id="studio-link" href="./" aria-label="SJ Studio">
+        <svg viewBox="0 0 174 46" width="148" height="39" aria-hidden="true">
+          <g transform="translate(8 7) skewX(-12)">
+            <path d="M29 0H10a10 10 0 0 0 0 20h8a2 2 0 0 1 0 4H1v8h17a10 10 0 0 0 0-20h-8a2 2 0 0 1 0-4h19Z"/>
+            <path class="monogram" d="M32 0h15v19c0 8-5 13-13 13h-7a13 13 0 0 0 4-8h2q5 0 5-5V8h-6Z"/>
+          </g>
+          <path fill="#ffb519" d="M61 0h4v4h4v4h-4v4h-4V8h-4V4h4Z"/>
+          <g transform="translate(4)">
+            <path d="M76 18h-9a1.5 1.5 0 0 0 0 3h4a5.5 5.5 0 0 1 0 11H61v-4h9.5a1.5 1.5 0 0 0 0-3h-4a5.5 5.5 0 0 1 0-11H76Zm3-4h16v4h-5.5v14h-5V18H79Zm19 0h5v10q0 4 3.5 4t3.5-4V14h5v10q0 8.5-8.5 8.5T98 24Z"/>
+            <path fill-rule="evenodd" d="M119 14h8c6 0 9.5 3.6 9.5 9s-3.5 9-9.5 9h-8Zm5 4v10h3a5 5 0 0 0 0-10Zm16-4h5v18h-5Zm19-.5a10 9.5 0 1 0 0 19 10 9.5 0 1 0 0-19Zm0 4.3a5 5.2 0 1 0 0 10.4 5 5.2 0 1 0 0-10.4Z"/>
+          </g>
+        </svg>
+      </a>
       <nav class="sections" aria-label="SJ Studio">
         <a id="games-link" href="?game=area26" aria-current="page">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10c3 0 4 3 5 10 .7 5-2.5 6-5 3l-2-2.5H9L7 18c-2.5 3-5.7 2-5-3C3 8 4 5 7 5Z"/><path d="M5.5 10.5h5M8 8v5M15 12h.1M18 9h.1"/></svg>GAMES
@@ -570,7 +590,8 @@ function render() {
     restoreGallery = null;
     window.onresize = null;
     document.title = 'SJ Studio — ' + t.tab;
-    root.innerHTML = '<div class="coming"><h2>' + esc(t.title) + '</h2><p>' + esc(t.desc) + '</p></div>';
+    root.innerHTML = '<div class="coming"><img src="./assets/next-game.svg" width="248" height="184" alt="">' +
+      '<h1>' + esc(t.title) + '</h1><p>' + esc(t.desc) + '</p></div>';
     return;
   }
   var name = t.name || item.name;

@@ -1,11 +1,7 @@
 html[data-theme="commuzip"]{
-  --bg:#f3f7f6;--card:#fff;--line:#d6e5e4;--text:#123439;--muted:#426064;--soft:#526f72;
-  --bg-soft:#eaf2f2;--cyan:#206570;--on-accent:#fff;color-scheme:light
+  --bg:#f3f7f6;--line:#d6e5e4;--text:#123439;--muted:#426064;--soft:#526f72;
+  --bg-soft:#eaf2f2;--accent:#206570
 }
-[data-theme="commuzip"] :is(header,footer){background:#fff;border-color:var(--line)}
-[data-theme="commuzip"] .language{color:var(--text)}
-[data-theme="commuzip"] .language select{color-scheme:light}
-[data-theme="commuzip"] :is(.brand-mark span,.tab-btn[aria-selected="true"],.tab-btn:hover){color:var(--cyan)}
 .commu-banner{
   background:#246771;color:white;position:relative;isolation:isolate;overflow:hidden;
   display:flex;align-items:center;aspect-ratio:2.55;container-type:inline-size
@@ -32,13 +28,10 @@ html:lang(ja) .commu-title strong{font-size:4.1cqw}
 #ios-notice::backdrop{background:#001b20a6}
 #ios-notice h2{font-size:20px;margin:0}
 #ios-notice p{color:var(--muted);font-size:15px;margin:10px 0 20px}
-#ios-notice button{display:block;width:100%;min-height:44px;background:var(--cyan);color:white;padding:8px 16px;border:none;border-radius:8px;font-weight:700}
+#ios-notice button{display:block;width:100%;min-height:44px;background:var(--accent);color:white;padding:8px 16px;border:none;border-radius:8px;font-weight:700}
 [data-theme="commuzip"] .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
 [data-theme="commuzip"] .card{padding:18px 15px}
-[data-theme="commuzip"] .card svg{display:block;width:26px;height:26px;margin-bottom:14px;fill:none;stroke:var(--cyan);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-[data-theme="commuzip"] .card h3{color:var(--text)}
-[data-theme="commuzip"] .circle{background:white;color:var(--cyan);border-color:var(--line)}
-[data-theme="commuzip"] .circle:enabled:hover{background:var(--bg-soft)}
+[data-theme="commuzip"] .card svg{display:block;width:26px;height:26px;margin-bottom:14px;fill:none;stroke:var(--accent);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 [data-theme="commuzip"] .shot:after{border-color:var(--line)}
 .supported ul{display:flex;flex-wrap:wrap;list-style:none;gap:8px;padding:0;margin:0}
 .supported li{font-size:14px;border:1px solid var(--line);background:white;padding:5px 12px;border-radius:8px}

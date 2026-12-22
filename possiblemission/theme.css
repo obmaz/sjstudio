@@ -1,29 +1,19 @@
-html[data-theme="possiblemission"] {
+html:is([data-theme="possiblemission"],[data-theme="upcoming"]) {
   --bg:#fbfaf4;
-  --card:#fff;
   --line:#d1e3df;
   --text:#132e50;
   --muted:#405675;
   --soft:#52647c;
-  --cyan:#007567;
+  --accent:#007567;
+  --accent-hover:#00584f;
   --bg-soft:#eff6f4;
-  --on-accent:#fff;
-  color-scheme:light;
 }
-[data-theme="possiblemission"] body {
+:is([data-theme="possiblemission"],[data-theme="upcoming"]) body {
   background:radial-gradient(#172f4d10 .9px,transparent 1px) 0 0/18px 18px,var(--bg);
 }
-[data-theme="possiblemission"] :is(header,footer) {background:#fff;border-color:var(--line)}
-[data-theme="possiblemission"] .language {color:var(--text)}
-[data-theme="possiblemission"] .language select {color-scheme:light}
-[data-theme="possiblemission"] :is(.brand-mark span,.tab-btn[aria-selected="true"],.tab-btn:hover) {color:var(--cyan)}
-[data-theme="possiblemission"] :is(.hero,.card) {box-shadow:0 4px 0 #1538560d}
+:is([data-theme="possiblemission"],[data-theme="upcoming"]) :is(.hero,.card,.coming) {box-shadow:0 4px 0 #1538560d}
 [data-theme="possiblemission"] .hero-banner {transform:none}
 [data-theme="possiblemission"] .hero-tag {text-wrap:balance}
-[data-theme="possiblemission"] .demo .btn {color:#fff;background:var(--cyan);border-color:var(--cyan)}
-[data-theme="possiblemission"] .demo svg {stroke:currentColor}
-[data-theme="possiblemission"] .demo:is(:hover,:focus-visible) .btn {background:#00584f}
-[data-theme="possiblemission"] .card h3 {color:var(--text)}
 [data-theme="possiblemission"] .card:before {
   content:""; display:block; width:62px; aspect-ratio:1.2;
   background:var(--art) center / contain no-repeat; margin-bottom:9px;
@@ -33,7 +23,6 @@ html[data-theme="possiblemission"] {
 [data-theme="possiblemission"] .card:nth-child(3) {--art:url("assets/count.png")}
 [data-theme="possiblemission"] .card:nth-child(4) {--art:url("assets/mosaic.png")}
 [data-theme="possiblemission"] .lead {max-width:unset;text-wrap:pretty}
-[data-theme="possiblemission"] .circle {color:var(--cyan);background:white;border-color:var(--line)}
 [data-theme="possiblemission"] .circle:enabled:hover {background:#d5f8ed}
 @media(max-width:640px) {
   [data-theme="possiblemission"] .card {padding-left:85px;position:relative}

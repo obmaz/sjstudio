@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 40">
+  <g stroke="#3c3555" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Route -->
+    <path d="M7 29v-6a6 6 0 0 1 6-6h1M12 33h15q6 0 6-6"/>
+    <circle cx="7" cy="33" r="4" fill="#ffc15c"/>
+    <path d="M37 12c0 6-9 14-9 14s-9-8-9-14a9 9 0 0 1 18 0Z" fill="#ff7039"/>
+    <circle cx="28" cy="12" r="3.5" fill="#fff" stroke-width="2"/>
+    <!-- Circuit -->
+    <g transform="translate(40) rotate(12 20 20)">
+      <path d="M10 36V5"/>
+      <path d="M10 7c8-6 16 5 24-1v17c-8 6-16-5-24 1Z" fill="#ffddaf"/>
+      <path stroke="none" fill="#3c3555" d="M10 7q3-2 6-1.5V11q-3-.5-6 1.5Zm12 0 6 1v5.5l-6-1ZM16 11l6 1.5v5.7l-6-1.5Zm12 2.5q3 .5 6-2v5.7q-3 2.5-6 2ZM10 18.2q3-2 6-1.5v5.8q-3-.5-6 1.5Zm12 0 6 1V25l-6-1Z"/>
+      <circle cx="10" cy="5" r="3" fill="#ff7039" stroke-width="2"/>
+    </g>
+    <!-- Car -->
+    <g transform="translate(80)">
+      <path d="m7 18 4-9q1-2 3-2h12q2 0 3 2l4 9" fill="#ffc15c"/>
+      <path d="M3 16h3m28 0h3M5 29v4q0 2 2 2h3q2 0 2-2v-4m16 0v4q0 2 2 2h3q2 0 2-2v-4" fill="#3c3555"/>
+      <path d="m4 22 4-5h24l4 5v8H4Z" fill="#fff"/>
+      <path d="M9 22l4 1m14 0 4-1" stroke="#ff771c" stroke-width="3.5"/>
+      <path d="M17 26h6"/>
+    </g>
+    <!-- Camera -->
+    <g transform="translate(120)">
+      <path d="M7 11h5l3-5h10l3 5h5q4 0 4 4v15q0 4-4 4H7q-4 0-4-4V15q0-4 4-4Z" fill="#ffddaf"/>
+      <circle cx="20" cy="22" r="8" fill="#fff"/>
+      <circle cx="20" cy="22" r="3.8" stroke="none" fill="#ff7039"/>
+      <path d="M30 16h2"/>
+    </g>
+  </g>
+</svg>

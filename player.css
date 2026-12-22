@@ -1,12 +1,16 @@
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
+html[data-theme] body{background:var(--bg)}
 .head-row{min-height:54px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 main{padding:0;min-height:0}
 #player{display:block;width:100%;height:100%;border:0}
-.brand-mark:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
+.brand-mark:before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg);margin:0 6px 0 3px}
+@media(max-width:480px){.brand-mark svg{width:90px}}
+@media(max-width:360px){.brand-mark svg{width:82px}}
 @media(max-width:640px){.head-row{min-height:52px}}
 @media(max-height:480px){
   .head-row{min-height:44px}
+  .brand-mark svg{max-width:114px}
   .sections{padding:2px}
   .sections a{height:36px}
   .language,.language select{height:44px}

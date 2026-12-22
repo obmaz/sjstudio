@@ -1,0 +1,55 @@
+[data-theme="area26"] {
+  --sky:url("../area26/assets/sky.svg");
+  --horizon:url("../area26/assets/clouds.svg");
+  --features:url("../area26/assets/features.svg");
+  --shadow:#1e589015;
+}
+html[data-theme="overrun26"] {
+  --bg:#fff3eb;
+  --bg-soft:#ffede2;
+  --line:#f1d5c5;
+  --text:#272844;
+  --muted:#554659;
+  --soft:#765c64;
+  --accent:#bc401b;
+  --accent-hover:#962b0e;
+  --sky:url("../overrun26/assets/sunset.svg");
+  --horizon:url("../overrun26/assets/tide.svg");
+  --features:url("../overrun26/assets/features.svg");
+  --shadow:#99432312;
+}
+:is([data-theme="area26"],[data-theme="overrun26"]) body {
+  --scene-height:min(740px,calc(280px + 47vw));
+  background:
+    var(--sky) center top / 100% var(--scene-height) no-repeat,
+    var(--horizon) center bottom / 100% 500px no-repeat,var(--bg);
+}
+:is([data-theme="area26"],[data-theme="overrun26"]) :is(.hero,.card) {box-shadow:0 4px 0 var(--shadow)}
+:is([data-theme="area26"],[data-theme="overrun26"]) .lead {max-width:unset;text-wrap:pretty}
+:is([data-theme="area26"],[data-theme="overrun26"]) .hero-tag {text-wrap:balance}
+:is([data-theme="area26"],[data-theme="overrun26"]) .card p {text-wrap:pretty}
+[data-theme="overrun26"] .section-title:before {
+  content:"";display:inline-block;width:.85em;height:.8em;transform:skew(-24deg);
+  margin:0 .65em 0 .15em;
+  background:linear-gradient(90deg,#ed531b 38%,transparent 38% 62%,#ff9342 62%);
+}
+[data-theme="area26"] .section-title:before {
+  content:"";display:inline-block;width:1.3em;height:.85em;margin-right:.55em;
+  background:linear-gradient(90deg,#1675b9,#4fb4e1);
+  clip-path:polygon(0 0,50% 35%,100% 0,100% 27%,50% 63%,0 27%,0 39%,50% 73%,100% 39%,100% 66%,50% 100%,0 66%);
+}
+/* Each game's strip contains four equally sized illustrations in feature order. */
+:is([data-theme="area26"],[data-theme="overrun26"]) .card:before {
+  content:"";display:block;width:40px;aspect-ratio:1;margin-bottom:10px;
+  background:var(--features) var(--icon,0%) center / 400% 100% no-repeat;
+}
+.card:nth-child(2) {--icon:33.333%}
+.card:nth-child(3) {--icon:66.667%}
+.card:nth-child(4) {--icon:100%}
+@media(min-width:641px) and (max-width:915px) {
+  :is([data-theme="area26"],[data-theme="overrun26"]) .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px) {
+  :is([data-theme="area26"],[data-theme="overrun26"]) .card {position:relative;padding-left:62px}
+  :is([data-theme="area26"],[data-theme="overrun26"]) .card:before {position:absolute;left:14px;top:14px;width:34px}
+}

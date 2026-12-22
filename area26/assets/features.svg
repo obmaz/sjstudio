@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 40">
+  <g stroke="#163e74" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="#c6edff">
+    <!-- Campaigns -->
+    <circle cx="18" cy="21" r="15"/>
+    <path d="M3 21h30M18 6c-9 10-9 20 0 30 9-10 9-20 0-30ZM6 12q10 6 24 1M6 30q13-6 24 0" fill="none" stroke-width="1.8"/>
+    <path d="m30 2 3 5 6 1-4 4 1 6-6-3-5 3 1-6-4-4 6-1Z" fill="#ffc249"/>
+    <!-- Fighter -->
+    <g transform="translate(60 20) rotate(35)">
+      <path d="M-3-12q1-6 3-6t3 6l1 7 13 9v4L4 5l-1 7 5 4v2l-8-2-8 2v-2l5-4-1-7-13 3V4l13-9Z"/>
+      <path d="M0-8v6" stroke="#197aca" stroke-width="3"/>
+      <path d="M0 9v4" stroke="#f08914" stroke-width="3"/>
+    </g>
+    <!-- Supplies -->
+    <g transform="translate(80)">
+      <rect x="4" y="11" width="32" height="23" rx="4"/>
+      <path d="M13 11V8q0-3 3-3h8q3 0 3 3v3M4 20h32M10 11v23m20-23v23" fill="none"/>
+      <path d="M17 17h6v4h4v6h-4v4h-6v-4h-4v-6h4Z" fill="#ffc249" stroke-width="1.6"/>
+    </g>
+    <!-- Controls -->
+    <g transform="translate(140 20)">
+      <circle r="14"/>
+      <circle r="6" fill="#ffc249"/>
+      <path d="M0-18v9m0 18v9m-18-18h9m18 0h9"/>
+    </g>
+  </g>
+</svg>

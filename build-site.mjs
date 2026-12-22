@@ -6,7 +6,7 @@ process.chdir(import.meta.dirname);
 const out = '_site';
 await rm(out, { recursive: true, force: true });
 await mkdir(out);
-for (const entry of ['.nojekyll', 'index.html', 'language.js', 'gallery.js', 'player.js', 'player.css', 'commuzip', 'area26', 'overrun26', 'possiblemission']) {
+for (const entry of ['.nojekyll', 'index.html', 'language.js', 'gallery.js', 'player.js', 'player.css', 'assets', 'commuzip', 'area26', 'overrun26', 'possiblemission']) {
   await cp(entry, join(out, entry), {
     recursive: true,
     filter: path => !['possiblemission/play', 'possiblemission/play.zip'].includes(path),
@@ -36,11 +36,11 @@ for (const [game, path, base, title] of [
     .replace('<html lang="ko">', `<html lang="ko" data-theme="${game}">`)
     .replaceAll('./area26/assets/icon.png', `./${game}/assets/icon.png`)
     .replace(/<title>.*<\/title>/, `<title>${title} — SJ Studio</title>`)
-    .replace('</head>', '<link rel="stylesheet" href="./player.css?v=2">\n</head>');
+    .replace('</head>', '<link rel="stylesheet" href="./player.css?v=3">\n</head>');
   await writeFile(join(dir, 'index.html'), `${shell}</header>
 <main><iframe id="player" title="${title}" allow="autoplay; gamepad; fullscreen"></iframe></main>
 <script src="./language.js"></script>
-<script src="./player.js?v=2"></script>
+<script src="./player.js?v=3"></script>
 </body>
 </html>
 `);
