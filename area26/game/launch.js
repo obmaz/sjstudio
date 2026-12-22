@@ -12,16 +12,16 @@ async function loadGameFile(input, options) {
   return new Response(bytes, {headers: {'Content-Type': 'application/wasm'}});
 }
 
-// Load both files while the guide is visible, but don't run any game frames yet.
-window.prepareGame = async function ({lang, craft, onProgress, onExit}) {
-  document.documentElement.lang = lang;
+// Load both files during aircraft selection, but don't run any game frames yet.
+window.prepareGame = async function ({onProgress, onExit}) {
+  let lang;
   window.returnToHangar = onExit;
   const missing = Engine.getMissingFeatures({threads: false});
   if (missing.length) throw new Error(missing.join(', '));
   const fileSizes = await fetchAsset('sizes.json').then(response => response.json());
   const canvas = document.querySelector('canvas');
   const engine = new Engine({
-    canvas, executable: 'game', args: ['--main-pack', 'game.pck', '--', lang, craft],
+    canvas, executable: 'game',
     fileSizes, persistentPaths: [], canvasResizePolicy: 2, onProgress,
     onExit() { onExit(lang); }
   });
@@ -31,8 +31,10 @@ window.prepareGame = async function ({lang, craft, onProgress, onExit}) {
   } finally {
     window.fetch = fetchAsset;
   }
-  return async () => {
-    await engine.start();
+  return async (locale, craft) => {
+    lang = locale;
+    document.documentElement.lang = lang;
+    await engine.start({args: ['--main-pack', 'game.pck', '--', lang, craft]});
     canvas.focus({preventScroll:true});
   };
 };

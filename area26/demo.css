@@ -4,15 +4,15 @@ body{margin:0;background:#0b1420;color:#f3f8ff;font:15px/1.5 system-ui,-apple-sy
 html:lang(ja) body{word-break:normal}
 a{color:inherit;text-decoration:none}
 a:hover{color:var(--sky)}
-header{background:#090f19;border-bottom:1px solid #223448}
+header{padding-top:env(safe-area-inset-top)}
 nav,main{width:min(940px,92%);margin:auto}
-nav,footer,.launch,.models label,button,.mission{display:flex;align-items:center}
+nav,.launch,.models label,button,.mission{display:flex;align-items:center}
 nav,.launch{justify-content:space-between;gap:16px}
-nav{min-height:60px}
+nav{min-height:56px}
 nav a{font-weight:800;letter-spacing:1px;display:flex;align-items:center;gap:9px}
 nav span{font-size:26px;color:var(--sky)}
 select{color:var(--muted);border:0;background:none;font:inherit;font-size:13px;cursor:pointer;padding:8px 0}
-.sortie{margin:24px 0;border:1px solid var(--line);border-radius:16px;background:#112137;overflow:hidden}
+.sortie{margin:0 0 14px;border:1px solid var(--line);border-radius:16px;background:#112137;overflow:hidden}
 .sky{position:relative;isolation:isolate;min-height:262px;display:flex;align-items:center;overflow:hidden;background:linear-gradient(90deg,#051022fa 0%,#0a1b34d9 30%,#0c1d3522 75%),linear-gradient(transparent 62%,#11213799),url(assets/demo/canyon_flight.webp) center 60%/cover}
 .brief{max-width:56%;padding:32px}
 #jet{position:absolute;z-index:-1;right:1%;width:50%;bottom:6%;filter:drop-shadow(6px 12px 15px #07183380)}
@@ -37,10 +37,16 @@ strong{font-size:21px;color:#fff;margin-right:4px}
 small{display:block;font-size:13px;margin-top:3px;color:#a8d9ee}
 .launch{margin-top:22px}
 .launch p{font-size:14px;color:var(--muted)}
-button{font:inherit;font-weight:800;font-size:17px;color:#041a29;border:0;background:var(--sky);min-height:52px;min-width:206px;justify-content:center;border-radius:9px;gap:10px;cursor:pointer}
-button:hover{background:#aeedff}
-footer{padding:18px 0 30px;margin-top:24px;border-top:1px solid var(--line);gap:18px;color:var(--muted);font-size:13px;flex-wrap:wrap}
-footer a:first-child{color:var(--sky);font-weight:700;margin-right:auto}
+.actions button{font:inherit;font-weight:800;font-size:17px;color:#041a29;border:0;background:var(--sky);min-height:52px;min-width:166px;justify-content:center;border-radius:9px;gap:10px;cursor:pointer}
+.actions button:hover{background:#aeedff}
+
+
+.actions,.store{display:flex;align-items:center;justify-content:center;gap:10px}
+.actions{flex-shrink:0;align-items:stretch}
+.store{background:#081424;border:1px solid #57809b;border-radius:9px;padding:0 18px;font-weight:700;white-space:nowrap}
+.store:hover{border-color:var(--sky)}
+#status{text-align:center;color:var(--sky);padding:0 10px 12px}
+.actions button:disabled{opacity:.75;cursor:progress}
 @media(max-width:730px){
  nav{min-height:50px}
  .sortie{margin:14px 0 18px}
@@ -57,10 +63,10 @@ footer a:first-child{color:var(--sky);font-weight:700;margin-right:auto}
  .models span{font-size:11px}
  strong{font-size:17px}
  small{font-size:12px}
- .launch{margin-top:15px;gap:12px}
+ .launch{margin-top:15px;gap:12px;flex-direction:column;align-items:stretch}.actions>*{flex:1}.store{padding:0 6px;font-size:14px}
  .launch p{font-size:13px}
- button{min-width:145px}
- footer{gap:10px;font-size:12px}
+ .actions button{min-width:0;font-size:15px}
+
 }
 @media(max-width:510px){
  .sky{min-height:197px;background-image:linear-gradient(90deg,#071528a6,transparent 76%),linear-gradient(transparent 18%,#0b172ce8 100%),url(assets/demo/canyon_flight.webp)}
@@ -70,7 +76,7 @@ footer a:first-child{color:var(--sky);font-weight:700;margin-right:auto}
  .brief{padding:80px 16px 16px;max-width:none}
  h1{font-size:26px;margin:9px 0}
  .launch{align-items:stretch;flex-direction:column}
- button{min-height:46px}
+ .actions button{min-height:46px}
 }
 @media(max-height:480px) and (orientation:landscape){
  nav{min-height:38px}
@@ -86,6 +92,6 @@ footer a:first-child{color:var(--sky);font-weight:700;margin-right:auto}
  .models label img{width:32%;height:40px;margin:0}
  .models span,small{font-size:11px}
  strong{font-size:15px}
- .launch{margin-top:10px}
- button{min-height:42px}
+ .launch{margin-top:10px;flex-direction:row;align-items:center}.actions>*{min-width:124px}.store{padding:0 8px}
+ .actions button{min-height:42px}
 }
