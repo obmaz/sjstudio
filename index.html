@@ -66,7 +66,7 @@
     .gallery-head{display:flex;justify-content:space-between;align-items:center;margin:30px 0 12px;gap:8px}
     .gallery-head h2{margin:0}
     .gallery-nav{display:flex;gap:8px}
-    .circle{background:#101f31;color:#def1ff;border:1px solid #40566f;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;font:24px/1 system-ui;padding:0}
+    .circle{background:#101f31;color:#def1ff;border:1px solid #40566f;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;padding:0}
     .circle:hover{background:#284766}
     .circle:disabled{opacity:.4;cursor:default}
     .shot{position:relative;background:none;padding:0;border:none;border-radius:12px;overflow:hidden;cursor:zoom-in;scroll-snap-align:start;flex:0 0 calc((100% - 42px)/4)}
@@ -83,7 +83,9 @@
     #viewer button::before{content:"";position:absolute;z-index:-1;inset:3px;border-radius:50%;background:#081528a8;border:1px solid #deedff42}
     #viewer button:is(:hover,:focus-visible)::before{background:#153552ed;border-color:#86deff}
     .viewer-nav{position:absolute;top:50%;transform:translateY(-50%)}
-    .viewer-nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+    .circle svg{width:20px;height:20px}
+    .viewer-nav svg{width:24px;height:24px}
+    .circle svg,.viewer-nav svg{stroke:currentColor;fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
     #prev,#count{left:max(var(--inset),env(safe-area-inset-left))}
     #next,.viewer-tools{right:max(var(--inset),env(safe-area-inset-right))}
     #count,.viewer-tools{position:absolute;top:max(8px,env(safe-area-inset-top))}
@@ -507,8 +509,8 @@ function render() {
       t.features.map(function (f) { return '<div class="card"><h3>' + esc(f[0]) + '</h3><p>' + esc(f[1]) + '</p></div>'; }).join('') +
     '</div>' +
     '<div class="gallery-head"><h2 class="section-title">' + esc(ui.shots) + '</h2>' +
-      '<div class="gallery-nav"><button class="circle" aria-label="' + controls[1] + '">‹</button>' +
-      '<button class="circle" aria-label="' + controls[2] + '">›</button></div></div>' +
+      '<div class="gallery-nav"><button class="circle" aria-label="' + controls[1] + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>' +
+      '<button class="circle" aria-label="' + controls[2] + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></div>' +
     '<div class="gallery">' +
       screenshots.map(function (src, i) {
         return '<button class="shot"><img src="' + esc(src) + '" alt="' + esc(t.shots ? t.shots[i] : game.name + ' ' + ui.shots + ' ' + (i + 1)) + '" loading="lazy"></button>';
