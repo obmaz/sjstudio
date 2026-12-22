@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b1420">
   <link rel="icon" type="image/png" href="./area26/assets/icon.png">
   <link rel="apple-touch-icon" href="./area26/assets/icon.png">
-  <meta name="description" content="SJ Studio — Games, apps and privacy policies.">
+  <meta name="description" content="SJ Studio — Games &amp; Apps">
   <title>SJ Studio — Games &amp; Apps</title>
   <style>
     :root{
@@ -33,9 +33,7 @@
     .sections a:hover{color:var(--text)}
     .sections a[aria-current]{color:var(--on-accent,#081b26);background:var(--cyan);box-shadow:0 1px 3px #0002}
     .sections a:focus-visible{outline-offset:1px}
-    .foot-links a:hover{text-decoration:underline}
-    #privacy-link{color:var(--cyan);font-weight:650}
-    #privacy-link[hidden]{display:none}
+    .foot-row a:hover{text-decoration:underline}
     .language{position:relative;color:#cbdae9;gap:7px}
     .language svg{pointer-events:none;position:absolute;left:0}
     .language select{font:inherit;font-size:13px;color:inherit;cursor:pointer;border:none;background:transparent;padding:8px 2px 8px 24px;color-scheme:dark}
@@ -121,7 +119,6 @@
     .coming p{margin:0;font-size:14px;color:var(--muted)}
     footer{border-top:1px solid var(--line);background:#08101a;padding:24px 0 max(28px,env(safe-area-inset-bottom));font-size:13px;color:var(--soft)}
     .foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
-    .foot-links{display:flex;flex-wrap:wrap;gap:16px}
     .trademark{margin-top:8px;font-size:11px;line-height:1.45;color:var(--soft)}
     @media(max-width:640px){
       .wrap{padding-inline:16px}
@@ -223,10 +220,7 @@
 <footer>
   <div class="wrap foot-row">
     <span>© 2026 SJ Studio</span>
-    <div class="foot-links">
-      <a id="privacy-link" hidden></a>
-      <a href="mailto:commuzip@gmail.com">commuzip@gmail.com</a>
-    </div>
+    <a href="mailto:commuzip@gmail.com">commuzip@gmail.com</a>
   </div>
   <div class="wrap trademark">Google Play and the Google Play logo are trademarks of Google LLC.</div>
 </footer>
@@ -406,19 +400,19 @@ var GAMES = [
     status: 'soon',
     name: 'Next Project',
     i18n: {
-      ko: { tab: '준비 중', title: '다음 프로젝트를 준비 중입니다', desc: 'SJ Studio의 새로운 게임과 개인정보처리방침이 이곳에 차례로 공개됩니다.' },
-      en: { tab: 'Coming Soon', title: 'Next project in development', desc: 'Upcoming games and privacy policies from SJ Studio will be published here.' },
-      ja: { tab: '準備中', title: '次回作を準備中です', desc: 'SJ Studioの新しいゲームとプライバシーポリシーを順次公開します。' },
-      es: { tab: 'Próximamente', title: 'Próximo proyecto en desarrollo', desc: 'Los próximos juegos y políticas de privacidad de SJ Studio se publicarán aquí.' }
+      ko: { tab: '준비 중', title: '다음 프로젝트를 준비 중입니다', desc: 'SJ Studio의 새 게임을 이곳에서 만나보세요.' },
+      en: { tab: 'Coming Soon', title: 'Next project in development', desc: 'Discover new games from SJ Studio here.' },
+      ja: { tab: '準備中', title: '次回作を準備中です', desc: 'SJ Studioの新しいゲームをこちらでご紹介します。' },
+      es: { tab: 'Próximamente', title: 'Próximo proyecto en desarrollo', desc: 'Aquí encontrarás los próximos juegos de SJ Studio.' }
     }
   }
 ];
 
 var UI = {
-  ko: { privacy: '개인정보처리방침', playAlt: '다운로드하기 Google Play', playSoon: 'Google Play 준비 중', features: '주요 특징', shots: '스크린샷' },
-  en: { privacy: 'Privacy Policy', playAlt: 'Get it on Google Play', playSoon: 'Coming to Google Play', features: 'Key Features', shots: 'Screenshots' },
-  ja: { privacy: 'プライバシーポリシー', playAlt: 'Google Play で手に入れよう', playSoon: 'Google Play 準備中', features: '主な特徴', shots: 'スクリーンショット' },
-  es: { privacy: 'Política de privacidad', playAlt: 'Disponible en Google Play', playSoon: 'Próximamente en Google Play', features: 'Características', shots: 'Capturas' }
+  ko: { playAlt: '다운로드하기 Google Play', playSoon: 'Google Play 준비 중', features: '주요 특징', shots: '스크린샷' },
+  en: { playAlt: 'Get it on Google Play', playSoon: 'Coming to Google Play', features: 'Key Features', shots: 'Screenshots' },
+  ja: { playAlt: 'Google Play で手に入れよう', playSoon: 'Google Play 準備中', features: '主な特徴', shots: 'スクリーンショット' },
+  es: { playAlt: 'Disponible en Google Play', playSoon: 'Próximamente en Google Play', features: 'Características', shots: 'Capturas' }
 };
 
 var CONTROLS = {
@@ -524,15 +518,6 @@ function renderTabs() {
   };
 }
 
-function renderPrivacy(item, label) {
-  var link = document.getElementById('privacy-link');
-  link.hidden = item.status === 'soon';
-  if (link.hidden) return;
-  link.textContent = label;
-  var lang = item === COMMUZIP ? '' : '?lang=' + state.lang;
-  link.href = './' + item.id + '/privacy.html' + lang;
-}
-
 function render() {
   var ui = UI[state.lang];
   document.documentElement.lang = state.lang;
@@ -541,7 +526,6 @@ function render() {
   document.documentElement.dataset.theme = item.id;
   document.querySelector('meta[name="theme-color"]').content =
     getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
-  renderPrivacy(item, ui.privacy);
   document.getElementById('studio-link').href = linkFor(state.section, item.id, state.lang);
   document.getElementById('language').value = state.lang;
   var controls = CONTROLS[state.lang];
