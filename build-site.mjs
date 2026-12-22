@@ -22,6 +22,7 @@ const header = site.slice(0, boundary);
 for (const [game, path, base, title] of [
   ['possiblemission', 'possiblemission/play', '../../', 'Possible Mission'],
   ['area26', 'area26', '../', '1945 Area26'],
+  ['overrun26', 'overrun26', '../', "OverRun '26"],
 ]) {
   const dir = join(out, path);
   let embedded = await readFile(join(dir, 'index.html'), 'utf8');

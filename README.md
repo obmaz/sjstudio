@@ -17,7 +17,7 @@ SJ Studio 게임·앱 소개, 웹 게임 및 앱별 개인정보처리방침을 
 ## 상단 메뉴와 웹 게임
 
 - GAMES와 APPS는 각각 `?game=`과 `?app=`으로 연결됩니다. 같은 페이지에서 메뉴를 전환하면 마지막으로 본 게임과 언어를 기억합니다. 페이지 하단의 개인정보처리방침은 선택한 제품에 맞게 바뀝니다.
-- `node build-site.mjs`로 배포용 `_site/`를 만듭니다. Possible Mission과 Area26의 기존 시작 주소에 소개 페이지와 같은 헤더를 붙이고 그 아래에 실제 게임을 표시합니다. 전체화면에서도 SJ STUDIO 또는 GAMES를 누르면 해당 게임 소개로 돌아갑니다. 게임 파일은 상대 경로를 그대로 사용합니다.
+- `node build-site.mjs`로 배포용 `_site/`를 만듭니다. Possible Mission, Area26, OverRun '26의 시작 주소에 소개 페이지와 같은 헤더를 붙이고 그 아래에 실제 게임을 표시합니다. 전체화면에서도 SJ STUDIO 또는 GAMES를 누르면 해당 게임 소개로 돌아갑니다. 게임 파일은 상대 경로를 그대로 사용합니다.
 - 언어와 진행 중인 게임의 주소는 `player.js`에서 동기화합니다. 게임 전용 화면의 높이는 `player.css`에서 상단 메뉴를 제외한 공간에 맞춥니다.
 
 ## 커뮤집
@@ -38,6 +38,13 @@ SJ Studio 게임·앱 소개, 웹 게임 및 앱별 개인정보처리방침을 
 - `area26/index.html`에서 출격하면 같은 화면의 `game/frame.html`에서 전투가 시작됩니다. `game/guide.js`와 `game/launch.js`가 출격 시점의 언어와 기체를 전달합니다. 기존 `area26/game/` 주소도 선택 화면으로 연결됩니다.
 - 터치 기기에서는 전투 화면에서 전체화면과 가로 모드를 전환할 수 있습니다. 전체화면은 브라우저 지원이 필요합니다. 화면 방향을 고정할 수 없는 세로 화면에서는 게임과 터치 영역을 함께 회전합니다.
 - 게임 소스 저장소에서 Godot 4.8과 fonttools를 설치한 뒤 `python3 tools/export_web_demo.py --out ../sjstudio/area26/game`으로 배포 파일을 갱신합니다. 게임 데이터, gzip으로 압축한 단일 스레드 WebAssembly 엔진, Godot 로더와 오디오 스크립트, sizes.json을 한 번에 반영합니다.
+
+## OverRun '26 웹 체험판
+
+- [게임 소개](https://obmaz.github.io/sjstudio/?game=overrun26&lang=ko)의 웹 체험판 버튼을 누르면 [팜 비치](https://obmaz.github.io/sjstudio/overrun26/?lang=ko)에서 NIMORI H로 출발합니다. 별도 차량 선택 없이 자동 가속합니다. 좌우 방향키로 조향하고 아래 방향키로 제동합니다. 드리프트는 Space, 니트로는 Shift입니다.
+- 완주 또는 시간 초과 후 다시 달리거나 게임 소개로 돌아갈 수 있습니다. 로딩과 결과 화면은 한국어, 영어, 일본어, 스페인어를 지원합니다. 주행 HUD는 한국어와 영어를 지원합니다.
+- 게임은 Godot 4.8 단일 스레드 WebGL 2 빌드입니다. `overrun26/game.js`에는 다운로드 중 셰이더를 준비하는 코드가 포함됩니다. `unpack.js`가 별도 워커에서 `game.wasm.br`와 `game.pck.br`를 풀어 엔진에 전달합니다. 빌드 교체 시 `race.js`의 sizes도 압축 전 파일의 바이트 수로 갱신합니다.
+- [brotli-dec-wasm 2.3.2](https://www.npmjs.com/package/brotli-dec-wasm/v/2.3.2)의 JS와 WebAssembly 파일은 [MIT 라이선스](overrun26/brotli/LICENSE-MIT.txt)로 함께 제공합니다. 로딩 화면 이미지는 게임의 타이틀 배경과 로고를 WebP로 인코딩한 파일입니다.
 
 ## 확인과 배포
 

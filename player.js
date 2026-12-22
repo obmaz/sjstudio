@@ -3,6 +3,7 @@
 const frame = document.getElementById('player');
 const product = document.documentElement.dataset.theme;
 if (product === 'area26') document.getElementById('studio-link').textContent = '‹ AREA26';
+if (product === 'overrun26') document.getElementById('studio-link').textContent = '‹ OVERRUN';
 const language = document.getElementById('language');
 const locales = Array.from(language.options, option => option.value);
 const entry = new URL('embedded.html', location.href);

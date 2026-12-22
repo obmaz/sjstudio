@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>OverRun '26 — Palm Beach</title>
+  <link rel="stylesheet" href="race.css">
+  <link rel="preload" href="assets/palm.webp" as="image">
+  <link rel="modulepreload" href="race.js">
+</head>
+<body>
+  <canvas id="canvas" tabindex="0" aria-label="OverRun '26 — Palm Beach"></canvas>
+  <main id="cover">
+    <div id="details">
+      <img class="logo" src="assets/logo.webp" width="1296" height="387" alt="OverRun '26 — Sunset 2 Sunset">
+      <section aria-live="polite">
+        <div class="course">TOUR 01 <i></i> NIMORI H</div>
+        <h1 id="title">PALM BEACH</h1>
+        <div id="loading">
+          <div class="meter"><progress id="progress" max="100" value="0"></progress><b id="percent">0%</b></div>
+          <p id="controls"></p>
+        </div>
+        <div id="result" hidden>
+          <p id="summary"></p>
+          <div class="actions"><button id="retry" type="button"></button><a id="home" target="_top" href="../?game=overrun26"></a></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="game.js" defer></script>
+  <script type="module" src="race.js"></script>
+</body>
+</html>

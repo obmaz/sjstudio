@@ -11,3 +11,10 @@ main{padding:0;min-height:0}
   .sections a{height:27px}
   .language,.language select{height:36px}
 }
+/* Rotate the entire viewport on upright phones so browser hit testing follows the game. */
+@media(pointer:coarse){
+  html[data-theme="overrun26"] main{position:relative;container-type:size}
+  @container (aspect-ratio < 1/1){
+    html[data-theme="overrun26"] #player{position:absolute;left:100%;top:0;width:100cqh;height:100cqw;transform-origin:top left;transform:rotate(90deg)}
+  }
+}
