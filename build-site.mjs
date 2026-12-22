@@ -36,9 +36,9 @@ for (const [game, path, base, title] of [
     .replace('<html lang="ko">', `<html lang="ko" data-theme="${game}">`)
     .replaceAll('./area26/assets/icon.png', `./${game}/assets/icon.png`)
     .replace(/<title>.*<\/title>/, `<title>${title} — SJ Studio</title>`)
-    .replace('</head>', '<link rel="stylesheet" href="./player.css?v=3">\n</head>');
+    .replace('</head>', '<link rel="stylesheet" href="./player.css?v=4">\n</head>');
   await writeFile(join(dir, 'index.html'), `${shell}</header>
-<main><iframe id="player" title="${title}" allow="autoplay; gamepad; fullscreen"></iframe></main>
+<main><iframe id="player"${game === 'possiblemission' ? ' data-expandable' : ''} title="${title}" allow="autoplay; gamepad; fullscreen"></iframe></main>
 <script src="./language.js"></script>
 <script src="./player.js?v=3"></script>
 </body>
