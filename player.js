@@ -48,16 +48,7 @@ frame.onload = () => {
   const doc = frame.contentDocument;
   if (!doc || game.location.origin !== location.origin) return;
   if (product === 'area26') {
-    const oldHeader = doc.querySelector('body > header');
-    if (oldHeader) {
-      oldHeader.hidden = true;
-      doc.querySelector('main').style.paddingTop = '16px';
-    }
-    // The separate flight guide can return to aircraft selection in this same frame.
-    const back = doc.getElementById('back');
-    if (back) back.href = entry.pathname + new URL(back.href).search;
-    const privacy = doc.getElementById('privacy');
-    if (privacy) privacy.target = '_top';
+    frame.inert = false;
     doc.querySelector('form')?.addEventListener('change', () => queueMicrotask(syncLocation));
   }
   // Navigation API covers pushState and replaceState. Older engines also get UI and Back events.
@@ -74,4 +65,5 @@ frame.onload = () => {
 document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
 updateHeader(locales.includes(requested) ? requested : 'en');
 language.disabled = true;
+frame.inert = product === 'area26';
 frame.src = entry.href;

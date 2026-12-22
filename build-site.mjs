@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { cp, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 process.chdir(import.meta.dirname);
@@ -24,7 +24,12 @@ for (const [game, path, base, title] of [
   ['area26', 'area26', '../', '1945 Area26'],
 ]) {
   const dir = join(out, path);
-  await rename(join(dir, 'index.html'), join(dir, 'embedded.html'));
+  let embedded = await readFile(join(dir, 'index.html'), 'utf8');
+  if (game === 'area26') {
+    // Keep the demo's language control for its scripts, without shifting the aircraft on load.
+    embedded = embedded.replace('<header>', '<header hidden>').replace('<main>', '<main style="padding-top:16px">');
+  }
+  await writeFile(join(dir, 'embedded.html'), embedded);
   const shell = header
     .replace('<head>', `<head>\n  <base href="${base}">`)
     .replace('<html lang="ko">', `<html lang="ko" data-theme="${game}">`)
