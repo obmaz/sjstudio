@@ -70,7 +70,9 @@ function setupDisplay() {
   const notice = byId('notice');
   let timeout;
   let lockRequested = false;
-  const active = () => Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+  // Fullscreen the studio page so the return link stays above the game.
+  const displayPage = window.frameElement?.id === 'player' ? parent.document : document;
+  const active = () => Boolean(displayPage.fullscreenElement || displayPage.webkitFullscreenElement);
   function update(button, pressed, label) {
     button.setAttribute('aria-pressed', pressed);
     button.setAttribute('aria-label', label);
@@ -94,9 +96,9 @@ function setupDisplay() {
     notice.hidden = true;
     try {
       if (active()) {
-        await (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+        await (displayPage.exitFullscreen || displayPage.webkitExitFullscreen).call(displayPage);
       } else {
-        const root = document.documentElement;
+        const root = displayPage.documentElement;
         await (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
       }
     } catch {
@@ -111,8 +113,10 @@ function setupDisplay() {
     stage.classList.toggle('landscape');
     refresh();
   };
-  document.addEventListener('fullscreenchange', refresh);
-  document.addEventListener('webkitfullscreenchange', refresh);
+  for (const type of ['fullscreenchange', 'webkitfullscreenchange']) {
+    displayPage.addEventListener(type, refresh);
+    window.addEventListener('pagehide', () => displayPage.removeEventListener(type, refresh), { once: true });
+  }
   // Keep flight input focused while using the display controls.
   byId('display').onpointerdown = event => {
     if (stage.classList.contains('playing')) event.preventDefault();

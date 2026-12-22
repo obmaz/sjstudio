@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>커뮤집 — SJ Studio</title>
+  <meta name="description" content="여러 커뮤니티를 한곳에서 편하게 읽는 앱, 커뮤집">
+  <meta property="og:title" content="커뮤집">
+  <meta property="og:description" content="여러 커뮤니티를 한곳에서 편하게.">
+  <meta property="og:image" content="https://obmaz.github.io/sjstudio/commuzip/assets/app-icon.png">
+  <link rel="icon" href="./assets/app-icon.png">
+  <link rel="canonical" href="../?app=commuzip&amp;lang=ko">
+  <script>
+    const lang = new URLSearchParams(location.search).get('lang');
+    location.replace('../?app=commuzip&lang=' + (['ko','en','ja','es'].includes(lang) ? lang : 'ko'));
+  </script>
+</head>
+<body>
+  <a href="../?app=commuzip&amp;lang=ko">SJ Studio · 커뮤집</a>
+  <a href="./privacy.html">개인정보처리방침</a>
+</body>
+</html>

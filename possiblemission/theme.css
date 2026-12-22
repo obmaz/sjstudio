@@ -6,13 +6,14 @@ html[data-theme="possiblemission"] {
   --muted:#405675;
   --soft:#52647c;
   --cyan:#007567;
+  --bg-soft:#eff6f4;
+  --on-accent:#fff;
   color-scheme:light;
 }
 [data-theme="possiblemission"] body {
   background:radial-gradient(#172f4d10 .9px,transparent 1px) 0 0/18px 18px,var(--bg);
 }
 [data-theme="possiblemission"] :is(header,footer) {background:#fff;border-color:var(--line)}
-[data-theme="possiblemission"] .brand-sub {border-color:var(--line)}
 [data-theme="possiblemission"] .language {color:var(--text)}
 [data-theme="possiblemission"] .language select {color-scheme:light}
 [data-theme="possiblemission"] :is(.brand-mark span,.tab-btn[aria-selected="true"],.tab-btn:hover) {color:var(--cyan)}

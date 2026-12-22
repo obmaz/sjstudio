@@ -1,9 +1,11 @@
-# SJ Studio — Games & Privacy Policies
-SJ Studio 게임 소개, 웹 게임 및 앱별 개인정보처리방침을 제공하는 공개 저장소입니다.
+# SJ Studio — Games, Apps & Privacy Policies
+SJ Studio 게임·앱 소개, 웹 게임 및 앱별 개인정보처리방침을 제공하는 공개 저장소입니다.
 
 ## 주요 주소
 - 마이크로 사이트: `https://obmaz.github.io/sjstudio/`
 - Possible Mission 소개 페이지 [한국어](https://obmaz.github.io/sjstudio/?game=possiblemission&lang=ko) · [English](https://obmaz.github.io/sjstudio/?game=possiblemission&lang=en) · [日本語](https://obmaz.github.io/sjstudio/?game=possiblemission&lang=ja) · [Español](https://obmaz.github.io/sjstudio/?game=possiblemission&lang=es)
+- [Possible Mission 개인정보처리방침](https://obmaz.github.io/sjstudio/possiblemission/privacy.html?lang=ko) · 한국어, English, 日本語, Español
+- [커뮤집 소개](https://obmaz.github.io/sjstudio/?app=commuzip&lang=ko) · [커뮤집 개인정보 처리방침](https://obmaz.github.io/sjstudio/commuzip/privacy.html)
 - 1945 Area26 개인정보처리방침 (딥링크): `https://obmaz.github.io/sjstudio/area26/privacy.html` (`?lang=en|ko` 지원, 기본 `en`)
 - OverRun '26 개인정보처리방침 (딥링크): `https://obmaz.github.io/sjstudio/overrun26/privacy.html` (`?lang=en|ko` 지원, 기본 `en`)
 
@@ -12,17 +14,23 @@ SJ Studio 게임 소개, 웹 게임 및 앱별 개인정보처리방침을 제�
 - `<slug>/privacy.html`: 앱별 개인정보처리방침 (추후 `terms.html`, `support.html` 등도 같은 폴더에 추가)
 - `index.html`: `GAMES` 배열에 새 게임 객체를 추가하면 상단 탭이 자동으로 생성됩니다.
 
+## 상단 메뉴와 웹 게임
+
+- GAMES와 APPS는 각각 `?game=`과 `?app=`으로 연결됩니다. 같은 페이지에서 메뉴를 전환하면 마지막으로 본 게임과 언어를 기억합니다. 페이지 하단의 개인정보처리방침은 선택한 제품에 맞게 바뀝니다.
+- `node build-site.mjs`로 배포용 `_site/`를 만듭니다. Possible Mission과 Area26의 기존 시작 주소에 소개 페이지와 같은 헤더를 붙이고 그 아래에 실제 게임을 표시합니다. 전체화면에서도 SJ STUDIO 또는 GAMES를 누르면 해당 게임 소개로 돌아갑니다. 게임 파일은 상대 경로를 그대로 사용합니다.
+- 언어와 진행 중인 게임의 주소는 `player.js`에서 동기화합니다. 게임 전용 화면의 높이는 `player.css`에서 상단 메뉴를 제외한 공간에 맞춥니다.
+
+## 커뮤집
+
+- `commuzip/info.js`에서 소개와 기능, 지원 커뮤니티 목록, 스크린샷 순서를 관리합니다. `commuzip/`도 APPS의 커뮤집 탭으로 연결됩니다. 기존 커뮤집 스크린샷 13장과 아이콘은 `commuzip/assets/`에 있습니다.
+- 기존 공개 사이트 `obmaz/commuzip_info`의 `dea4fb9`에서 옮겼습니다. `commuzip/privacy.html`은 앱이 읽는 기존 문서와 동일하며, 앱은 `main` 아래의 제목, 문단, 목록을 사용합니다.
+- 기존 [소개](https://obmaz.github.io/commuzip_info/)와 [방침](https://obmaz.github.io/commuzip_info/privacy.html)은 계속 운영합니다. Google Play 등록 정보와 앱의 참조 주소를 모두 바꾸고 기존 설치 버전의 접근까지 확인한 뒤에만 이전 사이트의 종료 여부를 결정합니다.
+
 ## Possible Mission
 - `index.html`의 `possiblemission` 항목에서 언어별 소개와 스크린샷 대체 텍스트를 관리합니다. 이 탭은 `possiblemission/theme.css`로 앱과 같은 민트·크림 테마를 사용합니다.
 - 소개 영역에 [웹 버전](https://obmaz.github.io/sjstudio/possiblemission/play/?lang=ko)과 [Google Play](https://play.google.com/store/apps/details?id=com.sjstudio.possiblemission)를 나란히 표시합니다. 웹 버전은 소개 페이지에서 선택한 언어로 시작합니다.
 - 앱 저장소에서 `node tools/store/render.mjs --site=../sjstudio`를 실행하면 배너, 언어별 스크린샷 8장씩, 공용 아이콘과 특징 그림을 갱신합니다.
 - 전체 게임을 갱신할 때는 앱 저장소 루트에서 `npm ci --prefix tools/web`을 실행한 뒤 `node tools/web/export.mjs --site=../sjstudio`로 `possiblemission/play.zip`을 만듭니다. Pages 워크플로는 배포 전에 이 파일을 `possiblemission/play/`에 풀고 ZIP은 배포 대상에서 제외합니다. 방문자는 문제 사진을 플레이 중에 이 사이트에서 필요한 만큼 받습니다.
-- 로컬에서는 이 저장소 루트에서 아래 명령으로 ZIP을 풀고 서버를 시작합니다. 이전 버전의 파일이 남지 않도록 새 버전을 풀기 전에 생성 폴더 `possiblemission/play/`를 비웁니다.
-
-```bash
-unzip -q possiblemission/play.zip -d possiblemission/play
-python3 -m http.server 8000 --bind 127.0.0.1
-```
 
 ## 1945 Area26 웹 체험판
 - `/?game=area26&lang=ko`의 웹 체험판 버튼은 `area26/?lang=ko`로 연결됩니다. `ko`, `en`, `ja`, `es`를 지원합니다. 게임 파일은 출격을 누른 뒤에만 불러옵니다.
@@ -32,4 +40,13 @@ python3 -m http.server 8000 --bind 127.0.0.1
 - 게임 소스 저장소에서 Godot 4.8과 fonttools를 설치한 뒤 `python3 tools/export_web_demo.py --out ../sjstudio/area26/game`으로 배포 파일을 갱신합니다. 게임 데이터, gzip으로 압축한 단일 스레드 WebAssembly 엔진, Godot 로더와 오디오 스크립트, sizes.json을 한 번에 반영합니다.
 
 ## 확인과 배포
-- `python3 -m http.server 8000 --bind 127.0.0.1`로 이 저장소를 열고 세 게임의 탭과 언어 전환, 스크린샷 확대, 뒤로가기를 확인합니다. Area26은 기체 선택과 출격, 일시정지, 결과 화면의 Google Play 연결도 확인합니다. `main`에 푸시하면 Pages 워크플로가 배포합니다.
+
+Node.js 22 이상과 unzip이 있는 환경에서 실행합니다.
+
+```sh
+node build-site.mjs
+python3 -m http.server 8000 --bind 127.0.0.1 --directory _site
+```
+
+- 게임과 앱의 탭 전환, 언어, 스크린샷 확대, 뒤로가기, 방침 링크를 확인합니다. 웹 게임에서 상단 헤더로 돌아가고, Possible Mission의 게임별 링크도 확인합니다. Area26은 기체 선택과 출격, 일시정지, 결과 화면의 Google Play 연결도 확인합니다.
+- `main`에 푸시하면 Pages 워크플로가 `_site/`만 배포합니다.
