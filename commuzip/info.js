@@ -3,6 +3,7 @@ const COMMUZIP = {
   name: 'CommuZip',
   icon: './commuzip/assets/app-icon.png',
   assetDir: './commuzip/assets',
+  banner: communityBanner,
   playUrl: 'https://play.google.com/store/apps/details?id=com.all.community',
   screenshots: [
     '01-home', '02-reading', '03-bookmarks', '04-history', '05-alerts', '06-filter', '07-collection',
@@ -87,7 +88,7 @@ const COMMUZIP_ICONS = [
 ];
 
 function communityBanner(t) {
-  return '<div class="commu-banner">' +
+  return '<div class="hero-banner commu-banner">' +
     '<div class="commu-title"><span>COMMUZIP</span><strong>' + t.headline.map(esc).join('<br>') + '</strong></div>' +
     '<div class="phones" aria-hidden="true">' +
       '<div><img src="./commuzip/assets/10-theme.jpg" alt=""></div>' +
