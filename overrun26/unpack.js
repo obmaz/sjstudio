@@ -3,7 +3,7 @@ import init, {DecompressStream, BrotliStreamResultCode as Code} from './brotli/b
 
 const decoder = init();
 async function download(name, size) {
-  const response = await fetch(name + '.br');
+  const response = await fetch(name + '.br?v=' + size);
   if (!response.ok) throw new Error(name + ' HTTP ' + response.status);
   const bytes = new Uint8Array(size);
   const reader = response.body.getReader();
