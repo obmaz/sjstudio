@@ -31,9 +31,17 @@ html:lang(ja) .commu-title strong{font-size:4.1cqw}
 [data-theme="commuzip"] .card svg{display:block;width:26px;height:26px;margin-bottom:14px;fill:none;stroke:var(--accent);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 [data-theme="commuzip"] .shot:after{border-color:var(--line)}
 .site-count{color:var(--accent);font-size:.9em;margin-left:.15em}
+.supported{container-type:inline-size}
 .supported ul{display:flex;flex-wrap:wrap;list-style:none;gap:8px;padding:0;margin:0}
 .supported li{font-size:14px;border:1px solid var(--line);background:white;padding:5px 12px;border-radius:8px}
-.supported p{margin:14px 0 0;font-size:14px;color:var(--muted)}
+.community-next{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:18px;padding:8px 4% 8px 6%;border-radius:14px;
+  background:linear-gradient(107deg,#e1f5ee,#cbf1e5);color:#144c50
+}
+.community-next p{margin:0;font-size:clamp(16px,5cqw,25px);font-weight:800;line-height:1.32;letter-spacing:-.04em}
+html:lang(ko) .community-next p{font-size:clamp(18px,5.6cqw,25px);letter-spacing:-.055em}
+.community-next img{width:42%;max-width:163px;height:auto;flex:none}
 @media(max-width:880px){
   [data-theme="commuzip"] .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   [data-theme="commuzip"] .card:last-child{grid-column:1/-1}

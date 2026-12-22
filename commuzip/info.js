@@ -29,7 +29,7 @@ const COMMUZIP = {
         ['게시판 잠금', '나만 보고 싶은 게시판은 생체 인증이나 기기 잠금으로 보호하세요.']
       ],
       shots: ['즐겨찾기', '본문과 댓글', '북마크', '읽은 글', '관심 키워드 알림', '차단 설정', '게시판 모아보기', '제스처 이동', '커뮤니티 탐색', '화면 스타일 설정', '목록 레이아웃 설정', '글 안 검색', '백업과 복원'],
-      sites: '지원 커뮤니티', more: '더 많은 커뮤니티를 차례로 지원할 예정입니다.'
+      sites: '지원 커뮤니티', nextCommunity: ['다음엔 어디를', '담아볼까요?']
     },
     en: {
       headline: ['Your communities,', 'all in one place.'],
@@ -44,7 +44,7 @@ const COMMUZIP = {
         ['Board lock', 'Protect selected boards with biometrics or your device lock.']
       ],
       shots: ['Favorites', 'Posts and comments', 'Bookmarks', 'Reading history', 'Keyword alerts', 'Filters', 'Combined boards', 'Swipe gestures', 'Browse communities', 'Themes', 'List layout', 'Search in a post', 'Backup and restore'],
-      sites: 'Supported communities', more: 'More communities are on the way.'
+      sites: 'Supported communities', nextCommunity: ['Which community', 'is next?']
     },
     ja: {
       headline: ['いろんなコミュニティを', 'ひとつのアプリで。'],
@@ -59,7 +59,7 @@ const COMMUZIP = {
         ['掲示板のロック', '生体認証や端末のロックで掲示板を保護できます。']
       ],
       shots: ['お気に入り', '本文とコメント', 'ブックマーク', '閲覧履歴', 'キーワード通知', 'ブロック設定', '掲示板のまとめ読み', 'スワイプ操作', 'コミュニティ検索', 'テーマ', '一覧のレイアウト', '本文内検索', 'バックアップと復元'],
-      sites: '対応コミュニティ', more: '対応コミュニティは順次追加予定です。'
+      sites: '対応コミュニティ', nextCommunity: ['次はどこを', '追加しましょう？']
     },
     es: {
       headline: ['Tus comunidades,', 'en un solo lugar.'],
@@ -74,7 +74,7 @@ const COMMUZIP = {
         ['Bloqueo de foros', 'Protege tus foros con la biometría o el bloqueo del dispositivo.']
       ],
       shots: ['Favoritos', 'Publicación y comentarios', 'Marcadores', 'Historial de lectura', 'Alertas', 'Filtros', 'Foros combinados', 'Gestos', 'Explorar comunidades', 'Temas', 'Diseño de lista', 'Buscar en la publicación', 'Copia de seguridad y restauración'],
-      sites: 'Comunidades disponibles', more: 'Iremos añadiendo más comunidades.'
+      sites: 'Comunidades disponibles', nextCommunity: ['¿Qué comunidad', 'sumamos ahora?']
     }
   }
 };
@@ -99,5 +99,8 @@ function communityBanner(t) {
 function communityList(t) {
   return '<section class="supported"><h2 class="section-title">' + esc(t.sites) + ' <span class="site-count">' + COMMUZIP.communities.length + '</span></h2>' +
     '<ul lang="ko">' + COMMUZIP.communities.map(name => '<li>' + esc(name) + '</li>').join('') + '</ul>' +
-    '<p>' + esc(t.more) + '</p></section>';
+    '<div class="community-next">' +
+      '<p>' + t.nextCommunity.map(esc).join('<br>') + '</p>' +
+      '<img src="./commuzip/assets/community-folder.svg" width="170" height="122" alt="">' +
+    '</div></section>';
 }
