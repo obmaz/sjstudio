@@ -1,26 +1,59 @@
+# Pages output and local copies of compressed web game inputs.
 /possiblemission/play/
 /_site/
-# Web game packs and possiblemission/play.zip are deployment inputs.
-# Keep local test output and developer files out of the published site.
+/area26/game/game.wasm
+/overrun26/game.wasm
+/overrun26/game.pck
+
+# The published Possible Mission game is built from this one archive.
+*.zip
+!/possiblemission/play.zip
+*.tar.gz
+*.tgz
+
+# Local builds, browser captures and editor files.
+/build/
+/dist/
+/coverage/
 /.codex-attachments/
 /.vscode/
 /test-results/
 /playwright-report/
-.env
-.env.*
-!.env.example
+*.har
 .DS_Store
+._*
 Thumbs.db
 Desktop.ini
 *.tmp
+*.bak
+*~
 *.swp
 *.swo
 *.log
 
-# Android packages and local signing material.
+# Local credentials. Only the example environment file is shared.
+.env
+.env.*
+!.env.example
+.envrc
+.npmrc
+.netrc
+.aws/
+.ssh/
+credentials.json
+client_secret*.json
+service-account*.json
+service_account*.json
+serviceAccountKey*.json
+*-firebase-adminsdk-*.json
+
+# Mobile packages and local signing material.
 *.apk
 *.aab
 *.apks
+*.ipa
+*.mobileprovision
+*.p8
 *.jks
 *.keystore
 *.p12
@@ -30,13 +63,13 @@ Desktop.ini
 key.properties
 keystore.properties
 local.properties
-service-account*.json
-*-firebase-adminsdk-*.json
 
 # Per-user tools and caches.
 /.codex/
 /.agents/
 .idea/
+.cache/
+.godot/
 __pycache__/
 *.pyc
 .venv/
