@@ -41,9 +41,8 @@ small{display:block;font-size:13px;margin-top:3px;color:#a8d9ee}
 .actions button:hover{background:#aeedff}
 
 
-.actions,.store{display:flex;align-items:center;justify-content:center;gap:10px}
-.actions{flex-shrink:0;align-items:stretch}
-.store{background:#081424;border:1px solid #57809b;border-radius:9px;padding:0 18px;font-weight:700;white-space:nowrap}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex-shrink:0}
+.store{display:flex;align-items:center;justify-content:center;gap:10px;background:#081424;border:1px solid #57809b;border-radius:9px;padding:0 18px;font-weight:700;white-space:nowrap}
 .store:hover{border-color:var(--sky)}
 #status{text-align:center;color:var(--sky);padding:0 10px 12px}
 .actions button:disabled{opacity:.75;cursor:progress}
@@ -63,7 +62,8 @@ small{display:block;font-size:13px;margin-top:3px;color:#a8d9ee}
  .models span{font-size:11px}
  strong{font-size:17px}
  small{font-size:12px}
- .launch{margin-top:15px;gap:12px;flex-direction:column;align-items:stretch}.actions>*{flex:1}.store{padding:0 6px;font-size:14px}
+ .launch{margin-top:15px;gap:12px;flex-direction:column;align-items:stretch}
+ .store{padding:0 6px;font-size:14px}
  .launch p{font-size:13px}
  .actions button{min-width:0;font-size:15px}
 
@@ -92,6 +92,7 @@ small{display:block;font-size:13px;margin-top:3px;color:#a8d9ee}
  .models label img{width:32%;height:40px;margin:0}
  .models span,small{font-size:11px}
  strong{font-size:15px}
- .launch{margin-top:10px;flex-direction:row;align-items:center}.actions>*{min-width:124px}.store{padding:0 8px}
- .actions button{min-height:42px}
+ .launch{margin-top:10px;flex-direction:row;align-items:center}
+ .store{padding:0 8px}
+ .actions button{min-height:44px;min-width:0;padding-inline:12px}
 }

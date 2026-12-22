@@ -18,10 +18,9 @@
     html:lang(ja) body{word-break:normal}
     a{color:inherit;text-decoration:none;outline:none}
     button{font:inherit;cursor:pointer;outline:none}
-    .wrap{max-width:980px;margin:0 auto;padding-inline:20px}
+    .wrap{--gutter:20px;max-width:980px;margin:0 auto;padding-left:max(var(--gutter),env(safe-area-inset-left));padding-right:max(var(--gutter),env(safe-area-inset-right))}
     :focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
     header{background:#090f19;border-bottom:1px solid #223448;padding-top:env(safe-area-inset-top)}
-    .head-row{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
     .head-row,.brand,.language,.tab-btn,.tabs{display:flex;align-items:center}
     .head-row{justify-content:space-between;min-height:62px}
     .brand{gap:22px;white-space:nowrap}
@@ -39,6 +38,9 @@
     .language select{font:inherit;font-size:13px;color:inherit;cursor:pointer;border:none;background:transparent;padding:8px 2px 8px 24px;color-scheme:dark}
     .tabs{gap:28px;overflow-x:auto;scrollbar-width:none}
     .tabs::-webkit-scrollbar{display:none}
+    .tabs.has-left{--fade-left:20px}
+    .tabs.has-right{--fade-right:20px}
+    .tabs:is(.has-left,.has-right){mask-image:linear-gradient(to right,transparent,#000 var(--fade-left,0px),#000 calc(100% - var(--fade-right,0px)),transparent)}
     .tab-btn{position:relative;flex-shrink:0;padding:13px 0 16px;gap:9px;background:none;border:0;color:var(--muted);font-size:14px;font-weight:650;white-space:nowrap}
     .tab-btn img{width:24px;height:24px;border-radius:6px}
     .tab-btn[aria-selected="true"],.tab-btn:hover{color:white}
@@ -54,17 +56,18 @@
     .hero-icon{width:72px;height:72px;border-radius:16px;border:1px solid var(--line);flex-shrink:0}
     .hero-title{font-size:26px;font-weight:800;line-height:1.2;margin:0;letter-spacing:-0.3px}
     .hero-tag{font-size:14px;line-height:1.32;color:var(--muted);margin:3px 0 0}
-    /* The Google badge includes transparent padding. Match the visible button on every tab. */
-    .actions{--button-width:176px;display:flex;align-items:center;justify-content:center;gap:10px;flex-shrink:0}
-    .demo,.play-badge{width:var(--button-width);height:calc(var(--button-width) * 52 / 176);display:inline-flex;align-items:center;justify-content:center}
-    .btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;border-radius:8px;font-size:14px;font-weight:700;border:1px solid var(--line);background:#0d1a2a;color:var(--text)}
-    .demo{gap:10px;color:#f3faff;background:#0a1624;border-color:#5385a1;border-radius:6px;white-space:nowrap;letter-spacing:-.2px}
-    .demo:is(:hover,:focus-visible){border-color:var(--cyan);background:#15354b}
+    /* Keep both visual badges proportional while reserving a full touch target. */
+    .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:362px;max-width:100%;flex:none}
+    .actions>*{display:flex;align-items:center;justify-content:center;min-width:0;min-height:44px}
+    .actions .btn,.play-badge span,.ios-badge img{width:100%;aspect-ratio:176/52;display:flex;align-items:center;justify-content:center}
+    .btn{padding:0 12px;border-radius:6px;font-size:14px;font-weight:700;border:1px solid var(--line);background:#0d1a2a;color:var(--text)}
+    .demo .btn{gap:10px;color:#f3faff;background:#0a1624;border-color:#5385a1;white-space:nowrap;letter-spacing:-.2px}
+    .demo:is(:hover,:focus-visible) .btn{border-color:var(--cyan);background:#15354b}
     .demo svg{width:25px;height:25px;fill:none;stroke:#82e3ff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
     .btn-disabled{opacity:0.65;cursor:default}
-    .play-badge{overflow:hidden}
-    .play-badge img{width:100%;height:auto;display:block;flex:none}
-    /* The English 646px asset also has 41px transparent margins on the left and right. */
+    .play-badge span{overflow:hidden;position:relative}
+    .play-badge img{position:absolute;width:100%;height:auto;display:block}
+    /* The English asset has 41px transparent margins on both sides. */
     html:lang(en) .play-badge img{width:calc(100% * 646 / 564)}
     .section-title{font-size:18px;font-weight:800;margin:30px 0 12px;color:var(--text);letter-spacing:-0.2px}
     .lead{font-size:15px;line-height:1.7;color:var(--muted);margin:0 0 20px;max-width:780px}
@@ -77,7 +80,7 @@
     .gallery-head{display:flex;justify-content:space-between;align-items:center;margin:30px 0 12px;gap:8px}
     .gallery-head h2{margin:0}
     .gallery-nav{display:flex;gap:8px}
-    .circle{background:#101f31;color:#def1ff;border:1px solid #40566f;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;padding:0}
+    .circle{background:#101f31;color:#def1ff;border:1px solid #40566f;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;padding:0}
     .circle:hover{background:#284766}
     .circle:disabled{opacity:.4;cursor:default}
     .shot{position:relative;background:none;padding:0;border:none;border-radius:12px;overflow:hidden;cursor:zoom-in;scroll-snap-align:start;flex:0 0 calc((100% - 42px)/4)}
@@ -110,8 +113,22 @@
       #count{margin-left:8px}
       .viewer-tools{margin-right:4px;gap:0}
     }
+    @media(max-width:880px) and (orientation:portrait){
+      #viewer{--tools-height:calc(max(8px,env(safe-area-inset-top)) + 50px);--photo-height:calc(100dvh - var(--tools-height) - env(safe-area-inset-bottom))}
+      .photo{margin-top:var(--tools-height);height:var(--photo-height)}
+      .photo img{width:min(calc(var(--photo-height) * 9 / 16),100%)}
+      .viewer-nav{top:calc(var(--tools-height) + var(--photo-height) / 2)}
+    }
+    @media(max-width:880px),(pointer:coarse){
+      .brand-mark{line-height:44px}
+      .sections a{position:relative;height:36px}
+      .sections a::after{content:"";position:absolute;inset:-4px 0}
+      .language select{min-height:44px}
+      .tab-btn{min-height:44px}
+    }
     @media(max-width:880px){
-      .hero-body{flex-direction:column;align-items:stretch;padding:18px;gap:12px}
+      .hero-body{flex-direction:column;align-items:stretch;padding:18px;gap:16px}
+      .actions{width:min(100%,420px);align-self:center;gap:12px}
       .shot{flex-basis:calc((100% - 28px)/3)}
     }
     .coming{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:56px 24px;text-align:center}
@@ -121,26 +138,26 @@
     .foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
     .trademark{margin-top:8px;font-size:11px;line-height:1.45;color:var(--soft)}
     @media(max-width:640px){
-      .wrap{padding-inline:16px}
-      .head-row{min-height:53px}
+      .wrap{--gutter:16px}
+      .head-row{min-height:56px}
       .brand-mark{font-size:16px}
       .brand,.language{gap:9px}
       .brand-mark{letter-spacing:.45px}
-      .sections a{height:30px;padding:0 9px;font-size:11px;gap:5px}
+      .sections a{padding:0 9px;font-size:11px;gap:5px}
       .sections svg{width:16px;height:16px}
       .tabs{gap:clamp(12px,4vw,20px);margin-right:-16px;padding-right:16px}
       .tab-btn{font-size:12.5px;gap:6px;padding:9px 0 13px}
       .tab-btn img{width:20px;height:20px}
       main{padding-top:16px;padding-bottom:max(44px,env(safe-area-inset-bottom))}
       .hero{border-radius:14px;margin-bottom:18px}
-      .hero-body{flex-direction:column;align-items:stretch;padding:16px;gap:12px}
+      .hero-body{--inset:16px;padding:var(--inset);gap:var(--inset)}
       .hero-id{gap:12px;min-height:65px}
       .hero-icon{width:56px;height:56px;border-radius:13px}
       .hero-title{font-size:21px}
       .hero-tag{font-size:13px;margin-top:3px}
-      .actions{--button-width:min(39vw,165px,calc(50vw - 38px));margin-top:2px;padding-top:10px;border-top:1px solid var(--line)}
-      .demo{font-size:13px;gap:7px;padding:0 10px}
-      .demo svg{width:21px;height:21px}
+      .actions{padding-top:var(--inset);border-top:1px solid var(--line)}
+      .demo .btn{font-size:clamp(13px,3.4vw,15px);gap:8px;padding:0 8px}
+      .demo svg{width:clamp(21px,5.5vw,25px);height:auto}
       .lead{font-size:14px;line-height:1.68;margin-bottom:16px}
       .section-title{font-size:16px;margin:24px 0 10px}
       .grid{grid-template-columns:minmax(0,1fr);gap:10px}
@@ -161,20 +178,21 @@
     }
     @media(max-width:380px){
       :is(html:lang(en),html:lang(es)) .hero-id{min-height:85px}
-      .language{width:35px;height:40px;justify-content:center}
-      .language svg{left:2px;width:18px;height:18px}
-      .language:after{content:"";position:absolute;right:2px;top:16px;width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
+      .language{width:44px;height:44px;justify-content:center}
+      .language svg{left:6px;width:18px;height:18px}
+      .language:after{content:"";position:absolute;right:5px;top:17px;width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
       .language select{position:absolute;inset:0;width:100%;opacity:0}
       .language:focus-within{outline:2px solid var(--cyan);outline-offset:1px}
     }
-    @media(max-width:345px){
-      .actions{gap:7px}
-      .demo{padding:0 6px;gap:5px;font-size:12px}
+    @media(max-width:360px){
+      .hero-body{--inset:12px}
+      .actions{gap:8px}
+      .demo .btn{padding:0 6px;gap:6px;font-size:12px}
       .demo svg{width:19px}
     }
   </style>
-  <link rel="stylesheet" href="./possiblemission/theme.css">
-  <link rel="stylesheet" href="./commuzip/theme.css">
+  <link rel="stylesheet" href="./possiblemission/theme.css?v=2">
+  <link rel="stylesheet" href="./commuzip/theme.css?v=2">
 </head>
 <body>
 <header>
@@ -466,6 +484,23 @@ function navigate(section, id, lang) {
   restorePage();
 }
 
+function updateTabEdges() {
+  var host = document.getElementById('game-tabs');
+  host.classList.toggle('has-left', host.scrollLeft > 1);
+  host.classList.toggle('has-right', host.scrollLeft + host.clientWidth < host.scrollWidth - 1);
+}
+
+function revealSelectedTab() {
+  var host = document.getElementById('game-tabs');
+  var active = host.querySelector('[aria-selected="true"]');
+  var tab = active.getBoundingClientRect();
+  var strip = host.getBoundingClientRect();
+  if (tab.left < strip.left + 20 || tab.right > strip.right - 20) {
+    host.scrollLeft += tab.left - strip.left - (strip.width - tab.width) / 2;
+  }
+  updateTabEdges();
+}
+
 function renderTabs() {
   ['game', 'app'].forEach(function (section) {
     var link = document.getElementById(section + 's-link');
@@ -493,10 +528,7 @@ function renderTabs() {
   var active = host.querySelector('[aria-selected="true"]');
   document.getElementById('app-root').setAttribute('aria-labelledby', active.id);
   if (hadFocus) active.focus({preventScroll:true});
-  if (active.offsetLeft < host.scrollLeft + host.offsetLeft ||
-      active.offsetLeft + active.offsetWidth > host.scrollLeft + host.offsetLeft + host.clientWidth) {
-    host.scrollLeft = active.offsetLeft - host.offsetLeft - (host.clientWidth - active.offsetWidth) / 2;
-  }
+  revealSelectedTab();
   host.onclick = function (event) {
     var tab = event.target.closest('[role="tab"]');
     if (tab) navigate(state.section, tab.dataset[state.section], state.lang);
@@ -544,10 +576,10 @@ function render() {
   document.title = name + ' — SJ Studio';
   var badgeUrl = 'https://play.google.com/intl/en_us/badges/static/images/badges/' + state.lang + '_badge_web_generic.png';
   var playEl = item.playUrl
-    ? '<a class="play-badge" href="' + esc(item.playUrl) + '" target="_blank" rel="noopener"><img src="' + esc(badgeUrl) + '" alt="' + esc(ui.playAlt) + '"></a>'
+    ? '<a class="play-badge" href="' + esc(item.playUrl) + '" target="_blank" rel="noopener"><span><img src="' + esc(badgeUrl) + '" alt="' + esc(ui.playAlt) + '"></span></a>'
     : '<span class="btn btn-disabled">' + esc(ui.playSoon) + '</span>';
-  var webButton = item.webPath ? '<a class="btn demo" href="' + esc(item.webPath) + '?lang=' + state.lang + '">' +
-    '<svg viewBox="0 0 26 24" aria-hidden="true"><path d="M7 5h12c3 0 4 3 5 10 .7 5-2.5 6-5 3l-2.2-2.5H9.2L7 18c-2.5 3-5.7 2-5-3C3 8 4 5 7 5Z"/><path d="M6 10.5h5M8.5 8v5M16 11.8h.1M19 9h.1" /></svg>' + esc(t.webLabel || controls[0]) + '</a>' : '';
+  var webButton = item.webPath ? '<a class="demo" href="' + esc(item.webPath) + '?lang=' + state.lang + '"><span class="btn">' +
+    '<svg viewBox="0 0 26 24" aria-hidden="true"><path d="M7 5h12c3 0 4 3 5 10 .7 5-2.5 6-5 3l-2.2-2.5H9.2L7 18c-2.5 3-5.7 2-5-3C3 8 4 5 7 5Z"/><path d="M6 10.5h5M8.5 8v5M16 11.8h.1M19 9h.1" /></svg>' + esc(t.webLabel || controls[0]) + '</span></a>' : '';
   var assetLang = (!item.assetLangs || item.assetLangs.indexOf(state.lang) !== -1) ? state.lang : item.assetLangs[0];
   var bannerSrc = item.assetDir + '/' + assetLang + '/feature.jpg';
   var banner = isCommuZip ? communityBanner(t) :
@@ -601,6 +633,8 @@ document.getElementById('language').addEventListener('change', function () {
   navigate(state.section, state.item.id, this.value);
 });
 
+document.getElementById('game-tabs').addEventListener('scroll', updateTabEdges);
+window.addEventListener('resize', revealSelectedTab);
 window.addEventListener('popstate', restorePage);
 restorePage();
 </script>

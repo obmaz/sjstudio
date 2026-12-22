@@ -20,9 +20,9 @@ html[data-theme="possiblemission"] {
 [data-theme="possiblemission"] :is(.hero,.card) {box-shadow:0 4px 0 #1538560d}
 [data-theme="possiblemission"] .hero-banner {transform:none}
 [data-theme="possiblemission"] .hero-tag {text-wrap:balance}
-[data-theme="possiblemission"] .demo {color:#fff;background:var(--cyan);border-color:var(--cyan)}
+[data-theme="possiblemission"] .demo .btn {color:#fff;background:var(--cyan);border-color:var(--cyan)}
 [data-theme="possiblemission"] .demo svg {stroke:currentColor}
-[data-theme="possiblemission"] .demo:is(:hover,:focus-visible) {background:#00584f}
+[data-theme="possiblemission"] .demo:is(:hover,:focus-visible) .btn {background:#00584f}
 [data-theme="possiblemission"] .card h3 {color:var(--text)}
 [data-theme="possiblemission"] .card:before {
   content:""; display:block; width:62px; aspect-ratio:1.2;

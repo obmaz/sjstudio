@@ -24,7 +24,7 @@ button{background:#ff902f;color:#071323;border-color:#ffad50}
 @media(max-height:460px){
   .logo{width:min(33vw,58vh);margin-bottom:5vh}
   .actions{margin-top:12px;gap:10px}
-  button,a{min-height:40px;padding:7px 16px;font-size:14px}
+  button,a{min-height:44px;padding:7px 16px;font-size:14px}
   p{margin:6px 0 0}
 }
 @media(orientation:portrait){
