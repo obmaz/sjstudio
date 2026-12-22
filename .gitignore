@@ -1,2 +1,43 @@
 /possiblemission/play/
 /_site/
+# Web game packs and possiblemission/play.zip are deployment inputs.
+# Keep local test output and developer files out of the published site.
+/.codex-attachments/
+/.vscode/
+/test-results/
+/playwright-report/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.tmp
+*.swp
+*.swo
+*.log
+
+# Android packages and local signing material.
+*.apk
+*.aab
+*.apks
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+key.properties
+keystore.properties
+local.properties
+service-account*.json
+*-firebase-adminsdk-*.json
+
+# Per-user tools and caches.
+/.codex/
+/.agents/
+.idea/
+__pycache__/
+*.pyc
+.venv/
+node_modules/
