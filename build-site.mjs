@@ -1,12 +1,12 @@
 import { execFileSync } from 'node:child_process';
-import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { copyFile, cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 process.chdir(import.meta.dirname);
 const out = '_site';
 await rm(out, { recursive: true, force: true });
 await mkdir(out);
-for (const entry of ['.nojekyll', 'index.html', 'language.js', 'gallery.js', 'player.js', 'player.css', 'assets', 'commuzip', 'area26', 'overrun26', 'possiblemission']) {
+for (const entry of ['index.html', 'language.js', 'gallery.js', 'player.js', 'player.css', 'assets', 'commuzip', 'area26', 'overrun26', 'possiblemission']) {
   await cp(entry, join(out, entry), {
     recursive: true,
     filter: path => !['possiblemission/play', 'possiblemission/play.zip'].includes(path),
@@ -25,12 +25,7 @@ for (const [game, path, base, title] of [
   ['overrun26', 'overrun26', '../', "OverRun '26"],
 ]) {
   const dir = join(out, path);
-  let embedded = await readFile(join(dir, 'index.html'), 'utf8');
-  if (game === 'area26') {
-    // Keep the demo's language control for its scripts, without shifting the aircraft on load.
-    embedded = embedded.replace('<header>', '<header hidden>').replace('<main>', '<main style="padding-top:16px">');
-  }
-  await writeFile(join(dir, 'embedded.html'), embedded);
+  await copyFile(join(dir, 'index.html'), join(dir, 'embedded.html'));
   const shell = header
     .replace('<head>', `<head>\n  <base href="${base}">`)
     .replace('<html lang="ko">', `<html lang="ko" data-theme="${game}">`)
@@ -40,7 +35,7 @@ for (const [game, path, base, title] of [
   await writeFile(join(dir, 'index.html'), `${shell}</header>
 <main><iframe id="player"${game === 'possiblemission' ? ' data-expandable' : ''} title="${title}" allow="autoplay; gamepad; fullscreen"></iframe></main>
 <script src="./language.js"></script>
-<script src="./player.js?v=3"></script>
+<script src="./player.js?v=4"></script>
 </body>
 </html>
 `);

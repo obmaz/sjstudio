@@ -29,6 +29,11 @@ const frame = byId('game');
 const retry = byId('retry');
 const statusLine = byId('status');
 const touchDevice = navigator.maxTouchPoints > 0 || matchMedia('(pointer: coarse)').matches;
+const url = new URL(location.href);
+const requested = url.searchParams.get('lang') || navigator.language.slice(0, 2);
+let lang = Object.hasOwn(messages, requested) ? requested : 'en';
+document.documentElement.lang = lang;
+let refreshDisplay;
 
 function setupDisplay() {
   const full = byId('fullscreen');
@@ -42,11 +47,10 @@ function setupDisplay() {
   function update(button, pressed, label) {
     button.setAttribute('aria-pressed', pressed);
     button.setAttribute('aria-label', label);
-    button.querySelector('span').textContent = label;
     button.title = label;
   }
   function refresh() {
-    const labels = messages[language.value];
+    const labels = messages[lang];
     update(full, active(), active() ? labels.exit : labels.full);
     const landscape = stage.classList.contains('landscape');
     update(wide, landscape, landscape ? labels.auto : labels.wide);
@@ -69,7 +73,7 @@ function setupDisplay() {
         await (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
       }
     } catch {
-      notice.textContent = messages[language.value].unavailable;
+      notice.textContent = messages[lang].unavailable;
       notice.hidden = false;
       clearTimeout(timeout);
       timeout = setTimeout(() => { notice.hidden = true; }, 3500);
@@ -89,13 +93,13 @@ function setupDisplay() {
     if (stage.classList.contains('playing')) event.preventDefault();
   };
   refresh();
-  language.addEventListener('change', refresh);
+  refreshDisplay = refresh;
   byId('display').hidden = false;
 }
 
 let progress = 0;
 function showProgress() {
-  const labels = messages[language.value];
+  const labels = messages[lang];
   statusLine.textContent = retry.hidden ? labels.loading + (progress ? ' ' + progress + '%' : '…') : labels.error;
   retry.textContent = labels.retry;
 }
@@ -112,18 +116,27 @@ function failed(error) {
   showProgress();
 }
 
-language.addEventListener('change', () => {
+// The studio header can switch languages without restarting a flight.
+window.setDemoLanguage = next => {
+  if (!Object.hasOwn(messages, next)) return;
+  lang = next;
+  document.documentElement.lang = lang;
+  url.searchParams.set('lang', lang);
+  history.replaceState(null, '', url);
   showProgress();
-  frame.contentWindow.setDemoLanguage?.(language.value);
+  refreshDisplay?.();
+  frame.contentWindow.setDemoLanguage?.(lang);
   if (stage.classList.contains('playing')) frame.contentWindow.focus();
-});
+};
 retry.onclick = () => location.reload();
 frame.onerror = failed;
 frame.onload = async () => {
   try {
     const run = await frame.contentWindow.prepareGame({onProgress, onExit: () => failed('Game stopped')});
     frame.inert = false;
-    await run(language.value, url.searchParams.get('craft') === 'swift' ? 'swift' : 'kestrel');
+    const initialLang = lang;
+    await run(initialLang, url.searchParams.get('craft') === 'swift' ? 'swift' : 'kestrel');
+    if (lang !== initialLang) frame.contentWindow.setDemoLanguage?.(lang);
     byId('loading').hidden = true;
     stage.classList.add('playing');
     if (touchDevice) setupDisplay();

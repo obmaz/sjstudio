@@ -35,10 +35,8 @@ function syncLocation() {
 }
 
 language.onchange = () => {
-  const inner = frame.contentDocument?.getElementById('language');
-  if (product === 'area26' && inner && !inner.disabled) {
-    inner.value = language.value;
-    inner.dispatchEvent(new Event('change'));
+  if (product === 'area26' && frame.contentWindow.setDemoLanguage) {
+    frame.contentWindow.setDemoLanguage(language.value);
     syncLocation();
     return;
   }
@@ -51,10 +49,7 @@ frame.onload = () => {
   const game = frame.contentWindow;
   const doc = frame.contentDocument;
   if (!doc || game.location.origin !== location.origin) return;
-  if (product === 'area26') {
-    frame.inert = false;
-    doc.querySelector('form')?.addEventListener('change', () => queueMicrotask(syncLocation));
-  }
+  if (product === 'area26') frame.inert = false;
   // Navigation API covers pushState and replaceState. Older engines also get UI and Back events.
   game.navigation?.addEventListener('currententrychange', syncLocation);
   game.addEventListener('popstate', syncLocation);
