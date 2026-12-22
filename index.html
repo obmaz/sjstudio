@@ -46,15 +46,19 @@
     .hero-id>div{min-width:0}
     .hero-icon{width:72px;height:72px;border-radius:16px;border:1px solid var(--line);flex-shrink:0}
     .hero-title{font-size:26px;font-weight:800;line-height:1.2;margin:0;letter-spacing:-0.3px}
-    .hero-tag{font-size:14px;line-height:1.45;color:var(--muted);margin:5px 0 0}
-    .actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;flex-shrink:0}
+    .hero-tag{font-size:14px;line-height:1.32;color:var(--muted);margin:3px 0 0}
+    /* The Google badge includes transparent padding. Match the visible button on every tab. */
+    .actions{--button-width:176px;display:flex;align-items:center;justify-content:center;gap:10px;flex-shrink:0}
+    .demo,.play-badge{width:var(--button-width);height:calc(var(--button-width) * 52 / 176);display:inline-flex;align-items:center;justify-content:center}
     .btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;border-radius:8px;font-size:14px;font-weight:700;border:1px solid var(--line);background:#0d1a2a;color:var(--text)}
-    .demo{gap:10px;color:#f3faff;background:#0a1624;border-color:#5385a1;min-width:150px;height:52px;white-space:nowrap;letter-spacing:-.2px}
+    .demo{gap:10px;color:#f3faff;background:#0a1624;border-color:#5385a1;border-radius:6px;white-space:nowrap;letter-spacing:-.2px}
     .demo:is(:hover,:focus-visible){border-color:var(--cyan);background:#15354b}
     .demo svg{width:25px;height:25px;fill:none;stroke:#82e3ff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
     .btn-disabled{opacity:0.65;cursor:default}
-    .play-badge{display:inline-block;line-height:0}
-    .play-badge img{height:68px;width:auto;display:block}
+    .play-badge{overflow:hidden}
+    .play-badge img{width:100%;height:auto;display:block;flex:none}
+    /* The English 646px asset also has 41px transparent margins on the left and right. */
+    html:lang(en) .play-badge img{width:calc(100% * 646 / 564)}
     .section-title{font-size:18px;font-weight:800;margin:30px 0 12px;color:var(--text);letter-spacing:-0.2px}
     .lead{font-size:15px;line-height:1.7;color:var(--muted);margin:0 0 20px;max-width:780px}
     .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
@@ -101,7 +105,6 @@
     }
     @media(max-width:880px){
       .hero-body{flex-direction:column;align-items:stretch;padding:18px;gap:12px}
-      .actions{justify-content:center}
       .shot{flex-basis:calc((100% - 28px)/3)}
     }
     .coming{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:56px 24px;text-align:center}
@@ -123,14 +126,12 @@
       main{padding-top:16px;padding-bottom:max(44px,env(safe-area-inset-bottom))}
       .hero{border-radius:14px;margin-bottom:18px}
       .hero-body{flex-direction:column;align-items:stretch;padding:16px;gap:12px}
-      .hero-id{gap:12px}
+      .hero-id{gap:12px;min-height:65px}
       .hero-icon{width:56px;height:56px;border-radius:13px}
       .hero-title{font-size:21px}
       .hero-tag{font-size:13px;margin-top:3px}
-      .actions{justify-content:center;margin-top:2px;padding-top:10px;border-top:1px solid rgba(38,63,91,0.65)}
-      .play-badge{margin:-6px 0}
-      .play-badge img{height:clamp(50px,15vw,64px)}
-      .demo{font-size:13px;min-width:clamp(110px,35vw,150px);height:clamp(38px,11.6vw,50px);gap:7px;padding:0 10px}
+      .actions{--button-width:min(39vw,165px,calc(50vw - 38px));margin-top:2px;padding-top:10px;border-top:1px solid var(--line)}
+      .demo{font-size:13px;gap:7px;padding:0 10px}
       .demo svg{width:21px;height:21px}
       .lead{font-size:14px;line-height:1.68;margin-bottom:16px}
       .section-title{font-size:16px;margin:24px 0 10px}
@@ -145,6 +146,9 @@
       footer{padding:20px 0 max(24px,env(safe-area-inset-bottom));text-align:center}
       .foot-row{flex-direction:column;gap:6px}
       .trademark{margin-top:10px;font-size:10.5px}
+    }
+    @media(max-width:380px){
+      :is(html:lang(en),html:lang(es)) .hero-id{min-height:85px}
     }
     @media(max-width:345px){
       .actions{gap:7px}
@@ -207,6 +211,7 @@ var GAMES = [
     name: '1945 Area26',
     icon: './area26/assets/icon.png',
     assetDir: './area26/assets',
+    webPath: './area26/',
     playUrl: 'https://play.google.com/store/apps/details?id=com.sjstudio.area26',
     screenshotCount: 8,
     i18n: {
@@ -310,11 +315,12 @@ var GAMES = [
     status: 'testing',
     icon: './possiblemission/assets/icon.png',
     assetDir: './possiblemission/assets',
+    webPath: './possiblemission/play/',
     playUrl: 'https://play.google.com/store/apps/details?id=com.sjstudio.possiblemission',
     screenshotCount: 8,
     i18n: {
       ko: {
-        testNote: '테스트 중 · 참여 계정으로 열어 주세요',
+        webLabel: '웹 버전',
         tagline: '다양한 미니게임으로 즐기는 두뇌 트레이닝',
         lead: '오늘은 기억력을 시험해 볼까요, 순발력을 발휘해 볼까요? 매일 바뀌는 추천 게임으로 가볍게 한 판 시작해 보세요.',
         features: [
@@ -326,7 +332,7 @@ var GAMES = [
         shots: ['오늘의 두뇌 운동과 게임 선택 화면', '카페에서 다른 곳 5개 찾기', '메모리 매치', '같은 그림 콕', '찰나의 카운팅', '컬러 트랩', '모자이크 줌아웃', '플래시 암산']
       },
       en: {
-        testNote: 'In testing · Use your tester account',
+        webLabel: 'Play online',
         tagline: 'A mix of quick games to exercise your mind',
         lead: 'Test your memory or see how fast you can think. Take a short break and jump into a different featured game each day.',
         features: [
@@ -338,7 +344,7 @@ var GAMES = [
         shots: ['Daily workout and game selection', 'Five differences at the café', 'Memory Match', 'Tap the Match', 'Flash Count', 'Color Trap', 'Pixel Reveal', 'Flash Math']
       },
       ja: {
-        testNote: 'テスト中 · 参加アカウントで開いてください',
+        webLabel: 'Web版で遊ぶ',
         tagline: 'いろいろなミニゲームで楽しく頭の体操',
         lead: '今日は記憶力を試してみる？ それとも瞬発力に挑戦？ ちょっとした空き時間に、日替わりのおすすめゲームで遊んでみよう。',
         features: [
@@ -350,7 +356,7 @@ var GAMES = [
         shots: ['今日の脳トレとゲーム選択画面', 'カフェで5つの間違い探し', '神経衰弱', 'おそろい探し', '瞬間カウント', 'カラートラップ', 'モザイククイズ', 'フラッシュ暗算']
       },
       es: {
-        testNote: 'En pruebas · Usa tu cuenta de prueba',
+        webLabel: 'Jugar online',
         tagline: 'Minijuegos variados para ejercitar la mente',
         lead: '¿Hoy te apetece poner a prueba tu memoria o tu rapidez mental? Aprovecha una pausa para probar el juego recomendado del día.',
         features: [
@@ -479,8 +485,8 @@ function render() {
   var playEl = game.playUrl
     ? '<a class="play-badge" href="' + esc(game.playUrl) + '" target="_blank" rel="noopener"><img src="' + esc(badgeUrl) + '" alt="' + esc(ui.playAlt) + '"></a>'
     : '<span class="btn btn-disabled">' + esc(ui.playSoon) + '</span>';
-  var trial = game.id === 'area26' ? '<a class="btn demo" href="./area26/?lang=' + state.lang + '">' +
-    '<svg viewBox="0 0 26 24" aria-hidden="true"><path d="M7 5h12c3 0 4 3 5 10 .7 5-2.5 6-5 3l-2.2-2.5H9.2L7 18c-2.5 3-5.7 2-5-3C3 8 4 5 7 5Z"/><path d="M6 10.5h5M8.5 8v5M16 11.8h.1M19 9h.1" /></svg>' + controls[0] + '</a>' : '';
+  var webButton = game.webPath ? '<a class="btn demo" href="' + esc(game.webPath) + '?lang=' + state.lang + '">' +
+    '<svg viewBox="0 0 26 24" aria-hidden="true"><path d="M7 5h12c3 0 4 3 5 10 .7 5-2.5 6-5 3l-2.2-2.5H9.2L7 18c-2.5 3-5.7 2-5-3C3 8 4 5 7 5Z"/><path d="M6 10.5h5M8.5 8v5M16 11.8h.1M19 9h.1" /></svg>' + esc(t.webLabel || controls[0]) + '</a>' : '';
   var assetLang = (!game.assetLangs || game.assetLangs.indexOf(state.lang) !== -1) ? state.lang : game.assetLangs[0];
   var bannerSrc = game.assetDir + '/' + assetLang + '/feature.jpg';
   var screenshots = [];
@@ -499,7 +505,7 @@ function render() {
           '</div>' +
         '</div>' +
         '<div class="actions">' +
-          trial + playEl + (game.status === 'testing' ? '<small class="test-note">' + esc(t.testNote) + '</small>' : '') +
+          webButton + playEl +
         '</div>' +
       '</div>' +
     '</section>' +

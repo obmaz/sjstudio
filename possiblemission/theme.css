@@ -19,8 +19,9 @@ html[data-theme="possiblemission"] {
 [data-theme="possiblemission"] :is(.hero,.card) {box-shadow:0 4px 0 #1538560d}
 [data-theme="possiblemission"] .hero-banner {transform:none}
 [data-theme="possiblemission"] .hero-tag {text-wrap:balance}
-[data-theme="possiblemission"] .actions {display:grid;justify-items:center;gap:0;border-color:var(--line)}
-[data-theme="possiblemission"] .test-note {font-size:12px;font-weight:600;color:var(--cyan);text-align:center}
+[data-theme="possiblemission"] .demo {color:#fff;background:var(--cyan);border-color:var(--cyan)}
+[data-theme="possiblemission"] .demo svg {stroke:currentColor}
+[data-theme="possiblemission"] .demo:is(:hover,:focus-visible) {background:#00584f}
 [data-theme="possiblemission"] .card h3 {color:var(--text)}
 [data-theme="possiblemission"] .card:before {
   content:""; display:block; width:62px; aspect-ratio:1.2;
@@ -36,5 +37,4 @@ html[data-theme="possiblemission"] {
 @media(max-width:640px) {
   [data-theme="possiblemission"] .card {padding-left:85px;position:relative}
   [data-theme="possiblemission"] .card:before {position:absolute;left:12px;top:14px;width:58px}
-  [data-theme="possiblemission"] .actions {justify-content:center;gap:5px}
 }

@@ -1,5 +1,5 @@
 # SJ Studio — Games & Privacy Policies
-SJ Studio 게임 홍보 마이크로 사이트 및 앱별 개인정보처리방침 전용 공개 저장소입니다. (GitHub Pages: `https://obmaz.github.io/sjstudio/`)
+SJ Studio 게임 소개, 웹 게임 및 앱별 개인정보처리방침을 제공하는 공개 저장소입니다.
 
 ## 주요 주소
 - 마이크로 사이트: `https://obmaz.github.io/sjstudio/`
@@ -14,8 +14,15 @@ SJ Studio 게임 홍보 마이크로 사이트 및 앱별 개인정보처리방�
 
 ## Possible Mission
 - `index.html`의 `possiblemission` 항목에서 언어별 소개와 스크린샷 대체 텍스트를 관리합니다. 이 탭은 `possiblemission/theme.css`로 앱과 같은 민트·크림 테마를 사용합니다.
-- 앱 저장소에서 `node tools/store/render.mjs --site=../sjstudio`를 실행하면 배너, 스크린샷 8장씩, 공용 아이콘과 특징 그림을 갱신합니다. 공개 저장소에는 웹용 이미지와 소개만 올립니다.
-- [Google Play 테스트](https://play.google.com/store/apps/details?id=com.sjstudio.possiblemission)는 참여 계정으로 확인합니다. 정식 공개 후 `status`를 `released`로 변경하면 테스트 안내가 사라집니다.
+- 소개 영역에 [웹 버전](https://obmaz.github.io/sjstudio/possiblemission/play/?lang=ko)과 [Google Play](https://play.google.com/store/apps/details?id=com.sjstudio.possiblemission)를 나란히 표시합니다. 웹 버전은 소개 페이지에서 선택한 언어로 시작합니다.
+- 앱 저장소에서 `node tools/store/render.mjs --site=../sjstudio`를 실행하면 배너, 언어별 스크린샷 8장씩, 공용 아이콘과 특징 그림을 갱신합니다.
+- 전체 게임을 갱신할 때는 앱 저장소 루트에서 `npm ci --prefix tools/web`을 실행한 뒤 `node tools/web/export.mjs --site=../sjstudio`로 `possiblemission/play.zip`을 만듭니다. Pages 워크플로는 배포 전에 이 파일을 `possiblemission/play/`에 풀고 ZIP은 배포 대상에서 제외합니다. 방문자는 문제 사진을 플레이 중에 이 사이트에서 필요한 만큼 받습니다.
+- 로컬에서는 이 저장소 루트에서 아래 명령으로 ZIP을 풀고 서버를 시작합니다. 이전 버전의 파일이 남지 않도록 새 버전을 풀기 전에 생성 폴더 `possiblemission/play/`를 비웁니다.
+
+```bash
+unzip -q possiblemission/play.zip -d possiblemission/play
+python3 -m http.server 8000 --bind 127.0.0.1
+```
 
 ## 1945 Area26 웹 체험판
 - `/?game=area26&lang=ko`의 웹 체험판 버튼은 `area26/?lang=ko`로 연결됩니다. `ko`, `en`, `ja`, `es`를 지원합니다. 게임 파일은 출격을 누른 뒤에만 불러옵니다.
