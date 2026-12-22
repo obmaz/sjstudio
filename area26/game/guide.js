@@ -26,11 +26,11 @@ const messages = {
 const byId = id => document.getElementById(id);
 const stage = byId('stage');
 const frame = byId('game');
-const launch = form.querySelector('button');
+const retry = byId('retry');
 const statusLine = byId('status');
 const touchDevice = navigator.maxTouchPoints > 0 || matchMedia('(pointer: coarse)').matches;
 
-function setupDisplay(labels) {
+function setupDisplay() {
   const full = byId('fullscreen');
   const wide = byId('landscape');
   const notice = byId('notice');
@@ -46,6 +46,7 @@ function setupDisplay(labels) {
     button.title = label;
   }
   function refresh() {
+    const labels = messages[language.value];
     update(full, active(), active() ? labels.exit : labels.full);
     const landscape = stage.classList.contains('landscape');
     update(wide, landscape, landscape ? labels.auto : labels.wide);
@@ -68,7 +69,7 @@ function setupDisplay(labels) {
         await (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
       }
     } catch {
-      notice.textContent = labels.unavailable;
+      notice.textContent = messages[language.value].unavailable;
       notice.hidden = false;
       clearTimeout(timeout);
       timeout = setTimeout(() => { notice.hidden = true; }, 3500);
@@ -88,14 +89,15 @@ function setupDisplay(labels) {
     if (stage.classList.contains('playing')) event.preventDefault();
   };
   refresh();
+  language.addEventListener('change', refresh);
   byId('display').hidden = false;
 }
 
 let progress = 0;
 function showProgress() {
-  if (!launch.disabled) return;
-  const label = messages[language.value].loading;
-  launch.querySelector('span').textContent = progress ? label + ' ' + progress + '%' : label + '…';
+  const labels = messages[language.value];
+  statusLine.textContent = retry.hidden ? labels.loading + (progress ? ' ' + progress + '%' : '…') : labels.error;
+  retry.textContent = labels.retry;
 }
 
 function onProgress(current, total) {
@@ -103,57 +105,32 @@ function onProgress(current, total) {
   showProgress();
 }
 
-function onExit() {
-  // Release the WASM instance and keep both selections in the current history entry.
-  location.replace(url.href);
-}
-
-function preload() {
-  return new Promise((resolve, reject) => {
-    frame.onload = () => {
-      try {
-        resolve(frame.contentWindow.prepareGame({onProgress, onExit}));
-      } catch (error) {
-        reject(error);
-      }
-    };
-    frame.onerror = reject;
-    frame.src = 'game/frame.html';
-  }).catch(error => {
-    console.error(error);
-    return null;
-  });
-}
-
-let prepared = preload();
-form.onsubmit = async event => {
-  event.preventDefault();
-  if (launch.disabled) return;
-  const lang = language.value;
-  const craft = form.elements.craft.value;
-  const labels = messages[lang];
-  const choices = form.querySelector('fieldset');
-  launch.disabled = choices.disabled = language.disabled = true;
-  statusLine.hidden = true;
+function failed(error) {
+  console.error(error);
+  retry.hidden = false;
+  byId('loading').hidden = false;
   showProgress();
+}
+
+language.addEventListener('change', () => {
+  showProgress();
+  frame.contentWindow.setDemoLanguage?.(language.value);
+  if (stage.classList.contains('playing')) frame.contentWindow.focus();
+});
+retry.onclick = () => location.reload();
+frame.onerror = failed;
+frame.onload = async () => {
   try {
-    const run = await (prepared ??= preload());
-    if (!run) throw new Error('Game unavailable');
-    stage.hidden = false;
+    const run = await frame.contentWindow.prepareGame({onProgress, onExit: () => failed('Game stopped')});
     frame.inert = false;
-    frame.contentWindow.focus();
-    await run(lang, craft);
+    await run(language.value, url.searchParams.get('craft') === 'swift' ? 'swift' : 'kestrel');
+    byId('loading').hidden = true;
     stage.classList.add('playing');
-    document.querySelector('main').hidden = document.querySelector('header').hidden = true;
-    if (touchDevice) setupDisplay(labels);
+    if (touchDevice) setupDisplay();
+    frame.contentWindow.focus();
   } catch (error) {
-    console.error(error);
-    prepared = null;
-    progress = 0;
-    stage.hidden = frame.inert = true;
-    launch.disabled = choices.disabled = language.disabled = false;
-    launch.querySelector('span').textContent = labels.retry;
-    statusLine.textContent = labels.error;
-    statusLine.hidden = false;
+    failed(error);
   }
 };
+showProgress();
+frame.src = 'game/frame.html?v=4';

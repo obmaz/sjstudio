@@ -12,10 +12,8 @@ async function loadGameFile(input, options) {
   return new Response(bytes, {headers: {'Content-Type': 'application/wasm'}});
 }
 
-// Load both files during aircraft selection, but don't run any game frames yet.
+// Godot owns the hangar, flight and results in a single engine instance.
 window.prepareGame = async function ({onProgress, onExit}) {
-  let lang;
-  window.returnToHangar = onExit;
   const missing = Engine.getMissingFeatures({threads: false});
   if (missing.length) throw new Error(missing.join(', '));
   const fileSizes = await fetchAsset('sizes.json').then(response => response.json());
@@ -23,7 +21,7 @@ window.prepareGame = async function ({onProgress, onExit}) {
   const engine = new Engine({
     canvas, executable: 'game',
     fileSizes, persistentPaths: [], canvasResizePolicy: 2, onProgress,
-    onExit() { onExit(lang); }
+    onExit
   });
   window.fetch = loadGameFile;
   try {
@@ -31,8 +29,7 @@ window.prepareGame = async function ({onProgress, onExit}) {
   } finally {
     window.fetch = fetchAsset;
   }
-  return async (locale, craft) => {
-    lang = locale;
+  return async (lang, craft) => {
     document.documentElement.lang = lang;
     await engine.start({args: ['--main-pack', 'game.pck', '--', lang, craft]});
     canvas.focus({preventScroll:true});

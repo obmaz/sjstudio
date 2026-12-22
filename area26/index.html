@@ -8,7 +8,7 @@
 <title>1945 Area26 · Web Demo</title>
 <link rel="icon" href="./assets/icon.png">
 <link rel="stylesheet" href="demo.css">
-<link rel="stylesheet" href="game/guide.css">
+<link rel="stylesheet" href="game/guide.css?v=4">
 </head>
 <body>
 <header>
@@ -20,46 +20,8 @@
     </select>
   </nav>
 </header>
-<main>
-  <section class="sortie">
-    <div class="sky">
-      <img id="jet" src="assets/demo/opening_interceptor.webp" alt="">
-      <div class="brief">
-        <div class="mission">1945 AREA26 <i></i> MISSION 01</div>
-        <h1 data-t="title">Desert Canyon Raid</h1>
-        <p data-t="mission"></p>
-      </div>
-    </div>
-    <form>
-      <fieldset>
-        <legend data-t="choose"></legend>
-        <div class="models">
-          <label>
-            <input type="radio" name="craft" value="kestrel" checked>
-            <img src="assets/demo/f20.webp" alt="">
-            <span><strong>K-26</strong> Vanguard<small data-t="kestrel"></small></span>
-          </label>
-          <label>
-            <input type="radio" name="craft" value="swift">
-            <img src="assets/demo/f14.webp" alt="">
-            <span><strong>S-24</strong> Zephyr<small data-t="swift"></small></span>
-          </label>
-        </div>
-      </fieldset>
-      <div class="launch">
-        <p data-t="extras"></p>
-        <div class="actions">
-          <a class="store" href="https://play.google.com/store/apps/details?id=com.sjstudio.area26" target="_blank" rel="noopener">
-            <svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path fill="#45c6ff" d="M1 1v18l9-9Z"/><path fill="#4adc8a" d="M1 1l12 6-3 3Z"/><path fill="#ff5666" d="M1 19l12-6-3-3Z"/><path fill="#ffd04c" d="M10 10l3-3 5 3-5 3Z"/></svg>Google Play
-          </a>
-          <button type="submit"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 1v14l13-7z"/></svg><span data-t="launch"></span></button>
-        </div>
-      </div>
-    </form>
-  </section>
-    <div id="status" role="status" hidden></div>
-</main>
-<div id="stage" hidden>
+<div id="stage">
+  <div id="loading" role="status"><span id="status"></span><button id="retry" hidden></button></div>
   <iframe title="1945 Area26" id="game" allow="autoplay; gamepad" inert></iframe>
   <div id="display" hidden>
     <button id="landscape" aria-pressed="false">
@@ -71,7 +33,7 @@
   </div>
   <div id="notice" role="status" hidden></div>
 </div>
-<script src="demo.js"></script>
-<script src="game/guide.js"></script>
+<script src="demo.js?v=4"></script>
+<script src="game/guide.js?v=4"></script>
 </body>
 </html>
