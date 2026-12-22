@@ -225,6 +225,7 @@
   <div class="wrap trademark">Google Play and the Google Play logo are trademarks of Google LLC.</div>
 </footer>
 
+<script src="./language.js"></script>
 <script src="./gallery.js?v=2"></script>
 <script src="./commuzip/info.js"></script>
 <script>
@@ -421,7 +422,6 @@ var CONTROLS = {
   ja: ['体験版を遊ぶ', '前の画像', '次の画像', '閉じる', '拡大', '縮小'],
   es: ['Jugar demo', 'Captura anterior', 'Captura siguiente', 'Cerrar', 'Ampliar', 'Reducir']
 };
-var SUPPORTED = ['ko', 'en', 'ja', 'es'];
 var APPS = [COMMUZIP];
 var lastVisited = { game: GAMES[0].id, app: APPS[0].id };
 var state = {};
@@ -433,11 +433,7 @@ function esc(s) {
 
 function restorePage() {
   var params = new URLSearchParams(location.search);
-  var lang = (params.get('lang') || '').toLowerCase();
-  if (SUPPORTED.indexOf(lang) === -1) {
-    var nav = (navigator.language || 'ko').slice(0, 2).toLowerCase();
-    lang = SUPPORTED.indexOf(nav) !== -1 ? nav : 'en';
-  }
+  var lang = history.state?.lang || studioLanguage.resolve();
   var hash = location.hash.slice(1).toLowerCase();
   var section = params.has('app') || hash === 'apps' || hash === 'commuzip' ? 'app' : 'game';
   var catalog = section === 'app' ? APPS : GAMES;
@@ -599,6 +595,9 @@ function render() {
 }
 
 document.getElementById('language').addEventListener('change', function () {
+  // Back should restore the previous language even when the first URL had no lang.
+  history.replaceState({ ...history.state, lang: state.lang }, '');
+  studioLanguage.remember(this.value);
   navigate(state.section, state.item.id, this.value);
 });
 

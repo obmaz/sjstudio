@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" href="./assets/icon.png">
   <link rel="apple-touch-icon" href="./assets/icon.png">
   <meta name="description" content="OverRun '26 Privacy Policy / 개인정보처리방침">
-  <title>OverRun '26 — Privacy Policy</title>
+  <title>OverRun '26 — 개인정보처리방침</title>
   <style>
     :root{--brand:#133252;--accent:#e55a1c;--text:#141d26;--muted:#425161;--soft:#6b7a8a;--line:#dde4ec;--bg:#f2f5f8;--card:#ffffff}
     *{box-sizing:border-box}
@@ -42,15 +42,15 @@
 <body>
 <main>
   <div class="topbar">
-    <a class="back" href="../?game=overrun26&amp;lang=en" id="back-link">← SJ Studio · OverRun '26</a>
+    <a class="back" href="../?game=overrun26&amp;lang=ko" id="back-link">← SJ Studio · OverRun '26</a>
     <div class="langs" role="group" aria-label="Language">
-      <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">English</button>
-      <button type="button" class="lang-btn" data-set-lang="ko" aria-pressed="false">한국어</button>
+      <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">English</button>
+      <button type="button" class="lang-btn" data-set-lang="ko" aria-pressed="true">한국어</button>
     </div>
   </div>
 
-  <!-- EN (Default) -->
-  <section class="policy-section" data-lang="en" lang="en">
+  <!-- EN -->
+  <section class="policy-section" data-lang="en" lang="en" hidden>
     <div class="app-head">
       <img src="./assets/icon.png" alt="OverRun '26 icon" width="52" height="52">
       <div>
@@ -98,7 +98,7 @@
   </section>
 
   <!-- KO -->
-  <section class="policy-section" data-lang="ko" lang="ko" hidden>
+  <section class="policy-section" data-lang="ko" lang="ko">
     <div class="app-head">
       <img src="./assets/icon.png" alt="OverRun '26 아이콘" width="52" height="52">
       <div>
@@ -151,16 +151,13 @@
     <a href="mailto:commuzip@gmail.com">commuzip@gmail.com</a>
   </footer>
 </main>
+<script src="../language.js"></script>
 <script>
 (function () {
   var TITLES = {
     en: "OverRun '26 — Privacy Policy",
     ko: "OverRun '26 — 개인정보처리방침"
   };
-  function detectLang() {
-    var q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
-    return q === 'ko' ? 'ko' : 'en';
-  }
   function apply(lang, pushUrl) {
     document.documentElement.lang = lang;
     document.title = TITLES[lang];
@@ -172,7 +169,8 @@
     document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
       btn.setAttribute('aria-pressed', btn.getAttribute('data-set-lang') === lang ? 'true' : 'false');
     });
-    if (pushUrl && history.replaceState) {
+    if (pushUrl) {
+      studioLanguage.remember(lang);
       var u = new URL(location.href);
       u.searchParams.set('lang', lang);
       history.replaceState(null, '', u.toString());
@@ -181,7 +179,7 @@
   document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
     btn.addEventListener('click', function () { apply(btn.getAttribute('data-set-lang'), true); });
   });
-  apply(detectLang(), false);
+  apply(studioLanguage.resolve(Object.keys(TITLES)), false);
 })();
 </script>
 </body>

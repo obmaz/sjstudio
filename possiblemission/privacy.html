@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" href="./assets/icon.png">
   <link rel="apple-touch-icon" href="./assets/icon.png">
   <meta name="description" content="Possible Mission Privacy Policy / 개인정보처리방침">
-  <title>Possible Mission — Privacy Policy</title>
+  <title>Possible Mission — 개인정보처리방침</title>
   <style>
     :root{--brand:#006356;--accent:#00a88e;--text:#141d26;--muted:#425161;--soft:#52647c;--line:#dde4ec;--bg:#fbfaf4;--card:#ffffff}
     *{box-sizing:border-box}
@@ -42,15 +42,15 @@
 <body>
 <main>
   <div class="topbar">
-    <a class="back" href="../?game=possiblemission&amp;lang=en" id="back-link">← SJ Studio · Possible Mission</a>
+    <a class="back" href="../?game=possiblemission&amp;lang=ko" id="back-link">← SJ Studio · Possible Mission</a>
     <div class="langs" role="group" aria-label="Language">
-      <button type="button" class="lang-btn" lang="en" aria-pressed="true">English</button>
-      <button type="button" class="lang-btn" lang="ko" aria-pressed="false">한국어</button>
+      <button type="button" class="lang-btn" lang="en" aria-pressed="false">English</button>
+      <button type="button" class="lang-btn" lang="ko" aria-pressed="true">한국어</button>
       <button type="button" class="lang-btn" lang="ja" aria-pressed="false">日本語</button>
       <button type="button" class="lang-btn" lang="es" aria-pressed="false">Español</button>
     </div>
   </div>
-  <section class="policy-section" lang="en">
+  <section class="policy-section" lang="en" hidden>
     <div class="app-head">
       <img src="./assets/icon.png" alt="" width="52" height="52">
       <div>
@@ -75,7 +75,7 @@
     <p>Email SJ Studio below for questions or deletion requests. We use your reply address and message for as long as needed to handle your request. Updates will appear on this page with their effective date.</p>
   </section>
 
-  <section class="policy-section" lang="ko" hidden>
+  <section class="policy-section" lang="ko">
     <div class="app-head">
       <img src="./assets/icon.png" alt="" width="52" height="52">
       <div>
@@ -155,6 +155,7 @@
     <a href="mailto:commuzip@gmail.com">commuzip@gmail.com</a>
   </footer>
 </main>
+<script src="../language.js"></script>
 <script>
   const buttons = document.querySelectorAll('.lang-btn');
   const url = new URL(location.href);
@@ -170,10 +171,10 @@
   buttons.forEach(button => button.onclick = () => {
     url.searchParams.set('lang', button.lang);
     history.replaceState(null, '', url);
+    studioLanguage.remember(button.lang);
     showPolicy(button.lang);
   });
-  const requested = url.searchParams.get('lang') || navigator.language.slice(0,2);
-  showPolicy(Array.from(buttons).some(button => button.lang === requested) ? requested : 'en');
+  showPolicy(studioLanguage.resolve());
 </script>
 </body>
 </html>

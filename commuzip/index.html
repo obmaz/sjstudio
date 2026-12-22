@@ -9,13 +9,15 @@
   <meta property="og:description" content="여러 커뮤니티를 한곳에서 편하게.">
   <meta property="og:image" content="https://obmaz.github.io/sjstudio/commuzip/assets/app-icon.png">
   <link rel="icon" href="./assets/app-icon.png">
-  <link rel="canonical" href="../?app=commuzip&amp;lang=ko">
+  <link rel="canonical" href="../?app=commuzip">
   <script>
     const lang = new URLSearchParams(location.search).get('lang');
-    location.replace('../?app=commuzip&lang=' + (['ko','en','ja','es'].includes(lang) ? lang : 'ko'));
+    const target = new URL('../?app=commuzip', location.href);
+    if (lang) target.searchParams.set('lang', lang);
+    location.replace(target);
   </script>
 </head>
 <body>
-  <a href="../?app=commuzip&amp;lang=ko">SJ Studio · 커뮤집</a>
+  <a href="../?app=commuzip">SJ Studio · 커뮤집</a>
 </body>
 </html>

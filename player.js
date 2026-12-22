@@ -9,8 +9,8 @@ const locales = Array.from(language.options, option => option.value);
 const entry = new URL('embedded.html', location.href);
 entry.search = location.search;
 entry.hash = location.hash;
-const requested = entry.searchParams.get('lang') || navigator.language.slice(0, 2);
-if (!locales.includes(requested)) entry.searchParams.set('lang', 'en');
+const requested = studioLanguage.resolve(locales);
+entry.searchParams.set('lang', requested);
 
 function updateHeader(lang) {
   language.value = lang;
@@ -29,7 +29,10 @@ function syncLocation() {
   url.hash = game.hash;
   if (url.href !== location.href) history.replaceState(history.state, '', url);
   const lang = game.searchParams.get('lang') || frame.contentDocument.documentElement.lang;
-  if (locales.includes(lang)) updateHeader(lang);
+  if (locales.includes(lang) && lang !== document.documentElement.lang) {
+    studioLanguage.remember(lang);
+    updateHeader(lang);
+  }
 }
 
 language.onchange = () => {
@@ -65,7 +68,7 @@ frame.onload = () => {
   language.disabled = false;
 };
 document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
-updateHeader(locales.includes(requested) ? requested : 'en');
+updateHeader(requested);
 language.disabled = true;
 frame.inert = product === 'area26';
 frame.src = entry.href;
