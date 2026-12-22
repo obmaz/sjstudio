@@ -14,7 +14,7 @@ main{padding:0;min-height:0}
 }
 /* Possible Mission draws to the screen edges, including in its in-tab fullscreen fallback. */
 html[data-theme="possiblemission"] header{padding-top:0}
-html[data-theme="possiblemission"] .head-row{padding-inline:16px}
+html[data-theme="possiblemission"] .head-row{padding-inline:16px;min-height:clamp(44px,9.6dvh,59px)}
 body:has(#player[data-expandable][data-expanded]) > header{display:none}
 #player[data-expanded]{position:fixed;inset:0;height:100dvh}
 /* Rotate the entire viewport on upright phones so browser hit testing follows the game. */
