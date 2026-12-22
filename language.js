@@ -2,11 +2,13 @@
 
 const studioLanguage = (() => {
   const key = 'sjstudio.language';
+  const languages = ['ko', 'en', 'ja', 'es'];
   const base = tag => tag?.toLowerCase().split(/[-_]/, 1)[0];
 
-  function resolve(supported = ['ko', 'en', 'ja', 'es']) {
+  function resolve(supported = languages, previous) {
     const requested = base(new URLSearchParams(location.search).get('lang'));
     if (supported.includes(requested)) return requested;
+    if (supported.includes(previous)) return previous;
 
     try {
       const saved = localStorage.getItem(key);
@@ -31,11 +33,19 @@ const studioLanguage = (() => {
     return 'ko';
   }
 
+  // A visit keeps its language on Back/Forward even if another page changed the preference.
+  function forEntry() {
+    const previous = history.state?.lang;
+    const lang = resolve(languages, previous);
+    if (lang !== previous) history.replaceState({ ...history.state, lang }, '');
+    return lang;
+  }
+
   function remember(lang) {
     try {
       localStorage.setItem(key, lang);
     } catch { /* Navigation still carries the selection in the URL. */ }
   }
 
-  return { resolve, remember };
+  return { resolve, forEntry, remember };
 })();

@@ -37,8 +37,9 @@ function setupGallery(labels) {
   function show(index) {
     if (closing) return;
     const shot = (index + shots.length) % shots.length;
-    if (viewer.open) history.replaceState({shot}, '');
-    else history.pushState({shot}, '');
+    const entry = { ...history.state, shot };
+    if (viewer.open) history.replaceState(entry, '');
+    else history.pushState(entry, '');
     restoreViewer();
   }
 

@@ -5,14 +5,14 @@ import { runInNewContext } from 'node:vm';
 
 const script = readFileSync(new URL('../language.js', import.meta.url), 'utf8');
 
-function browser(languages, search = '', storage = new Map()) {
+function browser(languages, search = '', storage = new Map(), history) {
   const location = { search };
   const navigator = { languages, language: languages?.[0] };
   const localStorage = storage && {
     getItem: key => storage.get(key),
     setItem: (key, value) => storage.set(key, value),
   };
-  return runInNewContext(script + '\nstudioLanguage', { location, navigator, localStorage, URLSearchParams });
+  return runInNewContext(script + '\nstudioLanguage', { location, navigator, localStorage, history, URLSearchParams });
 }
 
 test('use the first supported browser preference before inferring a regional language', () => {
@@ -46,4 +46,24 @@ test('browser and URL selection still work without storage', () => {
   page.remember('en');
   assert.equal(page.resolve(), 'es');
   assert.equal(browser(['es-MX'], '?lang=en', null).resolve(), 'en');
+});
+
+test('Back restores the original language after a preference change on another tab', () => {
+  const storage = new Map();
+  const history = { state: null, replaceState(state) { this.state = state; } };
+  const home = browser(['ko-KR'], '', storage, history);
+  assert.equal(home.forEntry(), 'ko');
+  browser(['ko-KR'], '?game=overrun26', storage).remember('ja');
+  assert.equal(home.forEntry(), 'ko');
+  assert.equal(browser(['ko-KR'], '', storage).resolve(), 'ja');
+});
+
+test('initializing a gallery entry keeps its screenshot and does not persist a shared language', () => {
+  const storage = new Map();
+  const history = { state: { shot: 3, lang: 'ja' }, replaceState(state) { this.state = state; } };
+  const page = browser(['ko-KR'], '?lang=es', storage, history);
+  assert.equal(page.forEntry(), 'es');
+  assert.equal(history.state.shot, 3);
+  assert.equal(history.state.lang, 'es');
+  assert.equal(storage.size, 0);
 });

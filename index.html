@@ -281,8 +281,8 @@
   <div class="wrap trademark">Google Play and the Google Play logo are trademarks of Google LLC.</div>
 </footer>
 
-<script src="./language.js"></script>
-<script src="./gallery.js?v=2"></script>
+<script src="./language.js?v=2"></script>
+<script src="./gallery.js?v=3"></script>
 <script src="./commuzip/info.js?v=3"></script>
 <script>
 // 새 게임을 추가할 때 이 배열에 객체를 추가하면 상단 탭이 자동으로 생성됩니다.
@@ -501,7 +501,7 @@ function esc(s) {
 
 function restorePage() {
   var params = new URLSearchParams(location.search);
-  var lang = history.state?.lang || studioLanguage.resolve();
+  var lang = studioLanguage.forEntry();
   var hash = location.hash.slice(1).toLowerCase();
   var section = params.has('app') || hash === 'apps' || hash === 'commuzip' ? 'app' : 'game';
   var catalog = section === 'app' ? APPS : GAMES;
@@ -529,7 +529,7 @@ function linkFor(section, id, lang) {
 
 function navigate(section, id, lang) {
   if (state.item.id === id && state.lang === lang) return;
-  history.pushState(null, '', linkFor(section, id, lang));
+  history.pushState({lang}, '', linkFor(section, id, lang));
   restorePage();
 }
 
@@ -681,8 +681,6 @@ function render() {
 }
 
 document.getElementById('language').addEventListener('change', function () {
-  // Back should restore the previous language even when the first URL had no lang.
-  history.replaceState({ ...history.state, lang: state.lang }, '');
   studioLanguage.remember(this.value);
   navigate(state.section, state.item.id, this.value);
 });
