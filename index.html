@@ -22,24 +22,27 @@
     :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
     header{background:var(--card);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
     .head-row,.brand,.language,.tab-btn,.tabs{display:flex;align-items:center}
-    .head-row{justify-content:space-between;min-height:62px}
-    .brand{gap:22px;white-space:nowrap}
+    .head-row{justify-content:space-between;min-height:60px}
+    .brand{gap:18px;white-space:nowrap}
     .brand-mark{--studio-trim:#ffad4c;display:flex;align-items:center;min-height:44px}
     .brand-mark svg{display:block;width:164px;height:auto;fill:currentColor}
     [data-theme="overrun26"] .brand-mark{--studio-trim:#ff953c}
     .studio-finish,[data-theme="overrun26"] .studio-rule{display:none}
     [data-theme="overrun26"] .studio-finish{display:inline}
     .brand-mark:hover{color:var(--accent)}
-    .sections{display:grid;grid-template-columns:1fr 1fr;gap:3px;align-items:center;padding:3px;background:var(--bg-soft);border:1px solid var(--line);border-radius:10px}
-    .sections a{display:flex;align-items:center;justify-content:center;gap:7px;padding:0 14px;height:32px;border-radius:6px;font-size:12px;font-weight:800;letter-spacing:.7px;color:var(--muted)}
-    .sections svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-    .sections a:hover{color:var(--text)}
-    .sections a[aria-current]{color:#fff;background:var(--accent);box-shadow:0 1px 3px #0002}
-    .sections a:focus-visible{outline-offset:1px}
+    .sections{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:2px;padding-left:16px}
+    .sections:before{content:"";position:absolute;left:0;top:12px;height:20px;width:1px;background:var(--line)}
+    .sections a{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;min-width:44px;height:44px;font-size:12px;font-weight:700;letter-spacing:.35px;color:var(--muted)}
+    .sections svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    /* Keep the full touch target around the compact selection highlight. */
+    .sections a[aria-current]:before{content:"";position:absolute;z-index:-1;inset:7px 0;border-radius:7px;background:var(--bg-soft)}
+    .sections a:is(:hover,[aria-current]){color:var(--accent)}
+    .sections a:focus-visible{outline-offset:-2px;border-radius:8px}
     .foot-row a:hover{text-decoration:underline}
-    .language{position:relative;color:var(--text);gap:7px}
+    .language{position:relative;color:var(--muted)}
     .language svg{pointer-events:none;position:absolute;left:0}
-    .language select{font:inherit;font-size:13px;color:inherit;cursor:pointer;border:none;background:transparent;padding:8px 2px 8px 24px}
+    .language:after{content:"";position:absolute;right:3px;top:17px;width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
+    .language select{appearance:none;font:inherit;font-size:13px;font-weight:550;color:inherit;cursor:pointer;border:0;background:transparent;padding:0 17px 0 22px;height:44px}
     .tabs{gap:28px;overflow-x:auto;scrollbar-width:none}
     .tabs::-webkit-scrollbar{display:none}
     .tabs.has-left{--fade-left:20px}
@@ -63,7 +66,7 @@
     /* Keep both visual badges proportional while reserving a full touch target. */
     .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:362px;max-width:100%;flex:none}
     .actions>*{display:flex;align-items:center;justify-content:center;min-width:0;min-height:44px}
-    .actions .btn,.play-badge span,.ios-badge img{width:100%;aspect-ratio:176/52;display:flex;align-items:center;justify-content:center}
+    .actions .btn,.play-badge span{width:100%;aspect-ratio:176/52;display:flex;align-items:center;justify-content:center}
     .btn{padding:0 12px;border-radius:6px;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--bg-soft);color:var(--text)}
     .demo .btn{gap:10px;color:white;background:var(--accent);border-color:var(--accent);white-space:nowrap;letter-spacing:-.2px}
     .demo:is(:hover,:focus-visible) .btn{border-color:var(--accent-hover);background:var(--accent-hover)}
@@ -124,9 +127,6 @@
       .viewer-nav{top:calc(var(--tools-height) + var(--photo-height) / 2)}
     }
     @media(max-width:880px),(pointer:coarse){
-      .sections a{position:relative;height:36px}
-      .sections a::after{content:"";position:absolute;inset:-4px 0}
-      .language select{min-height:44px}
       .tab-btn{min-height:44px}
     }
     @media(max-width:880px){
@@ -146,11 +146,13 @@
     .trademark{margin-top:8px;font-size:11px;line-height:1.45;color:var(--soft)}
     @media(max-width:640px){
       .wrap{--gutter:16px}
-      .head-row{min-height:56px}
+      .head-row{min-height:54px}
       .brand-mark svg{width:124px}
-      .brand,.language{gap:9px}
-      .sections a{padding:0 9px;font-size:11px;gap:5px}
-      .sections svg{width:16px;height:16px}
+      .brand{gap:12px}
+      .sections{padding-left:10px;gap:0}
+      .sections a{padding:0 7px;font-size:11px;gap:4px}
+      .sections a[aria-current]:before{inset-block:8px}
+      .sections svg{width:15px;height:15px}
       .tabs{gap:clamp(12px,4vw,20px);margin-right:-16px;padding-right:16px}
       .tab-btn{font-size:12.5px;gap:6px;padding:9px 0 13px}
       .tab-btn img{width:20px;height:20px}
@@ -180,29 +182,30 @@
       .trademark{margin-top:10px;font-size:10.5px}
     }
     @media(max-width:455px){
-      .brand-mark svg{width:112px}
-      .sections a{padding-inline:7px}
+      .brand-mark svg{width:min(28vw,112px)}
+      .brand{gap:10px}
+      .sections{padding-left:8px}
       .sections svg{display:none}
       .language select{font-size:12px;padding-left:20px}
     }
     @media(max-width:380px){
       :is(html:lang(en),html:lang(es)) .hero-id{min-height:85px}
-      .language{width:44px;height:44px;justify-content:center}
-      .language svg{left:6px;width:18px;height:18px}
-      .language:after{content:"";position:absolute;right:5px;top:17px;width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
-      .language select{position:absolute;inset:0;width:100%;opacity:0}
-      .language:focus-within{outline:2px solid var(--accent);outline-offset:1px}
     }
     @media(max-width:360px){
       .brand-mark svg{width:96px}
+      .language{width:44px;height:44px;justify-content:center}
+      .language svg{left:6px;width:18px;height:18px}
+      .language:after{right:5px}
+      .language select{position:absolute;inset:0;width:100%;opacity:0}
+      .language:focus-within{outline:2px solid var(--accent);outline-offset:1px}
       .hero-body{--inset:12px}
       .actions{gap:8px}
       .demo .btn{padding:0 6px;gap:6px;font-size:12px}
       .demo svg{width:19px}
     }
   </style>
-  <link rel="stylesheet" href="./possiblemission/theme.css?v=3">
-  <link rel="stylesheet" href="./commuzip/theme.css?v=3">
+  <link rel="stylesheet" href="./possiblemission/theme.css?v=4">
+  <link rel="stylesheet" href="./commuzip/theme.css?v=4">
   <link rel="stylesheet" href="./assets/game-themes.css">
 </head>
 <body>
@@ -279,7 +282,7 @@
 
 <script src="./language.js"></script>
 <script src="./gallery.js?v=2"></script>
-<script src="./commuzip/info.js"></script>
+<script src="./commuzip/info.js?v=2"></script>
 <script>
 // 새 게임을 추가할 때 이 배열에 객체를 추가하면 상단 탭이 자동으로 생성됩니다.
 var GAMES = [
@@ -294,43 +297,47 @@ var GAMES = [
     screenshotCount: 8,
     i18n: {
       ko: {
-        tagline: '90년대 오락실 감성의 2D 횡스크롤 전투기 슈팅',
-        lead: '사막 협곡에서 폭풍의 바다, 궤도 공장까지. 극지 해역에서 포착된 구조 신호를 따라 3개 챕터, 총 27개 임무에 출격하세요.',
+        tagline: '오락실 감성의 전투기 슈팅',
+        lead: '마음에 드는 전투기를 골라 출격해 보세요. 쏟아지는 탄막을 피하고 거대한 보스에 도전하세요.',
+        featuresTitle: '출격 전 브리핑',
         features: [
-          ['3대 전선 · 27개 임무', '이클립스 전선, 폭풍의 바다, 하늘의 제련소까지 90년대 아케이드 2D 화풍의 27개 스테이지와 거대 보스.'],
-          ['7종 전투기 × 6명 파일럿', '고유 주포·보조 공격·체력계·2초 무적 회피를 지닌 7종 기체(2회 임대 체험)와 고유 능력·엔딩을 지닌 6명 파일럿.'],
-          ['보급소 15종 · 5단계 강화', '공용 주포 4종, 회피 모듈, 보조 장비, 소모성 특수 무장을 조합하고 최대 5단계까지 강화해 자유롭게 장착·보관.'],
-          ['정밀 전투 & 맞춤 조작', '완벽 회피, 스치기, 3단계 난이도, 로컬 2인 협동 퀵플레이, 터치 버튼 크기·진하기 조절 및 게임패드·키보드 지원.']
+          ['세 전선, 27개 임무', '사막 협곡에서 폭풍이 몰아치는 바다까지, 세 전선을 누비며 거대 보스와 맞서세요.'],
+          ['전투기와 파일럿', '전투기 7종과 파일럿 6명 중에서 내 전투 스타일에 맞는 조합을 찾아보세요.'],
+          ['출격 준비는 보급소에서', '주포부터 회피 모듈까지 15종의 장비를 조합하고 5단계까지 강화해 보세요.'],
+          ['친구와 함께 출격', '퀵플레이의 2인 협동 모드에서 친구와 서로를 엄호하며 싸워 보세요.']
         ]
       },
       en: {
-        tagline: 'Classic 90s 2D horizontal side-scrolling jet fighter shooter',
-        lead: 'From desert canyons to stormy seas and orbital foundries. Follow a distress signal from the polar sea across 3 chapters and 27 handcrafted missions.',
+        tagline: 'A classic arcade jet shooter',
+        lead: 'Pick your jet and take to the skies. Weave through enemy fire and take on giant bosses.',
+        featuresTitle: 'Flight briefing',
         features: [
-          ['3 Chapters · 27 Missions', 'Battle across Eclipse Front, Tempest Sea, and Sky Foundry with cohesive 90s 2D arcade art and giant bosses.'],
-          ['7 Fighter Jets × 6 Pilots', 'Distinct cannons, secondary attacks, hull gauges, 2-second invulnerable evades (with 2-sortie rentals), and unique pilot perks & endings.'],
-          ['15 Upgrades · 5-Tier Tuning', 'Mix 4 shared primaries, evade modules, support gear, and expendable strikes—upgradable up to Level 5 and freely swappable.'],
-          ['Precision Combat & Controls', 'Perfect evade, graze bonuses, 3 difficulty modes, local 2-player co-op Quick Play, and customizable touch, gamepad, and keyboard controls.']
+          ['27 missions, 3 fronts', 'Fly through desert canyons and over stormy seas to face giant bosses.'],
+          ['Choose your crew', 'Pair one of 7 jets with one of 6 pilots to find your fighting style.'],
+          ['Gear up for takeoff', 'Mix and match 15 pieces of gear, from cannons to evasion modules. Upgrade them to level 5.'],
+          ['Fly with a friend', 'Team up in local two-player Quick Play and cover each other in the thick of battle.']
         ]
       },
       ja: {
-        tagline: '90年代アーケード感覚の2D横スクロール戦闘機シューティング',
-        lead: '砂漠の峡谷から嵐の海、軌道上の精錬所まで。極地海域からの救難信号を追い、全3チャプター・27ステージに出撃しましょう。',
+        tagline: '懐かしのアーケード風シューティング',
+        lead: 'お気に入りの戦闘機で出撃しよう。降り注ぐ弾幕をかいくぐり、巨大ボスに挑め！',
+        featuresTitle: '出撃前のブリーフィング',
         features: [
-          ['3戦線 · 全27ステージ', 'エクリプス戦線、テンペスト海域、スカイファウンドリーを舞台にした90年代風2Dアートと巨大ボス戦。'],
-          ['7機体 × 6パイロット', '固有主砲・サブ武装・2秒無敵回避を備えた7機体（2回レンタル可）と、固有スキル・エンディングを持つ6名のパイロット。'],
-          ['補給15種 · 5段階強化', '共用主砲4種、回避モジュール、補助装備、消耗型特殊兵器を組み合わせて最大レベル5まで強化し、自由に装備・保管。'],
-          ['爽快アクション & カスタム操作', 'パーフェクト回避、グレイズ、3難易度、ローカル2人協力クイックプレイ、タッチボタンのサイズ・透明度調整やパッド対応。']
+          ['3つの戦線、全27ミッション', '砂漠の峡谷から嵐の海まで、各地を飛び回り巨大ボスに立ち向かおう。'],
+          ['機体とパイロット', '7機の戦闘機と6人のパイロットから、自分の戦い方に合う組み合わせを選ぼう。'],
+          ['補給所で装備を強化', '主砲や回避モジュールなど15種類の装備を組み合わせて、レベル5まで強化できます。'],
+          ['仲間と一緒に出撃', 'クイックプレイのローカル2人協力モードで、友だちと一緒に難しい任務に挑戦しよう。']
         ]
       },
       es: {
-        tagline: 'Shooter aéreo 2D de desplazamiento lateral al estilo arcade de los 90',
-        lead: 'Desde cañones desérticos hasta mares tempestuosos y forjas orbitales. Sigue la señal de socorro a través de 3 capítulos y 27 misiones.',
+        tagline: 'Combate aéreo al estilo arcade',
+        lead: 'Elige tu caza y despega. Esquiva las ráfagas enemigas y enfréntate a jefes gigantes.',
+        featuresTitle: 'Antes de despegar',
         features: [
-          ['3 capítulos · 27 misiones', 'Combate en Frente Eclipse, Mar Tempestad y Forja Celeste con arte 2D arcade de los 90 y jefes gigantes.'],
-          ['7 cazas × 6 pilotos', 'Cañones y ataques secundarios únicos, evasión invulnerable de 2 segundos (con alquiler de 2 salidas) y habilidades y finales por piloto.'],
-          ['15 mejoras · Nivel 5', 'Combina 4 armas principales compartidas, módulos de evasión, equipo de apoyo y armas especiales mejorables hasta nivel 5.'],
-          ['Combate preciso y controles', 'Evasión perfecta, bonos por roce, 3 dificultades, cooperativo local de 2 jugadores y controles táctiles, mando y teclado.']
+          ['27 misiones en 3 frentes', 'Sobrevuela cañones desérticos y mares en plena tormenta para enfrentarte a jefes gigantes.'],
+          ['Tu caza y tu piloto', 'Combina 7 cazas y 6 pilotos hasta dar con la pareja que mejor encaje con tu estilo.'],
+          ['Prepara tu equipo', 'Combina 15 piezas de equipo, desde cañones hasta módulos de evasión, y mejóralas hasta el nivel 5.'],
+          ['Vuela en compañía', 'En una partida rápida, invita a un amigo a volar contigo en el modo cooperativo local para dos.']
         ]
       }
     }
@@ -347,43 +354,47 @@ var GAMES = [
     screenshotCount: 8,
     i18n: {
       ko: {
-        tagline: '해변에서 화산까지, 손맛 살아 있는 3D 아케이드 레이싱',
-        lead: '매 갈림길마다 경로를 고르는 분기형 타임어택 투어와 5개의 개성 넘치는 서킷을 8종의 가상 스포츠 머신으로 질주하세요. 광고와 인앱 결제 없이 모든 차량과 부품을 RP로 해금할 수 있습니다.',
+        tagline: '노을을 따라 달리는 아케이드 레이싱',
+        lead: '해변에서 화산까지, 갈림길마다 원하는 길을 골라 나만의 코스를 달려 보세요.',
+        featuresTitle: '레이스 가이드',
         features: [
-          ['분기형 투어 · 16개 경로', '5구간 15개 지역을 거쳐 5개 목적지에 도달하는 ~21km 대장정. 투어 여권을 채워 전용 도색과 번호판을 해금하세요.'],
-          ['5개 서킷 · 날씨 & 시간대', '알파인 레이크, 16대 롤링 스타트의 선코스트 스피드웨이, 미드나이트 하버, 애저 리비에라, 스칼렛 고지까지.'],
-          ['8종 차량 & 튜닝샵', '고유 니트로를 지닌 8대 머신과 10종 도장·휠·윙·리버리·이펙트·툰 셰이딩. 완주 RP는 소모 없이 누적됩니다.'],
-          ['3종 시점 & 가로·세로 전환', '쿼터뷰·아케이드·후드 시점과 FOV 조절, 모바일 가로·세로 즉시 전환, 터치·게임패드·키보드와 고스트 기록 지원.']
+          ['갈림길이 만드는 16개 코스', '15개 지역을 지나는 투어에서 경로를 바꿔 가며 다섯 곳의 목적지를 모두 찾아보세요.'],
+          ['서킷마다 다른 풍경', '호숫가에서 한밤의 항구까지, 시간과 날씨에 따라 달라지는 다섯 서킷을 달려 보세요.'],
+          ['내 손으로 꾸미는 차', '니트로 특성이 다른 차 8대 중 한 대를 골라 색상부터 휠, 윙까지 바꿔 보세요.'],
+          ['내게 맞는 시점', '차를 내려다보거나 보닛 너머를 바라보세요. 세 가지 시점과 가로·세로 화면을 지원해요.']
         ]
       },
       en: {
-        tagline: 'Responsive 3D arcade racing from sunny beaches to volcanic sunsets',
-        lead: 'Tear through a branching five-stage time-attack Tour and five distinct circuits in eight fictional sports machines. Zero ads and zero in-app purchases — unlock every car and tuning part with earned RP.',
+        tagline: 'Arcade racing into the sunset',
+        lead: 'From the beach to the volcano, pick a direction at each fork and carve out your own route.',
+        featuresTitle: 'Race guide',
         features: [
-          ['Branching Tour · 16 Routes', 'Cross 5 stages and 15 regions toward 5 destinations (~21 km). Stamp your Tour Passport to unlock paints and license plates.'],
-          ['5 Circuits · Time & Weather', 'Race Alpine Lake, 16-car rolling-start Suncoast Speedway, Midnight Harbor, Azure Riviera, and Scarlet Gorge.'],
-          ['8 Cars & Tuning Shop', 'Eight machines with distinct nitro systems plus paints, wheels, wings, liveries, FX, and toon shading — RP is never spent.'],
-          ['3 Views & Instant Rotation', 'Quarter, Arcade, and Hood cameras with per-view FOV, instant mobile landscape/portrait flip, touch, gamepad, and keyboard.']
+          ['16 routes to explore', 'Take a different turn on each tour through 15 regions and discover all 5 destinations.'],
+          ['5 distinct circuits', 'Race along a lakeshore or through a harbor at midnight. See how the weather and light change each track.'],
+          ['Make it yours', 'Choose from 8 cars, each with its own nitro boost. Customize the paint, wheels and wing.'],
+          ['Choose your view', 'Look down on your car or out over the hood. Switch between 3 camera views and play in portrait or landscape.']
         ]
       },
       ja: {
-        tagline: '海辺から火山まで駆け抜ける3Dアーケードレーシング',
-        lead: '分岐する5区間のタイムアタックツアーと5つのサーキットを、8台のオリジナルマシンで疾走。広告・アプリ内課金なしで、全車両とチューニングパーツをRPで解放できます。',
+        tagline: '夕日を追いかけるアーケードレース',
+        lead: '海辺から火山まで、分かれ道で行き先を選んで自分だけのコースを走ろう。',
+        featuresTitle: 'レースガイド',
         features: [
-          ['分岐ツアー · 全16ルート', '5区間・15地域を経て5つの目的地を目指す約21kmの旅。パスポートを埋めて限定ペイントやナンバープレートを獲得。'],
-          ['5サーキット · 時間と天候', 'アルパインレイク、16台ローリングスタートのサンコースト・スピードウェイ、ミッドナイトハーバーなど全5コース。'],
-          ['8車種 & チューニング', '固有ニトロを持つ8台と、塗装・ホイール・ウィング・リバリー・エフェクト・トゥーン調切替。RPは消費されません。'],
-          ['3視点 & 縦横即切替', 'クォーター・アーケード・フード視点とFOV調整、モバイル縦横ワンタップ切替、タッチ・パッド・キーボード対応。']
+          ['分かれ道で選ぶ16ルート', '15のエリアを巡るツアーで、道を変えながら5つのゴールを目指そう。'],
+          ['表情を変える5つのサーキット', '湖畔から真夜中の港まで、時間や天候で変わる景色の中を駆け抜けよう。'],
+          ['自分だけの一台', 'ニトロの特性が異なる8台から愛車を選び、ボディカラーやホイール、ウイングをカスタマイズ。'],
+          ['好きな視点で走ろう', '見下ろしやボンネット視点など3つの視点が選べます。縦画面でも横画面でも遊べます。']
         ]
       },
       es: {
-        tagline: 'Carreras arcade 3D desde playas soleadas hasta atardeceres volcánicos',
-        lead: 'Recorre un Tour contrarreloj ramificado de 5 tramos y 5 circuitos en 8 autos ficticios. Sin anuncios ni compras integradas: desbloquea cada auto y pieza con RP acumulado.',
+        tagline: 'Carreras arcade al atardecer',
+        lead: 'De la playa al volcán, elige qué camino tomar en cada cruce y traza tu propia ruta.',
+        featuresTitle: 'Guía de carreras',
         features: [
-          ['Tour ramificado · 16 rutas', 'Atraviesa 5 tramos y 15 regiones hacia 5 destinos (~21 km). Completa el pasaporte para desbloquear pinturas y placas.'],
-          ['5 circuitos · Clima y hora', 'Compite en Alpine Lake, Suncoast Speedway (16 autos), Midnight Harbor, Azure Riviera y Scarlet Gorge.'],
-          ['8 autos y taller de tuning', 'Ocho máquinas con nitro único más pinturas, rines, alerones, vinilos, efectos y modo toon. El RP nunca se gasta.'],
-          ['3 cámaras y giro al instante', 'Vistas Quarter, Arcade y Hood con FOV por cámara, cambio inmediato horizontal/vertical, táctil, mando y teclado.']
+          ['16 rutas por descubrir', 'Explora 15 regiones y cambia de rumbo en cada recorrido para llegar a los 5 destinos.'],
+          ['5 circuitos diferentes', 'Corre junto al lago o por el puerto a medianoche. Descubre cómo cambian los circuitos con la luz y el clima.'],
+          ['Tu coche, a tu gusto', 'Elige entre 8 coches con distintos tipos de nitro. Personaliza la pintura, las llantas y el alerón.'],
+          ['Elige tu vista', 'Prueba las 3 cámaras, desde la vista elevada hasta la del capó. Juega en vertical o en horizontal.']
         ]
       }
     }
@@ -402,6 +413,7 @@ var GAMES = [
         webLabel: '웹 버전',
         tagline: '다양한 미니게임으로 즐기는 두뇌 트레이닝',
         lead: '오늘은 기억력을 시험해 볼까요, 순발력을 발휘해 볼까요? 매일 바뀌는 추천 게임으로 가볍게 한 판 시작해 보세요.',
+        featuresTitle: '두뇌 미션 즐기기',
         features: [
           ['계속 늘어나는 게임', '숫자, 그림, 단어까지 취향에 맞는 게임을 골라 보세요. 새로운 게임도 계속 추가돼요.'],
           ['기억력과 집중력 훈련', '잠깐 본 정보를 떠올리고 작은 차이에 집중하며 자연스럽게 두뇌를 훈련해요.'],
@@ -414,6 +426,7 @@ var GAMES = [
         webLabel: 'Play online',
         tagline: 'A mix of quick games to exercise your mind',
         lead: 'Test your memory or see how fast you can think. Take a short break and jump into a different featured game each day.',
+        featuresTitle: 'Ways to play',
         features: [
           ['A growing collection', 'Pick a game with numbers, pictures or words. We keep adding new ways to play.'],
           ['Memory and focus', 'Practice recalling what you saw at a glance and paying attention to subtle details.'],
@@ -426,6 +439,7 @@ var GAMES = [
         webLabel: 'Web版で遊ぶ',
         tagline: 'いろいろなミニゲームで楽しく頭の体操',
         lead: '今日は記憶力を試してみる？ それとも瞬発力に挑戦？ ちょっとした空き時間に、日替わりのおすすめゲームで遊んでみよう。',
+        featuresTitle: '頭の体操の楽しみ方',
         features: [
           ['増え続けるゲーム', '数字や絵、言葉を使ったゲームから好きなものを選べます。新しいゲームも続々追加。'],
           ['記憶力と集中力を鍛える', '一瞬だけ見たものを思い出したり、細かな違いに目を向けたり。遊びながら頭の体操ができます。'],
@@ -438,6 +452,7 @@ var GAMES = [
         webLabel: 'Jugar online',
         tagline: 'Minijuegos variados para ejercitar la mente',
         lead: '¿Hoy te apetece poner a prueba tu memoria o tu rapidez mental? Aprovecha una pausa para probar el juego recomendado del día.',
+        featuresTitle: 'Cómo jugar',
         features: [
           ['Cada vez más juegos', 'Elige entre juegos de números, imágenes y palabras. Seguimos añadiendo nuevos retos.'],
           ['Memoria y atención', 'Ejercita la memoria al recordar lo que viste en un instante y concéntrate en los pequeños detalles.'],
@@ -462,10 +477,10 @@ var GAMES = [
 ];
 
 var UI = {
-  ko: { playAlt: '다운로드하기 Google Play', playSoon: 'Google Play 준비 중', features: '주요 특징', shots: '스크린샷' },
-  en: { playAlt: 'Get it on Google Play', playSoon: 'Coming to Google Play', features: 'Key Features', shots: 'Screenshots' },
-  ja: { playAlt: 'Google Play で手に入れよう', playSoon: 'Google Play 準備中', features: '主な特徴', shots: 'スクリーンショット' },
-  es: { playAlt: 'Disponible en Google Play', playSoon: 'Próximamente en Google Play', features: 'Características', shots: 'Capturas' }
+  ko: { playAlt: '다운로드하기 Google Play', playSoon: 'Google Play 준비 중', shots: '스크린샷' },
+  en: { playAlt: 'Get it on Google Play', playSoon: 'Coming to Google Play', shots: 'Screenshots' },
+  ja: { playAlt: 'Google Play で手に入れよう', playSoon: 'Google Play 準備中', shots: 'スクリーンショット' },
+  es: { playAlt: 'Disponible en Google Play', playSoon: 'Próximamente en Google Play', shots: 'Capturas' }
 };
 
 var CONTROLS = {
@@ -495,7 +510,6 @@ function restorePage() {
   // Keep the current thumbnails, focus and scroll position on viewer-only navigation.
   if (state.item !== item || state.lang !== lang) {
     document.getElementById('viewer').close();
-    document.getElementById('ios-notice')?.close();
     lastVisited[section] = item.id;
     state = { item: item, catalog: catalog, section: section, lang: lang };
     render();
@@ -637,12 +651,12 @@ function render() {
           '</div>' +
         '</div>' +
         '<div class="actions">' +
-          (isCommuZip ? iosBadge(t, state.lang) : webButton) + playEl +
+          webButton + playEl +
         '</div>' +
       '</div>' +
     '</section>' +
     '<p class="lead">' + esc(t.lead) + '</p>' +
-    '<h2 class="section-title">' + esc(t.featuresTitle || ui.features) + '</h2>' +
+    '<h2 class="section-title">' + esc(t.featuresTitle) + '</h2>' +
     '<div class="grid">' +
       t.features.map(function (f, i) {
         var icon = isCommuZip ? COMMUZIP_ICONS[i] : '';
@@ -657,7 +671,6 @@ function render() {
         return '<button class="shot"><img src="' + esc(src) + '" alt="' + esc(t.shots ? t.shots[i] : item.name + ' ' + ui.shots + ' ' + (i + 1)) + '" loading="lazy"></button>';
       }).join('') +
     '</div>' + (isCommuZip ? communityList(t) : '');
-  if (isCommuZip) setupIOSNotice(root, t);
   restoreGallery = setupGallery(controls);
 }
 

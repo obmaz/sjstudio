@@ -9,32 +9,32 @@ const COMMUZIP = {
     '08-swipe', '09-communities', '10-theme', '11-list-layout', '12-text-search', '13-backup'
   ],
   communities: [
-    '클리앙', '다모앙', '뽐뿌', '보배드림', '어미새', '쿨엔조이', '퀘이사존', '루리웹', '오늘의유머', '웃긴대학',
-    '개드립', '인벤', '보드라이프', 'SLR클럽', '에펨코리아', '투데이스피피씨', '인스티즈', '이토랜드', '더쿠',
-    '익스트림무비', '네이버 카페', '디시인사이드', '아카라이브'
+    'SLR클럽', '개드립', '네이버 카페', '다모앙', '더쿠', '디시인사이드',
+    '딴지일보', '루리웹', '보드라이프', '보배드림', '뽐뿌', '아카라이브',
+    '어미새', '에펨코리아', '오늘의유머', '웃긴대학', '이토랜드', '익스트림무비',
+    '인벤', '인스티즈', '쿨엔조이', '퀘이사존', '클리앙', '투데이스피피씨'
   ],
   i18n: {
     ko: {
       name: '커뮤집', headline: ['여러 커뮤니티를', '한곳에서 편하게.'],
       tagline: '자주 찾는 게시판을 모아 보는 커뮤니티 앱',
-      lead: '자주 찾는 커뮤니티와 게시판을 한곳에 모아 빠르고 편하게 읽어보세요.',
-      featuresTitle: '커뮤니티를 더 편하게 읽는 방법',
+      lead: '게시판을 한곳에 모으고 관심 글은 알림으로 받아 보세요.',
+      featuresTitle: '내 방식대로 모아 읽기',
       features: [
-        ['여러 커뮤니티를 한곳에서', '자주 보는 커뮤니티를 한곳에서 빠르게 확인하세요.'],
-        ['즐겨찾는 게시판만 모아서', '자주 보는 게시판만 골라 깔끔하게 모아보세요.'],
-        ['내가 편한 읽기 환경', '글자 크기, 여백, 테마를 내 취향에 맞게 조절하세요.'],
-        ['관심 키워드 새 글 알림', '선택한 게시판에 관심 키워드 새 글이 올라오면 알려줍니다.'],
-        ['게시판 잠금', '잠근 게시판은 생체인증이나 기기 잠금으로 보호합니다.']
+        ['커뮤니티 둘러보기', '앱 하나로 여러 커뮤니티의 새 글을 확인하세요.'],
+        ['게시판 모아보기', '자주 찾는 게시판을 골라 새 글을 한 목록에서 읽어 보세요.'],
+        ['나만의 읽기 환경', '글자 크기, 여백, 테마를 내 취향에 맞게 조절하세요.'],
+        ['관심 키워드 알림', '선택한 게시판에 관심 키워드가 담긴 글이 올라오면 알려드려요.'],
+        ['게시판 잠금', '나만 보고 싶은 게시판은 생체 인증이나 기기 잠금으로 보호하세요.']
       ],
       shots: ['즐겨찾기', '본문과 댓글', '북마크', '읽은 글', '관심 키워드 알림', '차단 설정', '게시판 모아보기', '제스처 이동', '커뮤니티 탐색', '화면 스타일 설정', '목록 레이아웃 설정', '글 안 검색', '백업과 복원'],
-      sites: '지원 커뮤니티', more: '더 많은 커뮤니티를 차례로 지원할 예정입니다.',
-      ios: 'App Store 출시 준비 중', notice: 'iOS 버전은 출시를 준비하고 있습니다. 조금만 기다려 주세요.', ok: '확인'
+      sites: '지원 커뮤니티', more: '더 많은 커뮤니티를 차례로 지원할 예정입니다.'
     },
     en: {
       headline: ['Your communities,', 'all in one place.'],
       tagline: 'A reader for your favorite Korean forums',
-      lead: 'Bring your favorite Korean communities and boards together for easy reading.',
-      featuresTitle: 'A better way to read your forums',
+      lead: 'Bring your favorite boards together and get alerts for posts that match your interests.',
+      featuresTitle: 'Your forums, your way',
       features: [
         ['One home for your forums', 'Check the communities you visit most in one place.'],
         ['Favorite boards', 'Combine just the boards you want into a single feed.'],
@@ -43,14 +43,13 @@ const COMMUZIP = {
         ['Board lock', 'Protect selected boards with biometrics or your device lock.']
       ],
       shots: ['Favorites', 'Posts and comments', 'Bookmarks', 'Reading history', 'Keyword alerts', 'Filters', 'Combined boards', 'Swipe gestures', 'Browse communities', 'Themes', 'List layout', 'Search in a post', 'Backup and restore'],
-      sites: 'Supported communities', more: 'More communities are on the way.',
-      ios: 'Coming to the App Store', notice: 'The iOS version is still in development.', ok: 'OK'
+      sites: 'Supported communities', more: 'More communities are on the way.'
     },
     ja: {
       headline: ['いろんなコミュニティを', 'ひとつのアプリで。'],
       tagline: '韓国の掲示板をまとめて読めるアプリ',
-      lead: 'よく見る韓国のコミュニティや掲示板をまとめて、手軽に読めます。',
-      featuresTitle: '掲示板をもっと読みやすく',
+      lead: 'お気に入りの掲示板をひとまとめに。気になるキーワードを含む新着投稿は通知でお知らせします。',
+      featuresTitle: '自分好みにまとめ読み',
       features: [
         ['ひとつの画面でチェック', 'よく見るコミュニティを一か所にまとめられます。'],
         ['お気に入りの掲示板', '好きな掲示板だけを選んで一覧にできます。'],
@@ -59,13 +58,12 @@ const COMMUZIP = {
         ['掲示板のロック', '生体認証や端末のロックで掲示板を保護できます。']
       ],
       shots: ['お気に入り', '本文とコメント', 'ブックマーク', '閲覧履歴', 'キーワード通知', 'ブロック設定', '掲示板のまとめ読み', 'スワイプ操作', 'コミュニティ検索', 'テーマ', '一覧のレイアウト', '本文内検索', 'バックアップと復元'],
-      sites: '対応コミュニティ', more: '対応コミュニティは順次追加予定です。',
-      ios: 'App Store で公開予定', notice: 'iOS 版は現在準備中です。公開までお待ちください。', ok: '閉じる'
+      sites: '対応コミュニティ', more: '対応コミュニティは順次追加予定です。'
     },
     es: {
       headline: ['Tus comunidades,', 'en un solo lugar.'],
       tagline: 'Un lector para tus foros coreanos favoritos',
-      lead: 'Reúne las comunidades y los foros de Corea que más visitas para leerlos con comodidad.',
+      lead: 'Reúne tus foros favoritos y recibe avisos de las publicaciones que te interesan.',
       featuresTitle: 'Lee tus foros a tu manera',
       features: [
         ['Todo en un lugar', 'Consulta tus comunidades habituales desde la misma aplicación.'],
@@ -75,8 +73,7 @@ const COMMUZIP = {
         ['Bloqueo de foros', 'Protege tus foros con la biometría o el bloqueo del dispositivo.']
       ],
       shots: ['Favoritos', 'Publicación y comentarios', 'Marcadores', 'Historial de lectura', 'Alertas', 'Filtros', 'Foros combinados', 'Gestos', 'Explorar comunidades', 'Temas', 'Diseño de lista', 'Buscar en la publicación', 'Copia de seguridad y restauración'],
-      sites: 'Comunidades disponibles', more: 'Iremos añadiendo más comunidades.',
-      ios: 'Próximamente en el App Store', notice: 'Estamos preparando la versión para iOS.', ok: 'Aceptar'
+      sites: 'Comunidades disponibles', more: 'Iremos añadiendo más comunidades.'
     }
   }
 };
@@ -99,25 +96,7 @@ function communityBanner(t) {
 }
 
 function communityList(t) {
-  return '<section class="supported"><h2 class="section-title">' + esc(t.sites) + '</h2>' +
+  return '<section class="supported"><h2 class="section-title">' + esc(t.sites) + ' <span class="site-count">' + COMMUZIP.communities.length + '</span></h2>' +
     '<ul lang="ko">' + COMMUZIP.communities.map(name => '<li>' + esc(name) + '</li>').join('') + '</ul>' +
     '<p>' + esc(t.more) + '</p></section>';
-}
-
-function iosBadge(t, lang) {
-  const locale = { ko:'ko-kr', en:'en-us', ja:'ja-jp', es:'es-es' }[lang];
-  return '<button class="ios-badge" type="button" aria-haspopup="dialog" aria-controls="ios-notice" title="' + esc(t.ios) + '">' +
-    '<img alt="' + esc(t.ios) + '" src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/' +
-    locale + '?size=250x83"></button>';
-}
-
-function setupIOSNotice(root, t) {
-  const dialog = document.createElement('dialog');
-  dialog.id = 'ios-notice';
-  dialog.setAttribute('aria-labelledby', 'notice-title');
-  dialog.innerHTML = '<h2 id="notice-title">' + esc(t.ios) + '</h2><p>' + esc(t.notice) +
-    '</p><form method="dialog"><button autofocus>' + esc(t.ok) + '</button></form>';
-  root.appendChild(dialog);
-  root.querySelector('.ios-badge').onclick = () => dialog.showModal();
-  dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
 }

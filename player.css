@@ -11,9 +11,6 @@ main{padding:0;min-height:0}
 @media(max-height:480px){
   .head-row{min-height:44px}
   .brand-mark svg{max-width:114px}
-  .sections{padding:2px}
-  .sections a{height:36px}
-  .language,.language select{height:44px}
 }
 /* Possible Mission draws to the screen edges, including in its in-tab fullscreen fallback. */
 html[data-theme="possiblemission"] header{padding-top:0}
