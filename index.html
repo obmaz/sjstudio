@@ -305,13 +305,14 @@ var GAMES = [
   {
     id: 'possiblemission',
     name: 'Possible Mission',
-    status: 'preview',
+    status: 'testing',
     icon: './possiblemission/assets/icon.png',
     assetDir: './possiblemission/assets',
-    playUrl: '',
+    playUrl: 'https://play.google.com/store/apps/details?id=com.sjstudio.possiblemission',
     screenshotCount: 8,
     i18n: {
       ko: {
+        testNote: '테스트 중 · 참여 계정으로 열어 주세요',
         tagline: '혼자 또는 여럿이 한 화면에서 즐기는 두뇌 게임 9종',
         lead: '어제는 암산, 오늘은 틀린그림찾기. 매일 바뀌는 두뇌 운동을 바로 시작하거나, 마음에 드는 게임을 골라 내 기록에 도전해 보세요.',
         features: [
@@ -323,6 +324,7 @@ var GAMES = [
         shots: ['오늘의 두뇌 운동과 게임 9종', '카페에서 다른 곳 5개 찾기', '메모리 매치', '같은 그림 콕', '찰나의 카운팅', '컬러 트랩', '모자이크 줌아웃', '플래시 암산']
       },
       en: {
+        testNote: 'In testing · Use your tester account',
         tagline: 'Nine quick puzzles to play solo or together on one screen',
         lead: 'Flash Math yesterday, Spot the Difference today. Jump into the daily game or pick a favorite and go for a new personal best.',
         features: [
@@ -334,6 +336,7 @@ var GAMES = [
         shots: ['Daily workout and nine games', 'Five differences at the café', 'Memory Match', 'Tap the Match', 'Flash Count', 'Color Trap', 'Pixel Reveal', 'Flash Math']
       },
       ja: {
+        testNote: 'テスト中 · 参加アカウントで開いてください',
         tagline: 'ひとりでも、ひとつの画面を囲んでみんなでも遊べる9つの脳トレ',
         lead: '昨日はフラッシュ暗算、今日は間違い探し。日替わりのゲームをすぐに始めたり、お気に入りのゲームで自己ベストに挑戦したりできます。',
         features: [
@@ -345,6 +348,7 @@ var GAMES = [
         shots: ['今日の脳トレと9つのゲーム', 'カフェで5つの間違い探し', '神経衰弱', 'おそろい探し', '瞬間カウント', 'カラートラップ', 'モザイククイズ', 'フラッシュ暗算']
       },
       es: {
+        testNote: 'En pruebas · Usa tu cuenta de prueba',
         tagline: 'Nueve juegos rápidos para jugar a solas o en grupo en una pantalla',
         lead: 'Ayer tocó sumar, hoy toca buscar diferencias. Entra directamente al reto diario o elige tu juego favorito e intenta superar tu récord.',
         features: [
@@ -493,7 +497,7 @@ function render() {
           '</div>' +
         '</div>' +
         '<div class="actions">' +
-          trial + playEl +
+          trial + playEl + (game.status === 'testing' ? '<small class="test-note">' + esc(t.testNote) + '</small>' : '') +
         '</div>' +
       '</div>' +
     '</section>' +
