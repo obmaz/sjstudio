@@ -15,9 +15,7 @@
     main{max-width:780px;margin:0 auto;background:var(--card);min-height:100vh;padding:32px 24px 64px}
     a{color:var(--brand);text-decoration:none;outline:none}
     button{font:inherit;cursor:pointer;outline:none}
-    .topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px;padding-bottom:16px;border-bottom:1px solid var(--line)}
-    .back{font-size:14px;font-weight:600;color:var(--brand)}
-    .langs{display:flex;flex-wrap:wrap;gap:6px}
+    .langs{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin-bottom:20px}
     .lang-btn{padding:6px 11px;font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:6px;background:#f7f9fb;color:var(--muted)}
     .lang-btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
     .app-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
@@ -34,19 +32,16 @@
     .policy-section[hidden]{display:none}
     hr{border:0;border-top:1px solid var(--line);margin:36px 0 20px}
     footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px;color:var(--soft)}
-    @media(max-width:600px){main{padding:20px 16px 48px}.topbar{gap:8px;margin-bottom:20px;padding-bottom:12px}.back{font-size:13px}.app-head{gap:12px;margin-bottom:14px}.app-head img{width:44px;height:44px;border-radius:10px}h1{font-size:21px;line-height:1.28}h2{font-size:16px;margin-top:24px}.summary{padding:12px 14px;font-size:13.5px}p,li{font-size:13.5px;overflow-wrap:break-word}footer{flex-direction:column;gap:4px}}
+    @media(max-width:600px){main{padding:20px 16px 48px}.app-head{gap:12px;margin-bottom:14px}.app-head img{width:44px;height:44px;border-radius:10px}h1{font-size:21px;line-height:1.28}h2{font-size:16px;margin-top:24px}.summary{padding:12px 14px;font-size:13.5px}p,li{font-size:13.5px;overflow-wrap:break-word}footer{flex-direction:column;gap:4px}}
     @media(min-width:840px){body{padding:28px 16px}main{border-radius:18px;min-height:auto;border:1px solid var(--line);padding:42px 44px 56px}}
   </style>
   <noscript><style>.policy-section[hidden]{display:block!important}.langs{display:none}</style></noscript>
 </head>
 <body>
 <main>
-  <div class="topbar">
-    <a class="back" href="../?game=overrun26&amp;lang=ko" id="back-link">← SJ Studio · OverRun '26</a>
-    <div class="langs" role="group" aria-label="Language">
-      <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">English</button>
-      <button type="button" class="lang-btn" data-set-lang="ko" aria-pressed="true">한국어</button>
-    </div>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">English</button>
+    <button type="button" class="lang-btn" data-set-lang="ko" aria-pressed="true">한국어</button>
   </div>
 
   <!-- EN -->
@@ -161,8 +156,6 @@
   function apply(lang, pushUrl) {
     document.documentElement.lang = lang;
     document.title = TITLES[lang];
-    document.getElementById('back-link').textContent = "← SJ Studio · OverRun '26";
-    document.getElementById('back-link').href = '../?game=overrun26&lang=' + lang;
     document.querySelectorAll('.policy-section').forEach(function (el) {
       el.hidden = el.getAttribute('data-lang') !== lang;
     });

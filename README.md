@@ -26,14 +26,14 @@ SJ Studio 게임·앱 소개, 웹 게임 및 앱별 개인정보처리방침을 
 
 ## 상단 메뉴와 웹 게임
 
-- GAMES와 APPS는 각각 `?game=`과 `?app=`으로 연결됩니다. 같은 페이지에서 메뉴를 전환하면 마지막으로 본 게임과 언어를 기억합니다. 소개 페이지 하단에는 연락처 이메일만 표시합니다. 게임과 앱에서 직접 연결할 수 있도록 각 제품의 `privacy.html` 주소는 유지합니다.
+- GAMES와 APPS는 각각 `?game=`과 `?app=`으로 연결됩니다. 같은 페이지에서 메뉴를 전환하면 마지막으로 본 게임과 언어를 기억합니다. 소개 페이지 하단에는 연락처 이메일만 표시합니다. 게임과 앱에서 직접 여는 각 제품의 `privacy.html`은 소개 페이지로 돌아가는 링크 없이 방침을 표시합니다.
 - `node build-site.mjs`로 배포용 `_site/`를 만듭니다. Possible Mission, Area26, OverRun '26의 시작 주소에 소개 페이지와 같은 헤더를 붙이고 그 아래에 실제 게임을 표시합니다. 전체화면에서도 SJ STUDIO 또는 GAMES를 누르면 해당 게임 소개로 돌아갑니다. 게임 파일은 상대 경로를 그대로 사용합니다.
 - 언어와 진행 중인 게임의 주소는 `player.js`에서 동기화합니다. 게임 전용 화면의 높이는 `player.css`에서 상단 메뉴를 제외한 공간에 맞춥니다.
 
 ## 커뮤집
 
 - `commuzip/info.js`에서 소개와 기능, 지원 커뮤니티 목록, 스크린샷 순서를 관리합니다. `commuzip/`도 APPS의 커뮤집 탭으로 연결됩니다. 기존 커뮤집 스크린샷 13장과 아이콘은 `commuzip/assets/`에 있습니다.
-- 기존 공개 사이트 `obmaz/commuzip_info`의 `dea4fb9`에서 옮겼습니다. `commuzip/privacy.html`은 앱이 읽는 기존 문서와 동일하며, 앱은 `main` 아래의 제목, 문단, 목록을 사용합니다.
+- 기존 공개 사이트 `obmaz/commuzip_info`의 `dea4fb9`에서 옮겼습니다. `commuzip/privacy.html`은 앱이 읽는 `main` 아래의 제목, 문단, 목록을 기존 문서와 동일하게 유지합니다.
 - 기존 [소개](https://obmaz.github.io/commuzip_info/)와 [방침](https://obmaz.github.io/commuzip_info/privacy.html)은 계속 운영합니다. Google Play 등록 정보와 앱의 참조 주소를 모두 바꾸고 기존 설치 버전의 접근까지 확인한 뒤에만 이전 사이트의 종료 여부를 결정합니다.
 
 ## Possible Mission
