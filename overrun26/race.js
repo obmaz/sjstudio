@@ -66,7 +66,7 @@ function gameEvent(line) {
 async function launch() {
   const missing = Engine.getMissingFeatures({threads:false});
   if (missing.length) throw new Error(missing.join(', '));
-  const sizes = {'game.wasm':32012415, 'game.pck':34903488};
+  const sizes = {'game.wasm':32012415, 'game.pck':33677244};
   const total = sizes['game.wasm'] + sizes['game.pck'];
   const loaded = {'game.wasm':0, 'game.pck':0};
   const worker = new Worker('unpack.js?v=2', {type:'module'});
