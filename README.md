@@ -29,7 +29,7 @@ SJ Studio 게임·앱 소개, 웹 게임 및 앱별 개인정보처리방침을 
 - GAMES와 APPS는 각각 `?game=`과 `?app=`으로 연결됩니다. 같은 페이지에서 메뉴를 전환하면 마지막으로 본 게임과 언어를 기억합니다. 소개 페이지 하단에는 연락처 이메일만 표시합니다. 게임과 앱에서 직접 여는 각 제품의 `privacy.html`은 소개 페이지로 돌아가는 링크 없이 방침을 표시합니다.
 - `node build-site.mjs`로 배포용 `_site/`를 만듭니다. Possible Mission, Area26, OverRun '26의 시작 주소에 소개 페이지와 같은 헤더를 붙이고 그 아래에 실제 게임을 표시합니다. 전체화면에서도 SJ STUDIO 또는 GAMES를 누르면 해당 게임 소개로 돌아갑니다. 게임 파일은 상대 경로를 그대로 사용합니다.
 - 언어와 진행 중인 게임의 주소는 `player.js`에서 동기화합니다. 게임 전용 화면의 높이는 `player.css`에서 상단 메뉴를 제외한 공간에 맞춥니다.
-- 상단 SJ Studio 로고는 `index.html`의 인라인 SVG입니다. 게임 소개와 웹 게임에서 같은 로고를 사용하며, 탭의 강조색에 맞춰 색이 바뀝니다.
+- 상단 SJ Studio 로고는 SJRPG의 `studio_intro.gd`와 OverRun '26의 `shader_preparation.gd`가 공유하는 인트로 로고입니다. Godot에서 Exo 2 Italic 840의 글자 윤곽을 추출해 `index.html`의 인라인 SVG로 넣었습니다. 밝은 헤더에서는 글자를 어둡게 표시하고, OverRun '26에서는 밑줄 끝에 원작의 체크무늬를 표시합니다.
 - Area26의 하늘과 OverRun '26의 노을 배경은 `assets/game-themes.css`에서 각 게임의 `assets/` 폴더에 있는 SVG를 불러옵니다. 준비 중 탭은 Possible Mission의 민트·크림 테마를 공유합니다.
 
 ## 커뮤집
