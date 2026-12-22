@@ -1,0 +1,44 @@
+html[data-theme="possiblemission"] {
+  --bg:#fbfaf4;
+  --card:#fff;
+  --line:#d1e3df;
+  --text:#132e50;
+  --muted:#405675;
+  --soft:#52647c;
+  --cyan:#007567;
+  color-scheme:light;
+}
+[data-theme="possiblemission"] body {
+  background:radial-gradient(#172f4d10 .9px,transparent 1px) 0 0/18px 18px,var(--bg);
+}
+[data-theme="possiblemission"] :is(header,footer) {background:#fff;border-color:var(--line)}
+[data-theme="possiblemission"] .brand-sub {border-color:var(--line)}
+[data-theme="possiblemission"] .language {color:var(--text)}
+[data-theme="possiblemission"] .language select {color-scheme:light}
+[data-theme="possiblemission"] :is(.brand-mark span,.tab-btn[aria-selected="true"],.tab-btn:hover) {color:var(--cyan)}
+[data-theme="possiblemission"] :is(.hero,.card) {box-shadow:0 4px 0 #1538560d}
+[data-theme="possiblemission"] .hero-banner {transform:none}
+[data-theme="possiblemission"] .hero-tag {text-wrap:balance}
+[data-theme="possiblemission"] .actions {border-color:var(--line)}
+[data-theme="possiblemission"] .btn-disabled {
+  opacity:1; color:#00665a; background:#d5f8ed; border:0;
+  border-radius:30px; padding:9px 18px; font-weight:700;
+}
+[data-theme="possiblemission"] .card h3 {color:var(--text)}
+[data-theme="possiblemission"] .card:before {
+  content:""; display:block; width:62px; aspect-ratio:1.2;
+  background:var(--art) center / contain no-repeat; margin-bottom:9px;
+}
+[data-theme="possiblemission"] .card:nth-child(1) {--art:url("assets/differences.png")}
+[data-theme="possiblemission"] .card:nth-child(2) {--art:url("assets/pairs.png")}
+[data-theme="possiblemission"] .card:nth-child(3) {--art:url("assets/count.png")}
+[data-theme="possiblemission"] .card:nth-child(4) {--art:url("assets/mosaic.png")}
+[data-theme="possiblemission"] .lead {max-width:unset;text-wrap:pretty}
+[data-theme="possiblemission"] .circle {color:var(--cyan);background:white;border-color:var(--line)}
+[data-theme="possiblemission"] .circle:enabled:hover {background:#d5f8ed}
+@media(max-width:640px) {
+  [data-theme="possiblemission"] .card {padding-left:85px;position:relative}
+  [data-theme="possiblemission"] .card:before {position:absolute;left:12px;top:14px;width:58px}
+  [data-theme="possiblemission"] .actions {border:0;padding:0;justify-content:flex-start}
+  [data-theme="possiblemission"] .btn-disabled {font-size:12px;padding:6px 12px}
+}

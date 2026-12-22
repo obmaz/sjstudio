@@ -150,6 +150,7 @@
       .demo svg{width:19px}
     }
   </style>
+  <link rel="stylesheet" href="./possiblemission/theme.css">
 </head>
 <body>
 <header>
@@ -302,6 +303,61 @@ var GAMES = [
     }
   },
   {
+    id: 'possiblemission',
+    name: 'Possible Mission',
+    status: 'preview',
+    icon: './possiblemission/assets/icon.png',
+    assetDir: './possiblemission/assets',
+    playUrl: '',
+    screenshotCount: 8,
+    i18n: {
+      ko: {
+        tagline: '혼자 또는 여럿이 한 화면에서 즐기는 두뇌 게임 9종',
+        lead: '어제는 암산, 오늘은 틀린그림찾기. 매일 바뀌는 두뇌 운동을 바로 시작하거나, 마음에 드는 게임을 골라 내 기록에 도전해 보세요.',
+        features: [
+          ['다른 곳을 찾아요', '디저트 카페의 두 그림을 비교해 보세요. 컵과 케이크 사이에 작은 차이가 숨어 있어요.'],
+          ['카드의 짝을 기억해요', '카드가 뒤집히기 전에 위치를 기억하고, 같은 그림 두 장을 차례로 열어 보세요.'],
+          ['별이 몇 개였지?', '여러 모양이 잠깐 나타나요. 그중 별만 세거나, 연달아 나온 숫자를 더해 보세요.'],
+          ['한 화면으로 함께', '다같이 모드에서는 점수를 매기지 않아요. 그림이 선명해지기 전에 누가 먼저 알아볼까요?']
+        ],
+        shots: ['오늘의 두뇌 운동과 게임 9종', '카페에서 다른 곳 5개 찾기', '메모리 매치', '같은 그림 콕', '찰나의 카운팅', '컬러 트랩', '모자이크 줌아웃', '플래시 암산']
+      },
+      en: {
+        tagline: 'Nine quick puzzles to play solo or together on one screen',
+        lead: 'Flash Math yesterday, Spot the Difference today. Jump into the daily game or pick a favorite and go for a new personal best.',
+        features: [
+          ['Spot the changes', 'Look closely at the two café scenes. Can you find what changed among the cakes and cups?'],
+          ['Remember each pair', 'Study the cards before they turn over. Tap two matching pictures to clear a pair.'],
+          ['How many stars?', 'Count just the stars as the shapes flash by, or keep a running total of the numbers in Flash Math.'],
+          ['Share a screen', 'Group mode leaves the scores out. Who can name the picture before it comes into focus?']
+        ],
+        shots: ['Daily workout and nine games', 'Five differences at the café', 'Memory Match', 'Tap the Match', 'Flash Count', 'Color Trap', 'Pixel Reveal', 'Flash Math']
+      },
+      ja: {
+        tagline: 'ひとりでも、ひとつの画面を囲んでみんなでも遊べる9つの脳トレ',
+        lead: '昨日はフラッシュ暗算、今日は間違い探し。日替わりのゲームをすぐに始めたり、お気に入りのゲームで自己ベストに挑戦したりできます。',
+        features: [
+          ['違いを探そう', 'カフェの絵を2枚見比べよう。カップやケーキの間に小さな違いが隠れています。'],
+          ['ペアを覚えよう', 'カードが裏返る前に位置を覚えて、同じ絵のカードを2枚ずつめくろう。'],
+          ['星はいくつ？', '一瞬だけ現れる形の中から星を数えよう。フラッシュ暗算では次々に出る数字を足していきます。'],
+          ['みんなで一緒に', 'みんなで遊ぶときは得点を気にせずに。モザイクの絵を最初に当てるのは誰かな？']
+        ],
+        shots: ['今日の脳トレと9つのゲーム', 'カフェで5つの間違い探し', '神経衰弱', 'おそろい探し', '瞬間カウント', 'カラートラップ', 'モザイククイズ', 'フラッシュ暗算']
+      },
+      es: {
+        tagline: 'Nueve juegos rápidos para jugar a solas o en grupo en una pantalla',
+        lead: 'Ayer tocó sumar, hoy toca buscar diferencias. Entra directamente al reto diario o elige tu juego favorito e intenta superar tu récord.',
+        features: [
+          ['Busca las diferencias', 'Compara las dos escenas de la cafetería. ¿Qué ha cambiado entre las tazas y los pasteles?'],
+          ['Recuerda las parejas', 'Memoriza las cartas antes de que se den la vuelta. Toca dos dibujos iguales para formar una pareja.'],
+          ['¿Cuántas estrellas?', 'Cuenta solo las estrellas entre las figuras que aparecen un instante o suma los números en Suma rápida.'],
+          ['Una pantalla para todos', 'En grupo se juega sin puntos. ¿Quién adivina la imagen antes de que se vea con claridad?']
+        ],
+        shots: ['Reto diario y nueve juegos', 'Cinco diferencias en la cafetería', 'Memoria', 'Busca el par', 'Cuenta rápida', 'Trampa de color', 'Imagen oculta', 'Suma rápida']
+      }
+    }
+  },
+  {
     id: 'upcoming',
     status: 'soon',
     name: 'Next Project',
@@ -375,6 +431,11 @@ function renderTabs() {
     return '<button type="button" class="tab-btn" role="tab" aria-selected="' + selected + '" data-game="' + g.id + '">' +
       '<img src="' + esc(g.icon) + '" alt="" width="20" height="20">' + esc(g.name) + '</button>';
   }).join('');
+  var active = host.querySelector('[aria-selected="true"]');
+  if (active.offsetLeft < host.scrollLeft + host.offsetLeft ||
+      active.offsetLeft + active.offsetWidth > host.scrollLeft + host.offsetLeft + host.clientWidth) {
+    host.scrollLeft = active.offsetLeft - host.offsetLeft - (host.clientWidth - active.offsetWidth) / 2;
+  }
   host.querySelectorAll('[data-game]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       navigate(btn.getAttribute('data-game'), state.lang);
@@ -385,6 +446,9 @@ function renderTabs() {
 function render() {
   var ui = UI[state.lang];
   document.documentElement.lang = state.lang;
+  document.documentElement.dataset.theme = state.game;
+  document.querySelector('meta[name="theme-color"]').content =
+    getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
   document.getElementById('studio-sub').textContent = ui.sub;
   document.getElementById('language').value = state.lang;
   var controls = CONTROLS[state.lang];
@@ -392,15 +456,18 @@ function render() {
 
   var game = GAMES.find(function (g) { return g.id === state.game; }) || GAMES[0];
   var root = document.getElementById('app-root');
+  var t = game.i18n[state.lang];
+  document.querySelector('meta[name="description"]').content = t.tagline || t.desc;
+  document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach(function (link) {
+    link.href = game.icon || GAMES[0].icon;
+  });
   if (game.status === 'soon') {
     restoreGallery = null;
     window.onresize = null;
-    var st = game.i18n[state.lang];
-    document.title = 'SJ Studio — ' + st.tab;
-    root.innerHTML = '<div class="coming"><h2>' + esc(st.title) + '</h2><p>' + esc(st.desc) + '</p></div>';
+    document.title = 'SJ Studio — ' + t.tab;
+    root.innerHTML = '<div class="coming"><h2>' + esc(t.title) + '</h2><p>' + esc(t.desc) + '</p></div>';
     return;
   }
-  var t = game.i18n[state.lang];
   document.title = game.name + ' — SJ Studio';
   var badgeUrl = 'https://play.google.com/intl/en_us/badges/static/images/badges/' + state.lang + '_badge_web_generic.png';
   var playEl = game.playUrl
@@ -440,7 +507,7 @@ function render() {
       '<button class="circle" aria-label="' + controls[2] + '">›</button></div></div>' +
     '<div class="gallery">' +
       screenshots.map(function (src, i) {
-        return '<button class="shot"><img src="' + esc(src) + '" alt="' + esc(game.name + ' ' + ui.shots) + ' ' + (i + 1) + '" loading="lazy"></button>';
+        return '<button class="shot"><img src="' + esc(src) + '" alt="' + esc(t.shots ? t.shots[i] : game.name + ' ' + ui.shots + ' ' + (i + 1)) + '" loading="lazy"></button>';
       }).join('') +
     '</div>';
   restoreGallery = setupGallery(controls);

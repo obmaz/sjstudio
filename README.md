@@ -3,6 +3,7 @@ SJ Studio 게임 홍보 마이크로 사이트 및 앱별 개인정보처리방�
 
 ## 주요 주소
 - 마이크로 사이트: `https://obmaz.github.io/sjstudio/`
+- Possible Mission 소개 페이지 [한국어](https://obmaz.github.io/sjstudio/?game=possiblemission&lang=ko) · [English](https://obmaz.github.io/sjstudio/?game=possiblemission&lang=en) · [日本語](https://obmaz.github.io/sjstudio/?game=possiblemission&lang=ja) · [Español](https://obmaz.github.io/sjstudio/?game=possiblemission&lang=es)
 - 1945 Area26 개인정보처리방침 (딥링크): `https://obmaz.github.io/sjstudio/area26/privacy.html` (`?lang=en|ko` 지원, 기본 `en`)
 - OverRun '26 개인정보처리방침 (딥링크): `https://obmaz.github.io/sjstudio/overrun26/privacy.html` (`?lang=en|ko` 지원, 기본 `en`)
 
@@ -11,10 +12,17 @@ SJ Studio 게임 홍보 마이크로 사이트 및 앱별 개인정보처리방�
 - `<slug>/privacy.html`: 앱별 개인정보처리방침 (추후 `terms.html`, `support.html` 등도 같은 폴더에 추가)
 - `index.html`: `GAMES` 배열에 새 게임 객체를 추가하면 상단 탭이 자동으로 생성됩니다.
 
+## Possible Mission
+- `index.html`의 `possiblemission` 항목에서 언어별 소개와 스크린샷 대체 텍스트를 관리합니다. 이 탭은 `possiblemission/theme.css`로 앱과 같은 민트·크림 테마를 사용합니다.
+- 앱 저장소에서 `node tools/store/render.mjs --site=../sjstudio`를 실행하면 배너, 스크린샷 8장씩, 공용 아이콘과 특징 그림을 갱신합니다. 공개 저장소에는 웹용 이미지와 소개만 올립니다.
+- Google Play 공개 전까지 `playUrl`을 비워 둡니다. 출시 후 `com.sjstudio.possiblemission`의 링크가 열리는지 확인하고 `playUrl`과 `status`를 갱신합니다.
+
 ## 1945 Area26 웹 체험판
 - `/?game=area26&lang=ko`의 웹 체험판 버튼은 `area26/?lang=ko`로 연결됩니다. `ko`, `en`, `ja`, `es`를 지원합니다. 게임 파일은 출격을 누른 뒤에만 불러옵니다.
 - `area26/assets/demo`의 협곡 배경과 두 기체의 측면·출격 이미지는 Area26의 `assets/flight_deck` 원본입니다.
 - `area26/game/index.html`과 `guide.js`, `guide.css`에서 키보드와 터치 조작법을 안내합니다. 기체 선택 화면에서 출격하면 파일을 미리 불러오고, 전투 시작을 누르면 `frame.html`과 `launch.js`에서 준비한 Godot 게임을 실행합니다.
 - 터치 기기에서는 조작 안내와 전투 화면에서 전체화면과 가로 모드를 전환할 수 있습니다. 전체화면은 브라우저 지원이 필요합니다. 화면 방향을 고정할 수 없는 세로 화면에서는 게임과 터치 영역을 함께 회전합니다.
 - 게임 소스 저장소에서 Godot 4.8과 fonttools를 설치한 뒤 `python3 tools/export_web_demo.py --out ../sjstudio/area26/game`으로 배포 파일을 갱신합니다. 게임 데이터, gzip으로 압축한 단일 스레드 WebAssembly 엔진, Godot 로더와 오디오 스크립트, sizes.json을 한 번에 반영합니다.
-- `python3 -m http.server 8000 --bind 127.0.0.1`로 이 저장소를 열고 양쪽 게임의 스크린샷 확대, 기체 선택과 출격, 일시정지, 결과 화면의 Google Play 연결을 확인합니다. `main`에 푸시하면 Pages 워크플로가 배포합니다.
+
+## 확인과 배포
+- `python3 -m http.server 8000 --bind 127.0.0.1`로 이 저장소를 열고 세 게임의 탭과 언어 전환, 스크린샷 확대, 뒤로가기를 확인합니다. Area26은 기체 선택과 출격, 일시정지, 결과 화면의 Google Play 연결도 확인합니다. `main`에 푸시하면 Pages 워크플로가 배포합니다.
