@@ -45,8 +45,8 @@ SJ Studio 게임·앱 소개, 웹 게임 및 앱별 개인정보처리방침을 
 - 전체 게임을 갱신할 때는 앱 저장소 루트에서 `npm ci --prefix tools/web`을 실행한 뒤 `node tools/web/export.mjs --site=../sjstudio`로 `possiblemission/play.zip`을 만듭니다. Pages 워크플로는 배포 전에 이 파일을 `possiblemission/play/`에 풀고 ZIP은 배포 대상에서 제외합니다. 방문자는 문제 사진을 플레이 중에 이 사이트에서 필요한 만큼 받습니다.
 
 ## 1945 Area26 웹 체험판
-- `/?game=area26&lang=ko`의 웹 체험판 버튼은 `area26/?lang=ko`로 연결됩니다. `ko`, `en`, `ja`, `es`를 지원합니다. 기체를 고르는 동안 게임 파일을 미리 불러옵니다.
-- `area26/assets/demo`의 협곡 배경과 두 기체의 측면·출격 이미지는 Area26의 `assets/flight_deck` 원본입니다.
+- `/?game=area26&lang=ko`의 웹 체험판 버튼은 `area26/?lang=ko`로 연결됩니다. `ko`, `en`, `ja`, `es`를 지원합니다. 게임을 불러오면 Godot 기체 선택 화면이 열립니다.
+- 로딩 화면은 `area26/assets/demo/canyon_flight.webp`를 사용합니다. 두 기체의 측면·출격 이미지는 Godot 게임 팩에 포함됩니다.
 - `area26/index.html`을 열면 `game/frame.html`에서 Godot이 시작됩니다. 기체 선택, 출격, 임무 결과와 돌아가기는 한 게임 세션에서 처리합니다. Google Play 버튼은 임무 결과에만 표시합니다. 기존 `area26/game/` 주소도 선택 화면으로 연결됩니다.
 - 터치 기기에서는 전투 화면에서 전체화면과 가로 모드를 전환할 수 있습니다. 전체화면은 브라우저 지원이 필요합니다. 화면 방향을 고정할 수 없는 세로 화면에서는 게임과 터치 영역을 함께 회전합니다.
 - 게임 소스 저장소에서 Godot 4.8과 fonttools를 설치한 뒤 `python3 tools/export_web_demo.py --out ../sjstudio/area26/game`으로 배포 파일을 갱신합니다. 게임 데이터, gzip으로 압축한 단일 스레드 WebAssembly 엔진, Godot 로더와 오디오 스크립트, sizes.json을 한 번에 반영합니다.
