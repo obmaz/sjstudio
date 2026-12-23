@@ -35,6 +35,7 @@ const COMMUZIP = {
       headline: ['Your communities,', 'all in one place.'],
       tagline: 'A reader for your favorite Korean forums',
       lead: 'Bring your favorite boards together and get alerts for posts that match your interests.',
+      notice: ['For Korean communities only', 'CommuZip works only with online communities in Korea, and the app is available only in Korean.'],
       featuresTitle: 'Your forums, your way',
       features: [
         ['One home for your forums', 'Check the communities you visit most in one place.'],
@@ -45,36 +46,6 @@ const COMMUZIP = {
       ],
       shots: ['Favorites', 'Posts and comments', 'Bookmarks', 'Reading history', 'Keyword alerts', 'Filters', 'Combined boards', 'Swipe gestures', 'Browse communities', 'Themes', 'List layout', 'Search in a post', 'Backup and restore'],
       sites: 'Supported communities', nextCommunity: ['Which community', 'is next?']
-    },
-    ja: {
-      headline: ['いろんなコミュニティを', 'ひとつのアプリで。'],
-      tagline: '韓国の掲示板をまとめて読めるアプリ',
-      lead: 'お気に入りの掲示板をひとまとめに。気になるキーワードを含む新着投稿は通知でお知らせします。',
-      featuresTitle: '自分好みにまとめ読み',
-      features: [
-        ['ひとつの画面でチェック', 'よく見るコミュニティを一か所にまとめられます。'],
-        ['お気に入りの掲示板', '好きな掲示板だけを選んで一覧にできます。'],
-        ['読みやすく調整', '文字の大きさや余白、テーマをお好みで変更できます。'],
-        ['キーワード通知', '選択した掲示板でキーワードを含む新着投稿をお知らせします。'],
-        ['掲示板のロック', '生体認証や端末のロックで掲示板を保護できます。']
-      ],
-      shots: ['お気に入り', '本文とコメント', 'ブックマーク', '閲覧履歴', 'キーワード通知', 'ブロック設定', '掲示板のまとめ読み', 'スワイプ操作', 'コミュニティ検索', 'テーマ', '一覧のレイアウト', '本文内検索', 'バックアップと復元'],
-      sites: '対応コミュニティ', nextCommunity: ['次はどこを', '追加しましょう？']
-    },
-    es: {
-      headline: ['Tus comunidades,', 'en un solo lugar.'],
-      tagline: 'Un lector para tus foros coreanos favoritos',
-      lead: 'Reúne tus foros favoritos y recibe avisos de las publicaciones que te interesan.',
-      featuresTitle: 'Lee tus foros a tu manera',
-      features: [
-        ['Todo en un lugar', 'Consulta tus comunidades habituales desde la misma aplicación.'],
-        ['Foros favoritos', 'Combina los foros que sigues en una sola lista.'],
-        ['Lectura a tu gusto', 'Ajusta el tamaño de letra, los márgenes y el tema.'],
-        ['Alertas por palabra clave', 'Recibe un aviso si aparecen tus palabras clave en los foros elegidos.'],
-        ['Bloqueo de foros', 'Protege tus foros con la biometría o el bloqueo del dispositivo.']
-      ],
-      shots: ['Favoritos', 'Publicación y comentarios', 'Marcadores', 'Historial de lectura', 'Alertas', 'Filtros', 'Foros combinados', 'Gestos', 'Explorar comunidades', 'Temas', 'Diseño de lista', 'Buscar en la publicación', 'Copia de seguridad y restauración'],
-      sites: 'Comunidades disponibles', nextCommunity: ['¿Qué comunidad', 'sumamos ahora?']
     }
   }
 };

@@ -206,7 +206,7 @@
     }
   </style>
   <link rel="stylesheet" href="./possiblemission/theme.css?v=5">
-  <link rel="stylesheet" href="./commuzip/theme.css?v=6">
+  <link rel="stylesheet" href="./commuzip/theme.css?v=7">
   <link rel="stylesheet" href="./assets/game-themes.css?v=2">
 </head>
 <body>
@@ -284,7 +284,7 @@
 
 <script src="./language.js?v=5"></script>
 <script src="./gallery.js?v=3"></script>
-<script src="./commuzip/info.js?v=4"></script>
+<script src="./commuzip/info.js?v=5"></script>
 <script>
 // 새 게임을 추가할 때 이 배열에 객체를 추가하면 상단 탭이 자동으로 생성됩니다.
 var GAMES = [
@@ -590,7 +590,7 @@ function restorePage() {
   if (state.item !== item || state.lang !== lang) {
     document.getElementById('viewer').close();
     lastVisited[section] = item.id;
-    // CommuZip is not translated into every site language. Its links still carry the visitor's own.
+    // CommuZip is only in Korean and English. Its links still carry the visitor's own language.
     var shown = item.i18n[lang] ? lang : 'en';
     state = { item: item, catalog: catalog, section: section, lang: lang, shown: shown };
     render();
@@ -744,6 +744,7 @@ function render() {
   }
   root.innerHTML =
     productHero(item, lang, assetLang) +
+    (t.notice ? '<p class="notice"><strong>' + esc(t.notice[0]) + '</strong>' + esc(t.notice[1]) + '</p>' : '') +
     '<p class="lead">' + esc(t.lead) + '</p>' +
     '<h2 class="section-title">' + esc(t.featuresTitle) + '</h2>' +
     '<div class="grid">' +

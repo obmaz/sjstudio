@@ -14,7 +14,6 @@ html[data-theme="commuzip"]{
 .commu-title{padding-left:6%;z-index:1}
 .commu-title span{font-weight:800;font-size:clamp(10px,1.55cqw,15px);letter-spacing:.16em;color:#bceae3}
 .commu-title strong{display:block;line-height:1.25;font-size:5.1cqw;letter-spacing:-.045em;margin-top:1.6cqw}
-html:lang(ja) .commu-title strong{font-size:4.1cqw}
 .phones{position:absolute;inset:0;pointer-events:none}
 .phones div{
   position:absolute;width:25%;aspect-ratio:.495;right:4.8%;top:21%;overflow:hidden;
@@ -30,6 +29,11 @@ html:lang(ja) .commu-title strong{font-size:4.1cqw}
 [data-theme="commuzip"] .card{padding:18px 15px}
 [data-theme="commuzip"] .card svg{display:block;width:26px;height:26px;margin-bottom:14px;fill:none;stroke:var(--accent);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 [data-theme="commuzip"] .shot:after{border-color:var(--line)}
+.notice{
+  margin:0 0 20px;padding:14px 18px;border:1px solid var(--line);border-left:4px solid var(--accent);
+  border-radius:10px;background:var(--card);font-size:14px;line-height:1.6;color:var(--muted)
+}
+.notice strong{display:block;color:var(--text)}
 .site-count{color:var(--accent);font-size:.9em;margin-left:.15em}
 .supported{container-type:inline-size}
 .supported ul{display:flex;flex-wrap:wrap;list-style:none;gap:8px;padding:0;margin:0}
@@ -53,6 +57,5 @@ html:lang(ko) .community-next p{font-size:clamp(18px,5.6cqw,25px);letter-spacing
   .phones div{width:30%;right:-9%;top:25%}
   .phones div+div{right:13%;top:13%}
   .commu-title strong{font-size:5.85cqw}
-  html:lang(ja) .commu-title strong{font-size:4.5cqw}
   .supported li{padding:5px 9px;font-size:13px}
 }
