@@ -9,15 +9,19 @@ const studioLanguage = (() => {
     const requested = base(new URLSearchParams(location.search).get('lang'));
     if (supported.includes(requested)) return requested;
     if (supported.includes(previous)) return previous;
+    return preferred(supported);
+  }
 
+  /** The visitor's saved or browser language, whatever the address says. */
+  function preferred(supported) {
     try {
       const saved = localStorage.getItem(key);
       if (supported.includes(saved)) return saved;
     } catch { /* Storage may be disabled. */ }
 
     const tags = navigator.languages?.length ? navigator.languages : [navigator.language];
-    const preferred = tags.map(base).find(lang => supported.includes(lang));
-    if (preferred) return preferred;
+    const match = tags.map(base).find(lang => supported.includes(lang));
+    if (match) return match;
 
     // Only use an explicit region after checking every preferred language (e.g. ca-ES → es).
     for (const tag of tags) {
@@ -47,5 +51,5 @@ const studioLanguage = (() => {
     } catch { /* Navigation still carries the selection in the URL. */ }
   }
 
-  return { resolve, forEntry, remember };
+  return { resolve, preferred, forEntry, remember };
 })();

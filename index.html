@@ -281,7 +281,7 @@
   <div class="wrap trademark">Google Play and the Google Play logo are trademarks of Google LLC.</div>
 </footer>
 
-<script src="./language.js?v=3"></script>
+<script src="./language.js?v=4"></script>
 <script src="./gallery.js?v=3"></script>
 <script src="./commuzip/info.js?v=4"></script>
 <script>
@@ -407,6 +407,7 @@ var GAMES = [
     icon: './possiblemission/assets/icon.png',
     assetDir: './possiblemission/assets',
     webPath: './possiblemission/play/',
+    webLangs: ['ko', 'en', 'ja', 'es', 'pt', 'fr'],
     playUrl: 'https://play.google.com/store/apps/details?id=com.sjstudio.possiblemission',
     screenshotCount: 8,
     i18n: {
@@ -595,6 +596,13 @@ function renderTabs() {
   };
 }
 
+// A web game may speak more languages than this page. Visitors who only got English here keep their own.
+function webLang(item, lang) {
+  if (lang !== 'en' || !item.webLangs) return lang;
+  var own = studioLanguage.preferred(item.webLangs);
+  return UI[own] ? lang : own;
+}
+
 function productHero(item, lang, assetLang) {
   var t = item.i18n[lang];
   var name = t.name || item.name;
@@ -605,7 +613,7 @@ function productHero(item, lang, assetLang) {
   var playEl = item.playUrl
     ? '<a class="play-badge" href="' + esc(item.playUrl) + '" target="_blank" rel="noopener"><span><img src="' + esc(badgeUrl) + '" alt="' + esc(ui.playAlt) + '"></span></a>'
     : '<span class="btn btn-disabled">' + esc(ui.playSoon) + '</span>';
-  var webButton = item.webPath ? '<a class="demo" href="' + esc(item.webPath) + '?lang=' + lang + '"><span class="btn">' +
+  var webButton = item.webPath ? '<a class="demo" href="' + esc(item.webPath) + '?lang=' + webLang(item, lang) + '"><span class="btn">' +
     '<svg viewBox="0 0 26 24" aria-hidden="true"><path d="M7 5h12c3 0 4 3 5 10 .7 5-2.5 6-5 3l-2.2-2.5H9.2L7 18c-2.5 3-5.7 2-5-3C3 8 4 5 7 5Z"/><path d="M6 10.5h5M8.5 8v5M16 11.8h.1M19 9h.1" /></svg>' + esc(t.webLabel || CONTROLS[lang][0]) + '</span></a>' : '';
   return (
     '<section class="hero">' +

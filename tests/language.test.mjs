@@ -68,3 +68,10 @@ test('initializing a gallery entry keeps its screenshot and does not persist a s
   assert.equal(history.state.lang, 'es');
   assert.equal(storage.size, 0);
 });
+
+test('A game with more languages keeps the visitor’s own one', () => {
+  const page = browser(['fr-CA', 'en-US'], '?lang=en');
+  assert.equal(page.resolve(), 'en');
+  assert.equal(page.preferred(['ko', 'en', 'ja', 'es', 'pt', 'fr']), 'fr');
+  assert.equal(browser(['fr-FR'], '', new Map([['sjstudio.language', 'en']])).preferred(['en', 'fr']), 'en');
+});

@@ -4,7 +4,7 @@ SJ Studio 게임·앱 소개, 웹 게임 및 앱별 개인정보처리방침을 
 ## 주요 주소
 - 마이크로 사이트: `https://sjstudio.co.kr/`
 - Possible Mission 소개 페이지 [한국어](https://sjstudio.co.kr/?game=possiblemission&lang=ko) · [English](https://sjstudio.co.kr/?game=possiblemission&lang=en) · [日本語](https://sjstudio.co.kr/?game=possiblemission&lang=ja) · [Español](https://sjstudio.co.kr/?game=possiblemission&lang=es)
-- [Possible Mission 개인정보처리방침](https://sjstudio.co.kr/possiblemission/privacy.html?lang=ko) · 한국어, English, 日本語, Español
+- [Possible Mission 개인정보처리방침](https://sjstudio.co.kr/possiblemission/privacy.html?lang=ko) · 한국어, English, 日本語, Español, Português, Français
 - [커뮤집 소개](https://sjstudio.co.kr/?app=commuzip&lang=ko) · [커뮤집 개인정보 처리방침](https://sjstudio.co.kr/commuzip/privacy.html)
 - 1945 Area26 개인정보처리방침 (딥링크): `https://sjstudio.co.kr/area26/privacy.html` (`?lang=en|ko` 지원, 기본 `en`)
 - OverRun '26 개인정보처리방침 (딥링크): `https://sjstudio.co.kr/overrun26/privacy.html` (`?lang=en|ko` 지원, 기본 `en`)
@@ -42,7 +42,7 @@ SJ Studio 게임·앱 소개, 웹 게임 및 앱별 개인정보처리방침을 
 
 ## Possible Mission
 - `index.html`의 `possiblemission` 항목에서 언어별 소개와 스크린샷 대체 텍스트를 관리합니다. 이 탭은 `possiblemission/theme.css`로 앱과 같은 민트·크림 테마를 사용합니다.
-- 소개 영역에 [웹 버전](https://sjstudio.co.kr/possiblemission/play/?lang=ko)과 [Google Play](https://play.google.com/store/apps/details?id=com.sjstudio.possiblemission)를 나란히 표시합니다. 웹 버전은 소개 페이지에서 선택한 언어로 시작합니다.
+- 소개 영역에 [웹 버전](https://sjstudio.co.kr/possiblemission/play/?lang=ko)과 [Google Play](https://play.google.com/store/apps/details?id=com.sjstudio.possiblemission)를 나란히 표시합니다. 웹 버전은 소개 페이지에서 선택한 언어로 시작합니다. 웹 버전은 포르투갈어와 프랑스어도 지원하므로, 소개가 영어로 대신 표시된 방문자에게는 자신의 언어로 엽니다. 언어 목록은 `index.html`의 `webLangs`와 `build-site.mjs`에서 관리합니다. 설치 정보와 링크 공유 그림은 `build-site.mjs`가 게임의 `index.html`에서 옮깁니다.
 - `possiblemission/assets/`의 이미지는 앱 저장소의 `store/`가 원본입니다. 앱 저장소에서 `node tools/store/site.mjs --site=../sjstudio`를 실행하면 배너, 언어별 스크린샷 8장씩, 공용 아이콘과 특징 그림을 갱신합니다.
 - 전체 게임을 갱신할 때는 앱 저장소 루트에서 `npm ci --prefix tools/web`을 실행한 뒤 `node tools/web/export.mjs --site=../sjstudio`로 `possiblemission/play.zip`을 만듭니다. Pages 워크플로는 배포 전에 이 파일을 `possiblemission/play/`에 풀고 ZIP은 배포 대상에서 제외합니다. 방문자는 문제 사진을 플레이 중에 이 사이트에서 필요한 만큼 받습니다.
 - ZIP을 갱신할 때 사용하지 않는 `games/pixel-reveal/picks.js`, `games/spot-difference/assets/cafe.jpg`와 `stages.js`의 `thumb` 속성이 다시 들어오지 않았는지 확인합니다. 카페 문제는 `assets/cafe/`의 사진을, 캠프 문제는 `assets/camp.jpg`를 사용합니다.
