@@ -18,6 +18,16 @@ const copy = {
     keys:'Flechas para conducir · Espacio para derrapar · Mayús para nitro', touch:'Aceleración automática · Gira a la izquierda y frena a la derecha',
     finish:'¡META!', timeout:'Fin del tiempo', retry:'Volver a correr', home:'Ver el juego', time:'Tiempo',
     error:'Error de carga', help:'Comprueba la conexión y la compatibilidad con WebGL 2.', reload:'Reintentar'
+  },
+  pt: {
+    keys:'Setas para dirigir · Espaço para derrapar · Shift para nitro', touch:'Aceleração automática · Direção à esquerda · Freio à direita',
+    finish:'CHEGADA!', timeout:'Tempo esgotado', retry:'Correr de novo', home:'Ver o jogo', time:'Tempo',
+    error:'Erro ao carregar', help:'Verifique a conexão e a compatibilidade com WebGL 2.', reload:'Tentar de novo'
+  },
+  fr: {
+    keys:'Flèches pour conduire · Espace pour déraper · Maj pour la nitro', touch:'Accélération automatique · Direction à gauche · Frein à droite',
+    finish:'ARRIVÉE !', timeout:'Temps écoulé', retry:'Rejouer', home:'Voir le jeu', time:'Temps',
+    error:'Échec du chargement', help:'Vérifie la connexion et la compatibilité avec WebGL 2.', reload:'Réessayer'
   }
 };
 const requested = new URLSearchParams(location.search).get('lang') || navigator.language.slice(0, 2);

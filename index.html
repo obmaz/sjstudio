@@ -190,7 +190,7 @@
       .language select{font-size:12px;padding-left:20px}
     }
     @media(max-width:380px){
-      :is(html:lang(en),html:lang(es)) .hero-id{min-height:85px}
+      :is(html:lang(en),html:lang(es),html:lang(pt),html:lang(fr)) .hero-id{min-height:85px}
     }
     @media(max-width:360px){
       .brand-mark svg{width:96px}
@@ -251,6 +251,7 @@
       <select aria-label="Language" id="language">
         <option value="ko">한국어</option><option value="en">English</option>
         <option value="ja">日本語</option><option value="es">Español</option>
+        <option value="pt">Português</option><option value="fr">Français</option>
       </select>
     </label>
   </div>
@@ -281,7 +282,7 @@
   <div class="wrap trademark">Google Play and the Google Play logo are trademarks of Google LLC.</div>
 </footer>
 
-<script src="./language.js?v=4"></script>
+<script src="./language.js?v=5"></script>
 <script src="./gallery.js?v=3"></script>
 <script src="./commuzip/info.js?v=4"></script>
 <script>
@@ -293,6 +294,7 @@ var GAMES = [
     name: '1945 Area26',
     icon: './area26/assets/icon.png',
     assetDir: './area26/assets',
+    assetLangs: ['en', 'ko', 'ja', 'es'],
     webPath: './area26/',
     playUrl: 'https://play.google.com/store/apps/details?id=com.sjstudio.area26',
     screenshotCount: 8,
@@ -339,6 +341,28 @@ var GAMES = [
           ['Tu caza y tu piloto', 'Combina 7 cazas y 6 pilotos hasta dar con la pareja que mejor encaje con tu estilo.'],
           ['Prepara tu equipo', 'Combina 15 piezas de equipo, desde cañones hasta módulos de evasión, y mejóralas hasta el nivel 5.'],
           ['Vuela en compañía', 'En una partida rápida, invita a un amigo a volar contigo en el modo cooperativo local para dos.']
+        ]
+      },
+      pt: {
+        tagline: 'Combate aéreo no estilo fliperama',
+        lead: 'Escolha seu caça e decole. Desvie do fogo inimigo e encare chefes gigantes.',
+        featuresTitle: 'Antes de decolar',
+        features: [
+          ['27 missões em 3 frentes', 'Voe por cânions no deserto e sobre mares em plena tempestade para enfrentar chefes gigantes.'],
+          ['Seu caça e seu piloto', 'Combine 7 caças e 6 pilotos até achar a dupla que mais combina com seu estilo.'],
+          ['Prepare o equipamento', 'Misture 15 equipamentos, de canhões a módulos de evasão, e melhore cada um até o nível 5.'],
+          ['Voe com um amigo', 'No jogo rápido, chame um amigo para o modo cooperativo local e protejam um ao outro no combate.']
+        ]
+      },
+      fr: {
+        tagline: 'Combat aérien façon borne d’arcade',
+        lead: 'Choisis ton chasseur et décolle. Faufile-toi entre les tirs ennemis et affronte des boss géants.',
+        featuresTitle: 'Avant le décollage',
+        features: [
+          ['27 missions sur 3 fronts', 'Survole des canyons désertiques et des mers déchaînées pour affronter des boss géants.'],
+          ['Ton avion, ton pilote', 'Associe l’un des 7 chasseurs à l’un des 6 pilotes pour trouver ton style de combat.'],
+          ['Prépare ton équipement', 'Combine 15 équipements, des canons aux modules d’esquive, et améliore-les jusqu’au niveau 5.'],
+          ['Vole avec un ami', 'En partie rapide, joue à deux en coopération locale et couvrez-vous en plein combat.']
         ]
       }
     }
@@ -397,6 +421,28 @@ var GAMES = [
           ['Tu coche, a tu gusto', 'Elige entre 8 coches con distintos tipos de nitro. Personaliza la pintura, las llantas y el alerón.'],
           ['Elige tu vista', 'Prueba las 3 cámaras, desde la vista elevada hasta la del capó. Juega en vertical o en horizontal.']
         ]
+      },
+      pt: {
+        tagline: 'Corrida arcade rumo ao pôr do sol',
+        lead: 'Da praia ao vulcão, escolha um caminho em cada bifurcação e trace a sua própria rota.',
+        featuresTitle: 'Guia de corrida',
+        features: [
+          ['16 rotas para explorar', 'Mude de direção a cada tour por 15 regiões e descubra os 5 destinos.'],
+          ['5 circuitos diferentes', 'Corra à beira do lago ou pelo porto à meia-noite. Veja como a luz e o clima mudam cada pista.'],
+          ['Um carro com a sua cara', 'Escolha entre 8 carros com nitros diferentes. Personalize a pintura, as rodas e o aerofólio.'],
+          ['Escolha sua câmera', 'São 3 câmeras, da vista do alto à do capô. Jogue na vertical ou na horizontal.']
+        ]
+      },
+      fr: {
+        tagline: 'Course arcade vers le soleil couchant',
+        lead: 'De la plage au volcan, choisis ta direction à chaque embranchement et trace ta propre route.',
+        featuresTitle: 'Guide de course',
+        features: [
+          ['16 itinéraires à explorer', 'Change de route à chaque voyage à travers 15 régions et découvre les 5 destinations.'],
+          ['5 circuits différents', 'Roule au bord d’un lac ou dans un port à minuit. Vois comment la météo et la lumière changent chaque piste.'],
+          ['Une voiture à ton goût', 'Choisis parmi 8 voitures, chacune avec sa nitro. Personnalise la peinture, les jantes et l’aileron.'],
+          ['Choisis ta vue', 'Choisis parmi 3 caméras, de la vue d’en haut à celle du capot. Joue en portrait ou en paysage.']
+        ]
       }
     }
   },
@@ -407,7 +453,6 @@ var GAMES = [
     icon: './possiblemission/assets/icon.png',
     assetDir: './possiblemission/assets',
     webPath: './possiblemission/play/',
-    webLangs: ['ko', 'en', 'ja', 'es', 'pt', 'fr'],
     playUrl: 'https://play.google.com/store/apps/details?id=com.sjstudio.possiblemission',
     screenshotCount: 8,
     i18n: {
@@ -462,6 +507,32 @@ var GAMES = [
           ['Una pantalla para todos', 'Comparte la pantalla con tu familia o tus amigos. En grupo podéis buscar la respuesta sin contar puntos.']
         ],
         shots: ['Reto diario y selección de juegos', 'Busca diferencias: cinco cambios en la cafetería', 'Pingüino veloz', 'Globos en orden', 'Conecta vías', 'Estrellas y desafíos en Mis notas', 'Imagen oculta en modo de grupo', 'Más juegos']
+      },
+      pt: {
+        webLabel: 'Jogar online',
+        tagline: 'Minijogos variados para exercitar a mente',
+        lead: 'Que tal testar sua memória ou sua rapidez de raciocínio? Aproveite uma pausa para experimentar o jogo recomendado do dia.',
+        featuresTitle: 'Como jogar',
+        features: [
+          ['Cada vez mais jogos', 'Escolha entre jogos com números, imagens e palavras. Sempre chegam novos desafios.'],
+          ['Memória e atenção', 'Exercite a memória ao lembrar o que viu num instante e preste atenção aos pequenos detalhes.'],
+          ['No seu ritmo', 'Comece no nível fácil. Quando pegar o jeito, aumente a dificuldade e tente bater seu recorde.'],
+          ['Uma tela para todos', 'Reúna a família ou os amigos em volta de uma tela. No modo em grupo, todos buscam a resposta sem contar pontos.']
+        ],
+        shots: ['Treino diário e escolha de jogos', 'Jogo dos erros: cinco diferenças no café', 'Pinguim veloz', 'Balões em ordem', 'Ligue os trilhos', 'Estrelas e desafios no Caderno', 'Imagem oculta no modo em grupo', 'Mais jogos']
+      },
+      fr: {
+        webLabel: 'Jouer en ligne',
+        tagline: 'Des mini-jeux variés pour exercer ton esprit',
+        lead: 'Envie de tester ta mémoire ou ta vivacité d’esprit ? Profite d’une pause pour essayer le jeu recommandé du jour.',
+        featuresTitle: 'Comment jouer',
+        features: [
+          ['Toujours plus de jeux', 'Choisis parmi des jeux de nombres, d’images et de mots. De nouveaux défis arrivent régulièrement.'],
+          ['Mémoire et attention', 'Exerce ta mémoire en retrouvant ce que tu as vu un instant et repère les petits détails.'],
+          ['À ton rythme', 'Commence par le niveau facile. Une fois à l’aise, augmente la difficulté et essaie de battre ton record.'],
+          ['Un écran pour tous', 'Réunis ta famille ou tes amis autour d’un écran. En mode groupe, cherchez la réponse ensemble sans compter les points.']
+        ],
+        shots: ['Défi du jour et choix des jeux', 'Jeu des différences : cinq changements au café', 'Glisse pingouin', 'Ballons en ordre', 'Relie les rails', 'Étoiles et défis dans le Carnet', 'Image mystère en mode groupe', 'Plus de jeux']
       }
     }
   },
@@ -473,7 +544,9 @@ var GAMES = [
       ko: { tab: '준비 중', title: '다음 프로젝트를 준비 중입니다', desc: 'SJ Studio의 새 게임을 이곳에서 만나보세요.' },
       en: { tab: 'Coming Soon', title: 'Next project in development', desc: 'Discover new games from SJ Studio here.' },
       ja: { tab: '準備中', title: '次回作を準備中です', desc: 'SJ Studioの新しいゲームをこちらでご紹介します。' },
-      es: { tab: 'Próximamente', title: 'Próximo proyecto en desarrollo', desc: 'Aquí encontrarás los próximos juegos de SJ Studio.' }
+      es: { tab: 'Próximamente', title: 'Próximo proyecto en desarrollo', desc: 'Aquí encontrarás los próximos juegos de SJ Studio.' },
+      pt: { tab: 'Em breve', title: 'Próximo projeto em desenvolvimento', desc: 'Os próximos jogos da SJ Studio vão aparecer aqui.' },
+      fr: { tab: 'Bientôt', title: 'Prochain projet en préparation', desc: 'Les prochains jeux de SJ Studio arriveront ici.' }
     }
   }
 ];
@@ -482,14 +555,18 @@ var UI = {
   ko: { playAlt: '다운로드하기 Google Play', playSoon: 'Google Play 준비 중', shots: '스크린샷' },
   en: { playAlt: 'Get it on Google Play', playSoon: 'Coming to Google Play', shots: 'Screenshots' },
   ja: { playAlt: 'Google Play で手に入れよう', playSoon: 'Google Play 準備中', shots: 'スクリーンショット' },
-  es: { playAlt: 'Disponible en Google Play', playSoon: 'Próximamente en Google Play', shots: 'Capturas' }
+  es: { playAlt: 'Disponible en Google Play', playSoon: 'Próximamente en Google Play', shots: 'Capturas' },
+  pt: { badge: 'pt-br', playAlt: 'Disponível no Google Play', playSoon: 'Em breve no Google Play', shots: 'Capturas de tela' },
+  fr: { playAlt: 'Disponible sur Google Play', playSoon: 'Bientôt sur Google Play', shots: 'Captures d’écran' }
 };
 
 var CONTROLS = {
   ko: ['웹 체험판', '이전 사진', '다음 사진', '닫기', '확대', '축소'],
   en: ['Play demo', 'Previous screenshot', 'Next screenshot', 'Close', 'Zoom in', 'Zoom out'],
   ja: ['体験版を遊ぶ', '前の画像', '次の画像', '閉じる', '拡大', '縮小'],
-  es: ['Jugar demo', 'Captura anterior', 'Captura siguiente', 'Cerrar', 'Ampliar', 'Reducir']
+  es: ['Jugar demo', 'Captura anterior', 'Captura siguiente', 'Cerrar', 'Ampliar', 'Reducir'],
+  pt: ['Jogar demo', 'Captura anterior', 'Próxima captura', 'Fechar', 'Ampliar', 'Reduzir'],
+  fr: ['Essayer la démo', 'Capture précédente', 'Capture suivante', 'Fermer', 'Agrandir', 'Réduire']
 };
 var APPS = [COMMUZIP];
 var lastVisited = { game: GAMES[0].id, app: APPS[0].id };
@@ -513,7 +590,9 @@ function restorePage() {
   if (state.item !== item || state.lang !== lang) {
     document.getElementById('viewer').close();
     lastVisited[section] = item.id;
-    state = { item: item, catalog: catalog, section: section, lang: lang };
+    // CommuZip is not translated into every site language. Its links still carry the visitor's own.
+    var shown = item.i18n[lang] ? lang : 'en';
+    state = { item: item, catalog: catalog, section: section, lang: lang, shown: shown };
     render();
   }
   if (restoreGallery) restoreGallery();
@@ -569,7 +648,7 @@ function renderTabs() {
   host.setAttribute('aria-label', state.section === 'game' ? 'Games' : 'Apps');
   host.innerHTML = state.catalog.map(function (item) {
     var selected = item === state.item;
-    var t = item.i18n[state.lang];
+    var t = item.i18n[state.shown];
     var icon = item.icon ? '<img src="' + esc(item.icon) + '" alt="" width="20" height="20">' : '';
     return '<button type="button" class="tab-btn" role="tab" id="tab-' + item.id +
       '" aria-controls="app-root" aria-selected="' + selected + '" tabindex="' + (selected ? '0' : '-1') +
@@ -596,24 +675,17 @@ function renderTabs() {
   };
 }
 
-// A web game may speak more languages than this page. Visitors who only got English here keep their own.
-function webLang(item, lang) {
-  if (lang !== 'en' || !item.webLangs) return lang;
-  var own = studioLanguage.preferred(item.webLangs);
-  return UI[own] ? lang : own;
-}
-
 function productHero(item, lang, assetLang) {
   var t = item.i18n[lang];
   var name = t.name || item.name;
   var ui = UI[lang];
   var banner = item.banner ? item.banner(t) :
     '<img class="hero-banner" src="' + esc(item.assetDir + '/' + assetLang + '/feature.jpg') + '" alt="' + esc(name) + '">';
-  var badgeUrl = 'https://play.google.com/intl/en_us/badges/static/images/badges/' + lang + '_badge_web_generic.png';
+  var badgeUrl = 'https://play.google.com/intl/en_us/badges/static/images/badges/' + (ui.badge || lang) + '_badge_web_generic.png';
   var playEl = item.playUrl
     ? '<a class="play-badge" href="' + esc(item.playUrl) + '" target="_blank" rel="noopener"><span><img src="' + esc(badgeUrl) + '" alt="' + esc(ui.playAlt) + '"></span></a>'
     : '<span class="btn btn-disabled">' + esc(ui.playSoon) + '</span>';
-  var webButton = item.webPath ? '<a class="demo" href="' + esc(item.webPath) + '?lang=' + webLang(item, lang) + '"><span class="btn">' +
+  var webButton = item.webPath ? '<a class="demo" href="' + esc(item.webPath) + '?lang=' + lang + '"><span class="btn">' +
     '<svg viewBox="0 0 26 24" aria-hidden="true"><path d="M7 5h12c3 0 4 3 5 10 .7 5-2.5 6-5 3l-2.2-2.5H9.2L7 18c-2.5 3-5.7 2-5-3C3 8 4 5 7 5Z"/><path d="M6 10.5h5M8.5 8v5M16 11.8h.1M19 9h.1" /></svg>' + esc(t.webLabel || CONTROLS[lang][0]) + '</span></a>' : '';
   return (
     '<section class="hero">' +
@@ -633,20 +705,23 @@ function productHero(item, lang, assetLang) {
 }
 
 function render() {
-  var ui = UI[state.lang];
-  document.documentElement.lang = state.lang;
+  var lang = state.shown;
+  var ui = UI[lang];
+  document.documentElement.lang = lang;
   var item = state.item;
   var isCommuZip = item === COMMUZIP;
   document.documentElement.dataset.theme = item.id;
   document.querySelector('meta[name="theme-color"]').content =
     getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
   document.getElementById('studio-link').href = linkFor(state.section, item.id, state.lang);
-  document.getElementById('language').value = state.lang;
-  var controls = CONTROLS[state.lang];
+  var select = document.getElementById('language');
+  Array.from(select.options).forEach(function (option) { option.hidden = option.disabled = !item.i18n[option.value]; });
+  select.value = lang;
+  var controls = CONTROLS[lang];
   renderTabs();
 
   var root = document.getElementById('app-root');
-  var t = item.i18n[state.lang];
+  var t = item.i18n[lang];
   document.querySelector('meta[name="description"]').content = t.tagline || t.desc;
   document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach(function (link) {
     link.href = item.icon || GAMES[0].icon;
@@ -660,7 +735,7 @@ function render() {
     return;
   }
   document.title = (t.name || item.name) + ' — SJ Studio';
-  var assetLang = (!item.assetLangs || item.assetLangs.indexOf(state.lang) !== -1) ? state.lang : item.assetLangs[0];
+  var assetLang = (!item.assetLangs || item.assetLangs.indexOf(lang) !== -1) ? lang : item.assetLangs[0];
   var screenshots = item.screenshots ? item.screenshots.map(function (file) {
     return item.assetDir + '/' + file + '.jpg';
   }) : [];
@@ -668,7 +743,7 @@ function render() {
     screenshots.push(item.assetDir + '/' + assetLang + '/shot_' + (si < 10 ? '0' + si : si) + '.jpg');
   }
   root.innerHTML =
-    productHero(item, state.lang, assetLang) +
+    productHero(item, lang, assetLang) +
     '<p class="lead">' + esc(t.lead) + '</p>' +
     '<h2 class="section-title">' + esc(t.featuresTitle) + '</h2>' +
     '<div class="grid">' +

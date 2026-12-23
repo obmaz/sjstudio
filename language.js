@@ -2,18 +2,13 @@
 
 const studioLanguage = (() => {
   const key = 'sjstudio.language';
-  const languages = ['ko', 'en', 'ja', 'es'];
+  const languages = ['ko', 'en', 'ja', 'es', 'pt', 'fr'];
   const base = tag => tag?.toLowerCase().split(/[-_]/, 1)[0];
 
   function resolve(supported = languages, previous) {
     const requested = base(new URLSearchParams(location.search).get('lang'));
     if (supported.includes(requested)) return requested;
     if (supported.includes(previous)) return previous;
-    return preferred(supported);
-  }
-
-  /** The visitor's saved or browser language, whatever the address says. */
-  function preferred(supported) {
     try {
       const saved = localStorage.getItem(key);
       if (supported.includes(saved)) return saved;
@@ -51,5 +46,5 @@ const studioLanguage = (() => {
     } catch { /* Navigation still carries the selection in the URL. */ }
   }
 
-  return { resolve, preferred, forEntry, remember };
+  return { resolve, forEntry, remember };
 })();

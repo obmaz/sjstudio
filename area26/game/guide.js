@@ -20,8 +20,20 @@ const messages = {
     full:'Pantalla completa', exit:'Salir de pantalla completa', wide:'Horizontal', auto:'Automático',
     unavailable:'Este navegador no permite usar la pantalla completa. Puedes jugar en horizontal.',
     loading:'Cargando', error:'Comprueba la conexión y la compatibilidad con WebGL 2.', retry:'Reintentar'
+  },
+  pt: {
+    full:'Tela cheia', exit:'Sair da tela cheia', wide:'Horizontal', auto:'Giro automático',
+    unavailable:'Este navegador não permite usar a tela cheia. Você ainda pode jogar na horizontal.',
+    loading:'Carregando', error:'Verifique a conexão e a compatibilidade com WebGL 2.', retry:'Tentar de novo'
+  },
+  fr: {
+    full:'Plein écran', exit:'Quitter le plein écran', wide:'Paysage', auto:'Rotation automatique',
+    unavailable:'Ce navigateur ne permet pas le plein écran. Tu peux quand même jouer en mode paysage.',
+    loading:'Chargement', error:'Vérifie la connexion et la compatibilité avec WebGL 2.', retry:'Réessayer'
   }
 };
+// The game itself has no Portuguese or French text yet.
+const gameLanguage = lang => ['ko', 'en', 'ja', 'es'].includes(lang) ? lang : 'en';
 
 const byId = id => document.getElementById(id);
 const stage = byId('stage');
@@ -125,7 +137,7 @@ window.setDemoLanguage = next => {
   history.replaceState(null, '', url);
   showProgress();
   refreshDisplay?.();
-  frame.contentWindow.setDemoLanguage?.(lang);
+  frame.contentWindow.setDemoLanguage?.(gameLanguage(lang));
   if (stage.classList.contains('playing')) frame.contentWindow.focus();
 };
 retry.onclick = () => location.reload();
@@ -135,8 +147,8 @@ frame.onload = async () => {
     const run = await frame.contentWindow.prepareGame({onProgress, onExit: () => failed('Game stopped')});
     frame.inert = false;
     const initialLang = lang;
-    await run(initialLang, url.searchParams.get('craft') === 'swift' ? 'swift' : 'kestrel');
-    if (lang !== initialLang) frame.contentWindow.setDemoLanguage?.(lang);
+    await run(gameLanguage(initialLang), url.searchParams.get('craft') === 'swift' ? 'swift' : 'kestrel');
+    if (lang !== initialLang) frame.contentWindow.setDemoLanguage?.(gameLanguage(lang));
     byId('loading').hidden = true;
     stage.classList.add('playing');
     if (touchDevice) setupDisplay();

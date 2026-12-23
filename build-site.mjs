@@ -28,11 +28,10 @@ for (const [game, path, base, title] of [
   await copyFile(join(dir, 'index.html'), join(dir, 'embedded.html'));
   let page = header;
   if (game === 'possiblemission') {
-    // This game speaks two more languages, installs as an app and has its own link preview.
+    // This game installs as an app and has its own link preview.
     const source = await readFile(join(dir, 'index.html'), 'utf8');
     const tags = source.match(/<meta (name="description"|property="og:|name="twitter:)[^>]*>/g);
     page = header
-      .replace('<option value="es">Español</option>', '$&<option value="pt">Português</option><option value="fr">Français</option>')
       .replace(/<meta name="description"[^>]*>/, tags.join('\n  '))
       .replace('</head>', `<link rel="manifest" href="./${path}/manifest.webmanifest">\n</head>`);
   }
@@ -44,7 +43,7 @@ for (const [game, path, base, title] of [
     .replace('</head>', '<link rel="stylesheet" href="./player.css?v=6">\n</head>');
   await writeFile(join(dir, 'index.html'), `${shell}</header>
 <main><iframe id="player"${game === 'possiblemission' ? ' data-expandable' : ''} title="${title}" allow="autoplay; gamepad; fullscreen"></iframe></main>
-<script src="./language.js?v=4"></script>
+<script src="./language.js?v=5"></script>
 <script src="./player.js?v=4"></script>
 </body>
 </html>

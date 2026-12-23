@@ -19,12 +19,14 @@ test('use the first supported browser preference before inferring a regional lan
   assert.equal(browser(['ko-KR', 'en-US']).resolve(), 'ko');
   assert.equal(browser(['ca-ES', 'ja-JP', 'en-US']).resolve(), 'ja');
   assert.equal(browser(['es-419', 'en-GB']).resolve(), 'es');
+  assert.equal(browser(['pt-BR', 'en-US']).resolve(), 'pt');
+  assert.equal(browser(['fr-CA', 'en-CA']).resolve(), 'fr');
   assert.equal(browser(['ca-ES']).resolve(), 'es');
   assert.equal(browser(['zh-Hant-JP']).resolve(), 'ja');
 });
 
 test('fall back to English for unavailable, unknown, or unsupported locales', () => {
-  for (const tags of [undefined, [], ['xx-XX'], ['fr-FR'], ['bad tag'], ['zh-Hant-TW']]) {
+  for (const tags of [undefined, [], ['xx-XX'], ['de-DE'], ['bad tag'], ['zh-Hant-TW']]) {
     assert.equal(browser(tags).resolve(), 'en');
     assert.equal(browser(tags).resolve(['ko', 'en']), 'en');
   }
@@ -67,11 +69,4 @@ test('initializing a gallery entry keeps its screenshot and does not persist a s
   assert.equal(history.state.shot, 3);
   assert.equal(history.state.lang, 'es');
   assert.equal(storage.size, 0);
-});
-
-test('A game with more languages keeps the visitor’s own one', () => {
-  const page = browser(['fr-CA', 'en-US'], '?lang=en');
-  assert.equal(page.resolve(), 'en');
-  assert.equal(page.preferred(['ko', 'en', 'ja', 'es', 'pt', 'fr']), 'fr');
-  assert.equal(browser(['fr-FR'], '', new Map([['sjstudio.language', 'en']])).preferred(['en', 'fr']), 'en');
 });
