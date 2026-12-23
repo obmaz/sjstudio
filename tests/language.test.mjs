@@ -23,9 +23,10 @@ test('use the first supported browser preference before inferring a regional lan
   assert.equal(browser(['zh-Hant-JP']).resolve(), 'ja');
 });
 
-test('fall back to Korean for unavailable, unknown, or unsupported locales', () => {
+test('fall back to English for unavailable, unknown, or unsupported locales', () => {
   for (const tags of [undefined, [], ['xx-XX'], ['fr-FR'], ['bad tag'], ['zh-Hant-TW']]) {
-    assert.equal(browser(tags).resolve(), 'ko');
+    assert.equal(browser(tags).resolve(), 'en');
+    assert.equal(browser(tags).resolve(['ko', 'en']), 'en');
   }
 });
 

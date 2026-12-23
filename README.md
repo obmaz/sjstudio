@@ -6,8 +6,8 @@ SJ Studio 게임·앱 소개, 웹 게임 및 앱별 개인정보처리방침을 
 - Possible Mission 소개 페이지 [한국어](https://sjstudio.co.kr/?game=possiblemission&lang=ko) · [English](https://sjstudio.co.kr/?game=possiblemission&lang=en) · [日本語](https://sjstudio.co.kr/?game=possiblemission&lang=ja) · [Español](https://sjstudio.co.kr/?game=possiblemission&lang=es)
 - [Possible Mission 개인정보처리방침](https://sjstudio.co.kr/possiblemission/privacy.html?lang=ko) · 한국어, English, 日本語, Español
 - [커뮤집 소개](https://sjstudio.co.kr/?app=commuzip&lang=ko) · [커뮤집 개인정보 처리방침](https://sjstudio.co.kr/commuzip/privacy.html)
-- 1945 Area26 개인정보처리방침 (딥링크): `https://sjstudio.co.kr/area26/privacy.html` (`?lang=en|ko` 지원, 기본 `ko`)
-- OverRun '26 개인정보처리방침 (딥링크): `https://sjstudio.co.kr/overrun26/privacy.html` (`?lang=en|ko` 지원, 기본 `ko`)
+- 1945 Area26 개인정보처리방침 (딥링크): `https://sjstudio.co.kr/area26/privacy.html` (`?lang=en|ko` 지원, 기본 `en`)
+- OverRun '26 개인정보처리방침 (딥링크): `https://sjstudio.co.kr/overrun26/privacy.html` (`?lang=en|ko` 지원, 기본 `en`)
 
 ## 폴더 구조 (앱별)
 - `<slug>/assets/`: 공용 아이콘(`icon.png`) 및 언어별 하위 폴더(`<lang>/feature.jpg`, `<lang>/shot_01.jpg`~`shot_08.jpg`)
@@ -22,7 +22,7 @@ SJ Studio 게임·앱 소개, 웹 게임 및 앱별 개인정보처리방침을 
 2. 사용자가 직접 선택한 언어는 같은 브라우저의 `localStorage`에 `sjstudio.language`로 기억합니다. 저장을 차단해도 사이트 링크에 언어가 유지됩니다.
 3. 브라우저의 선호 언어 목록을 순서대로 확인합니다. 예를 들어 프랑스어 다음에 일본어를 설정했다면 일본어로 표시합니다.
 4. 일치하는 언어가 없을 때만 브라우저 언어 태그의 지역 코드를 참고합니다. 예를 들어 `ca-ES`는 스페인어로 표시합니다. 지역 코드가 실제 접속 국가와 다를 수 있으며 외부 IP 조회나 위치 권한을 사용하지 않습니다.
-5. 판단할 수 없으면 한국어로 표시합니다.
+5. 판단할 수 없으면 영어로 표시합니다.
 
 소개 페이지에서 뒤로 가기나 앞으로 가기를 누르면 각 화면을 방문했을 때의 언어가 복원됩니다. 스크린샷을 넘겨도 언어와 사진 번호가 함께 유지됩니다.
 

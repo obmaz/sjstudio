@@ -30,7 +30,7 @@ const studioLanguage = (() => {
         if (supported.includes(likely)) return likely;
       } catch { /* Ignore malformed tags and browsers without Intl.Locale. */ }
     }
-    return 'ko';
+    return 'en';
   }
 
   // A visit keeps its language on Back/Forward even if another page changed the preference.
