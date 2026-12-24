@@ -6,7 +6,7 @@ process.chdir(import.meta.dirname);
 const out = '_site';
 await rm(out, { recursive: true, force: true });
 await mkdir(out);
-for (const entry of ['index.html', 'language.js', 'gallery.js', 'player.js', 'player.css', 'assets', 'commuzip', 'area26', 'overrun26', 'possiblemission']) {
+for (const entry of ['index.html', 'language.js', 'gallery.js', 'player.js', 'player.css', 'assets', 'commuzip', 'area26', 'overrun26', 'possiblemission', 'tankwar']) {
   await cp(entry, join(out, entry), {
     recursive: true,
     filter: path => !['possiblemission/play', 'possiblemission/play.zip'].includes(path),
