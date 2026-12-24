@@ -26,13 +26,13 @@ for (const [game, path, base, title] of [
 ]) {
   const dir = join(out, path);
   await copyFile(join(dir, 'index.html'), join(dir, 'embedded.html'));
-  let page = header;
+  // Keep the game's own description and link preview.
+  const source = await readFile(join(dir, 'embedded.html'), 'utf8');
+  const tags = source.match(/<meta (name="description"|property="og:|name="twitter:)[^>]*>/g);
+  let page = tags ? header.replace(/<meta name="description"[^>]*>/, () => tags.join('\n  ')) : header;
   if (game === 'possiblemission') {
-    // This game installs as an app and has its own link preview.
-    const source = await readFile(join(dir, 'index.html'), 'utf8');
-    const tags = source.match(/<meta (name="description"|property="og:|name="twitter:)[^>]*>/g);
-    page = header
-      .replace(/<meta name="description"[^>]*>/, tags.join('\n  '))
+    // This game installs as an app.
+    page = page
       .replace('</head>', `<link rel="manifest" href="./${path}/manifest.webmanifest">\n</head>`);
   }
   const shell = page

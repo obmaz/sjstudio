@@ -286,7 +286,7 @@
 </footer>
 
 <script src="./language.js?v=5"></script>
-<script src="./gallery.js?v=3"></script>
+<script src="./gallery.js?v=4"></script>
 <script src="./commuzip/info.js?v=5"></script>
 <script>
 // 새 게임을 추가할 때 이 배열에 객체를 추가하면 상단 탭이 자동으로 생성됩니다.
@@ -754,6 +754,7 @@ function renderTabs() {
     if (tab) navigate(state.section, tab.dataset[state.section], state.lang);
   };
   host.onkeydown = function (event) {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
     var size = state.catalog.length;
     var index = state.catalog.indexOf(state.item);
     if (event.key === 'Home') index = 0;
@@ -874,7 +875,13 @@ document.getElementById('language').addEventListener('change', function () {
 });
 
 document.getElementById('game-tabs').addEventListener('scroll', updateTabEdges);
-window.addEventListener('resize', revealSelectedTab);
+// Mobile toolbars change only the height. Leave the tab strip where the visitor scrolled it.
+var tabWidth = window.innerWidth;
+window.addEventListener('resize', function () {
+  if (window.innerWidth === tabWidth) return;
+  tabWidth = window.innerWidth;
+  revealSelectedTab();
+});
 window.addEventListener('popstate', restorePage);
 restorePage();
 </script>

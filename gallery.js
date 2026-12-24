@@ -87,6 +87,8 @@ function setupGallery(labels) {
     if (event.target === viewer || event.target === photo) dismiss();
   };
   viewer.onkeydown = event => {
+    // Alt+Left and Cmd+Left are browser shortcuts for Back.
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
       show(current + (event.key === 'ArrowLeft' ? -1 : 1));
@@ -101,6 +103,8 @@ function setupGallery(labels) {
     const dx = event.changedTouches[0].clientX - start.clientX;
     const dy = event.changedTouches[0].clientY - start.clientY;
     start = null;
+    // A drag on a pinch-zoomed page looks around the photo.
+    if (window.visualViewport?.scale > 1.01) return;
     if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.5)) show(current + (dx < 0 ? 1 : -1));
   };
   return restoreViewer;
