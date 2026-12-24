@@ -448,6 +448,7 @@ var GAMES = [
   },
   {
     id: 'possiblemission',
+    tab: 'PossibleMission',
     name: 'Possible Mission',
     status: 'testing',
     icon: './possiblemission/assets/icon.png',
@@ -538,6 +539,7 @@ var GAMES = [
   },
   {
     id: 'tankwar',
+    tab: 'TankWar',
     status: 'preview',
     name: 'Tank War: Nestbreaker',
     icon: './tankwar/assets/icon.png',
@@ -548,7 +550,6 @@ var GAMES = [
     privacyPath: './tankwar/privacy.html',
     i18n: {
       ko: {
-        tab: '네스트브레이커',
         name: '탱크 워: 네스트브레이커',
         tagline: '기지를 지키고 적진을 돌파하는 3D 전차 액션',
         lead: '적 전차가 다리를 건너오기 시작합니다. 다리 앞에 버티고 설까요, 벽돌을 부수고 옆으로 돌아갈까요? 전차와 주포를 골라 나만의 돌파구를 찾아보세요.',
@@ -563,7 +564,6 @@ var GAMES = [
         shots: ['게임 시작 화면', '쌍둥이 다리 방어전', '숲속 호송대', '아이언 매머드 보스전', '격납고 전차 선택', '주포 선택', '붉은 협곡 전투', '검은 둥지 공격']
       },
       en: {
-        tab: 'Nestbreaker',
         tagline: 'Defend your base in isometric 3D tank battles',
         lead: 'Enemy tanks are crossing the bridge. Do you hold the line or smash through a brick wall to flank them? Pick a tank and a gun, then find your own way through.',
         privacy: 'Privacy Policy',
@@ -577,7 +577,6 @@ var GAMES = [
         shots: ['Title screen', 'Twin Bridges defense', 'Forest Convoy escort', 'Iron Mammoth boss fight', 'Tank selection', 'Gun selection', 'Red Gorge battle', 'Assault on the Black Nest']
       },
       ja: {
-        tab: 'Nestbreaker',
         tagline: '基地を守り、敵陣を突破する3D戦車アクション',
         lead: '敵の戦車が橋を渡り始めた。橋の前で迎え撃つ？ それともレンガの壁を壊して側面に回り込む？ 戦車と主砲を選んで、自分だけの突破口を見つけよう。',
         privacy: 'プライバシーポリシー',
@@ -591,7 +590,6 @@ var GAMES = [
         shots: ['タイトル画面', '双子の橋の防衛', '森の護衛任務', 'アイアンマンモス戦', '戦車選択', '主砲選択', '赤い峡谷の戦い', '黒い巣への攻撃']
       },
       es: {
-        tab: 'Nestbreaker',
         tagline: 'Defiende tu base en batallas de tanques en 3D',
         lead: 'Los tanques enemigos cruzan el puente. ¿Mantienes la posición o derribas un muro para atacar por el flanco? Elige tu tanque y tu cañón y ábrete paso.',
         privacy: 'Política de privacidad',
@@ -605,7 +603,6 @@ var GAMES = [
         shots: ['Pantalla de inicio', 'Defensa de los puentes', 'Escolta del convoy', 'Batalla contra el Mamut de Hierro', 'Selección de tanque', 'Selección de cañón', 'Garganta Roja', 'Asalto al Nido Negro']
       },
       pt: {
-        tab: 'Nestbreaker',
         tagline: 'Defenda sua base em batalhas de tanques em 3D',
         lead: 'Os tanques inimigos estão cruzando a ponte. Você segura a posição ou derruba um muro para atacar pelo flanco? Escolha seu tanque e seu canhão e abra caminho.',
         privacy: 'Política de privacidade',
@@ -619,7 +616,6 @@ var GAMES = [
         shots: ['Tela inicial', 'Defesa das pontes', 'Escolta do comboio', 'Batalha contra o Mamute de Ferro', 'Escolha do tanque', 'Escolha do canhão', 'Desfiladeiro Vermelho', 'Ataque ao Ninho Negro']
       },
       fr: {
-        tab: 'Nestbreaker',
         tagline: 'Défendez votre base dans des combats de chars en 3D',
         lead: 'Les chars ennemis traversent le pont. Allez-vous tenir la position ou percer un mur pour les prendre de flanc ? Choisissez votre char et votre canon, puis frayez-vous un chemin.',
         privacy: 'Confidentialité',
@@ -750,7 +746,7 @@ function renderTabs() {
     var icon = item.icon ? '<img src="' + esc(item.icon) + '" alt="" width="20" height="20">' : '';
     return '<button type="button" class="tab-btn" role="tab" id="tab-' + item.id +
       '" aria-controls="app-root" aria-selected="' + selected + '" tabindex="' + (selected ? '0' : '-1') +
-      '" data-' + state.section + '="' + item.id + '">' + icon + esc(t.tab || t.name || item.name) + '</button>';
+      '" data-' + state.section + '="' + item.id + '">' + icon + esc(t.tab || item.tab || t.name || item.name) + '</button>';
   }).join('');
   var active = host.querySelector('[aria-selected="true"]');
   document.getElementById('app-root').setAttribute('aria-labelledby', active.id);
