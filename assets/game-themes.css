@@ -24,7 +24,7 @@ html[data-theme="overrun26"] {
     var(--sky) center top / 100% var(--scene-height) no-repeat,
     var(--horizon) center bottom / 100% 500px no-repeat,var(--bg);
 }
-:is([data-theme="area26"],[data-theme="overrun26"]) .hero-banner {transform:scale(1.014)}
+:is([data-theme="area26"],[data-theme="overrun26"],[data-theme="possiblemission"]) .hero-banner {transform:scale(1.014)}
 :is([data-theme="area26"],[data-theme="overrun26"]) .card {box-shadow:0 4px 0 var(--shadow)}
 :is([data-theme="area26"],[data-theme="overrun26"]) .card p {text-wrap:pretty}
 [data-theme="overrun26"] .section-title:before {
@@ -46,7 +46,7 @@ html[data-theme="overrun26"] {
 .card:nth-child(3) {--icon:66.667%}
 .card:nth-child(4) {--icon:100%}
 @media(min-width:641px) and (max-width:915px) {
-  :is([data-theme="area26"],[data-theme="overrun26"]) .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  :is([data-theme="area26"],[data-theme="overrun26"],[data-theme="possiblemission"]) .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:640px) {
   :is([data-theme="area26"],[data-theme="overrun26"]) .card {position:relative;padding-left:62px}
