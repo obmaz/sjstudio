@@ -32,8 +32,6 @@ const messages = {
     loading:'Chargement', error:'Vérifie la connexion et la compatibilité avec WebGL 2.', retry:'Réessayer'
   }
 };
-// The game itself has no Portuguese or French text yet.
-const gameLanguage = lang => ['ko', 'en', 'ja', 'es'].includes(lang) ? lang : 'en';
 
 const byId = id => document.getElementById(id);
 const stage = byId('stage');
@@ -137,7 +135,7 @@ window.setDemoLanguage = next => {
   history.replaceState(null, '', url);
   showProgress();
   refreshDisplay?.();
-  frame.contentWindow.setDemoLanguage?.(gameLanguage(lang));
+  frame.contentWindow.setDemoLanguage?.(lang);
   if (stage.classList.contains('playing')) frame.contentWindow.focus();
 };
 retry.onclick = () => location.reload();
@@ -147,8 +145,8 @@ frame.onload = async () => {
     const run = await frame.contentWindow.prepareGame({onProgress, onExit: () => failed('Game stopped')});
     frame.inert = false;
     const initialLang = lang;
-    await run(gameLanguage(initialLang), url.searchParams.get('craft') === 'swift' ? 'swift' : 'kestrel');
-    if (lang !== initialLang) frame.contentWindow.setDemoLanguage?.(gameLanguage(lang));
+    await run(initialLang, url.searchParams.get('craft') === 'swift' ? 'swift' : 'kestrel');
+    if (lang !== initialLang) frame.contentWindow.setDemoLanguage?.(lang);
     byId('loading').hidden = true;
     stage.classList.add('playing');
     if (touchDevice) setupDisplay();

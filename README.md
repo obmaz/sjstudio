@@ -50,7 +50,7 @@ SJ Studio 게임·앱 소개, 웹 게임 및 앱별 개인정보처리방침을 
 - ZIP을 갱신할 때 사용하지 않는 `games/pixel-reveal/picks.js`, `games/spot-difference/assets/cafe.jpg`와 `stages.js`의 `thumb` 속성이 다시 들어오지 않았는지 확인합니다. 카페 문제는 `assets/cafe/`의 사진을, 캠프 문제는 `assets/camp.jpg`를 사용합니다.
 
 ## 1945 Area26 웹 체험판
-- `/?game=area26&lang=ko`의 웹 체험판 버튼은 `area26/?lang=ko`로 연결됩니다. 로딩과 화면 조작 문구는 여섯 언어를, 게임 안의 글은 `ko`, `en`, `ja`, `es`를 지원하며 나머지는 영어로 표시합니다. 게임을 불러오면 Godot 기체 선택 화면이 열립니다.
+- `/?game=area26&lang=ko`의 웹 체험판 버튼은 `area26/?lang=ko`로 연결됩니다. 로딩과 화면 조작 문구, 게임 안의 글 모두 여섯 언어(`ko`, `en`, `ja`, `es`, `pt`, `fr`)를 지원하며 나머지는 영어로 표시합니다. 게임을 불러오면 Godot 기체 선택 화면이 열립니다.
 - 로딩 화면은 `area26/assets/demo/canyon_flight.webp`를 사용합니다. 두 기체의 측면·출격 이미지는 Godot 게임 팩에 포함됩니다.
 - `area26/index.html`을 열면 `game/frame.html`에서 Godot이 시작됩니다. 기체 선택, 출격, 임무 결과와 돌아가기는 한 게임 세션에서 처리합니다. Google Play 버튼은 임무 결과에만 표시합니다. 기존 `area26/game/` 주소도 선택 화면으로 연결됩니다.
 - 터치 기기에서는 전투 화면에서 전체화면과 가로 모드를 전환할 수 있습니다. 전체화면은 브라우저 지원이 필요합니다. 화면 방향을 고정할 수 없는 세로 화면에서는 게임과 터치 영역을 함께 회전합니다.
