@@ -9,6 +9,13 @@ SJ Studio 게임·앱 소개, 웹 게임 및 앱별 개인정보처리방침을 
 - 1945 Area26 개인정보처리방침 (딥링크): `https://sjstudio.co.kr/area26/privacy.html` (`?lang=en|ko|pt|fr` 지원, 기본 `en`)
 - OverRun '26 개인정보처리방침 (딥링크): `https://sjstudio.co.kr/overrun26/privacy.html` (`?lang=en|ko|pt|fr` 지원, 기본 `en`)
 
+## Tank War: Nestbreaker
+
+[한국어 소개](https://sjstudio.co.kr/?game=tankwar&lang=ko) · [English](https://sjstudio.co.kr/?game=tankwar&lang=en) · [개인정보 처리방침](https://sjstudio.co.kr/tankwar/privacy.html)
+
+- 소개와 사진 설명은 6개 언어를 지원합니다. 배너와 세로 카드 8장은 게임 저장소의 `store/mobile/en/`을 사용하며, 방침은 한국어와 영어로 제공합니다.
+- Google Play 공개 후 `index.html`의 `tankwar` 항목에 `playUrl`을 추가하면 준비 중 표시가 다운로드 배지로 바뀝니다.
+
 ## 폴더 구조 (앱별)
 - `<slug>/assets/`: 공용 아이콘(`icon.png`) 및 언어별 하위 폴더(`<lang>/feature.jpg`, `<lang>/shot_01.jpg`~`shot_08.jpg`)
 - `<slug>/privacy.html`: 앱별 개인정보처리방침 (추후 `terms.html`, `support.html` 등도 같은 폴더에 추가)

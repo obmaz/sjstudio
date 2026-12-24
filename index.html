@@ -207,7 +207,7 @@
   </style>
   <link rel="stylesheet" href="./possiblemission/theme.css?v=5">
   <link rel="stylesheet" href="./commuzip/theme.css?v=7">
-  <link rel="stylesheet" href="./assets/game-themes.css?v=2">
+  <link rel="stylesheet" href="./assets/game-themes.css?v=3">
 </head>
 <body>
 <header>
@@ -537,6 +537,103 @@ var GAMES = [
     }
   },
   {
+    id: 'tankwar',
+    status: 'preview',
+    name: 'Tank War: Nestbreaker',
+    icon: './tankwar/assets/icon.png',
+    assetDir: './tankwar/assets',
+    assetLangs: ['en'],
+    screenshotCount: 8,
+    privacyPath: './tankwar/privacy.html',
+    i18n: {
+      ko: {
+        tab: '네스트브레이커',
+        name: '탱크 워: 네스트브레이커',
+        tagline: '기지를 지키고 적진을 돌파하는 3D 전차 액션',
+        lead: '적 전차가 다리를 건너오기 시작합니다. 다리 앞에 버티고 설까요, 벽돌을 부수고 옆으로 돌아갈까요? 전차와 주포를 골라 나만의 돌파구를 찾아보세요.',
+        privacy: '개인정보 처리방침',
+        featuresTitle: '전장에 나서기 전에',
+        features: [
+          ['여덟 번의 출격', '쌍둥이 다리에서 기지를 지키고, 숲길에서는 보급 트럭이 무사히 빠져나가도록 앞장서세요.'],
+          ['전차 5종', '날렵한 스패로로 숲에 숨거나 육중한 콘도르로 벽돌을 들이받아 길을 내세요.'],
+          ['주포 14종', '빙결포로 강을 얼려 건너고, 도탄포로 철벽 뒤에 숨은 적을 노려보세요.'],
+          ['아이언 매머드와의 결전', '거대한 전차의 포격을 피해 반격하세요. 협곡 너머에는 마지막 요새 검은 둥지가 기다립니다.']
+        ],
+        shots: ['게임 시작 화면', '쌍둥이 다리 방어전', '숲속 호송대', '아이언 매머드 보스전', '격납고 전차 선택', '주포 선택', '붉은 협곡 전투', '검은 둥지 공격']
+      },
+      en: {
+        tab: 'Nestbreaker',
+        tagline: 'Defend your base in isometric 3D tank battles',
+        lead: 'Enemy tanks are crossing the bridge. Do you hold the line or smash through a brick wall to flank them? Pick a tank and a gun, then find your own way through.',
+        privacy: 'Privacy Policy',
+        featuresTitle: 'Before you roll out',
+        features: [
+          ['Eight missions', 'Hold the Twin Bridges, then clear a path through the forest for a supply truck.'],
+          ['Five tanks', 'Slip into the trees with Sparrow or drive Condor straight through a brick wall.'],
+          ['14 guns', 'Freeze a river to make a crossing or bank a shot off steel to hit a tank around a corner.'],
+          ['The Iron Mammoth', 'Dodge the giant tank’s barrage and hit back. Beyond the canyon lies the final fortress, the Black Nest.']
+        ],
+        shots: ['Title screen', 'Twin Bridges defense', 'Forest Convoy escort', 'Iron Mammoth boss fight', 'Tank selection', 'Gun selection', 'Red Gorge battle', 'Assault on the Black Nest']
+      },
+      ja: {
+        tab: 'Nestbreaker',
+        tagline: '基地を守り、敵陣を突破する3D戦車アクション',
+        lead: '敵の戦車が橋を渡り始めた。橋の前で迎え撃つ？ それともレンガの壁を壊して側面に回り込む？ 戦車と主砲を選んで、自分だけの突破口を見つけよう。',
+        privacy: 'プライバシーポリシー',
+        featuresTitle: '出撃の前に',
+        features: [
+          ['8つの任務', '双子の橋で基地を守り、森では補給トラックの進路を確保しよう。'],
+          ['5種類の戦車', '素早いスパローで森に隠れるか、重装甲のコンドルでレンガの壁を突き破ろう。'],
+          ['14種類の主砲', '川を凍らせて渡ったり、鋼の壁で砲弾を跳ね返して死角の敵を狙ったりできる。'],
+          ['アイアンマンモス戦', '巨大戦車の砲撃をかわして反撃しよう。峡谷の先には最後の要塞、黒い巣が待っている。']
+        ],
+        shots: ['タイトル画面', '双子の橋の防衛', '森の護衛任務', 'アイアンマンモス戦', '戦車選択', '主砲選択', '赤い峡谷の戦い', '黒い巣への攻撃']
+      },
+      es: {
+        tab: 'Nestbreaker',
+        tagline: 'Defiende tu base en batallas de tanques en 3D',
+        lead: 'Los tanques enemigos cruzan el puente. ¿Mantienes la posición o derribas un muro para atacar por el flanco? Elige tu tanque y tu cañón y ábrete paso.',
+        privacy: 'Política de privacidad',
+        featuresTitle: 'Antes de salir al frente',
+        features: [
+          ['Ocho misiones', 'Defiende los puentes gemelos y abre paso a un camión de suministros por el bosque.'],
+          ['Cinco tanques', 'Escóndete entre los árboles con Sparrow o derriba muros de ladrillo con Condor.'],
+          ['14 cañones', 'Congela un río para cruzarlo o haz rebotar un proyectil contra el acero para alcanzar a un enemigo oculto.'],
+          ['El Mamut de Hierro', 'Esquiva sus disparos y contraataca. Tras el cañón te espera la última fortaleza, el Nido Negro.']
+        ],
+        shots: ['Pantalla de inicio', 'Defensa de los puentes', 'Escolta del convoy', 'Batalla contra el Mamut de Hierro', 'Selección de tanque', 'Selección de cañón', 'Garganta Roja', 'Asalto al Nido Negro']
+      },
+      pt: {
+        tab: 'Nestbreaker',
+        tagline: 'Defenda sua base em batalhas de tanques em 3D',
+        lead: 'Os tanques inimigos estão cruzando a ponte. Você segura a posição ou derruba um muro para atacar pelo flanco? Escolha seu tanque e seu canhão e abra caminho.',
+        privacy: 'Política de privacidade',
+        featuresTitle: 'Antes de partir',
+        features: [
+          ['Oito missões', 'Defenda as pontes gêmeas e abra caminho para um caminhão de suprimentos na floresta.'],
+          ['Cinco tanques', 'Use o Sparrow para se esconder entre as árvores ou o Condor para derrubar paredes de tijolos.'],
+          ['14 canhões', 'Congele um rio para atravessá-lo ou faça um tiro ricochetear no aço para acertar um tanque escondido.'],
+          ['O Mamute de Ferro', 'Desvie dos disparos do gigante e revide. Depois do cânion fica a última fortaleza, o Ninho Negro.']
+        ],
+        shots: ['Tela inicial', 'Defesa das pontes', 'Escolta do comboio', 'Batalha contra o Mamute de Ferro', 'Escolha do tanque', 'Escolha do canhão', 'Desfiladeiro Vermelho', 'Ataque ao Ninho Negro']
+      },
+      fr: {
+        tab: 'Nestbreaker',
+        tagline: 'Défendez votre base dans des combats de chars en 3D',
+        lead: 'Les chars ennemis traversent le pont. Allez-vous tenir la position ou percer un mur pour les prendre de flanc ? Choisissez votre char et votre canon, puis frayez-vous un chemin.',
+        privacy: 'Confidentialité',
+        featuresTitle: 'Avant le départ',
+        features: [
+          ['Huit missions', 'Défendez les ponts jumeaux puis ouvrez la voie à un camion de ravitaillement en forêt.'],
+          ['Cinq chars', 'Cachez le Sparrow entre les arbres ou foncez dans un mur de briques avec le Condor.'],
+          ['14 canons', 'Gelez une rivière pour la traverser ou faites ricocher un obus sur l’acier pour toucher un ennemi à couvert.'],
+          ['Le Mammouth de fer', 'Évitez les tirs du géant et ripostez. Au-delà du canyon se dresse la dernière forteresse, le Nid noir.']
+        ],
+        shots: ['Écran titre', 'Défense des ponts', 'Escorte du convoi', 'Combat contre le Mammouth de fer', 'Choix du char', 'Choix du canon', 'Gorge rouge', 'Assaut du Nid noir']
+      }
+    }
+  },
+  {
     id: 'upcoming',
     status: 'soon',
     name: 'Next Project',
@@ -685,6 +782,8 @@ function productHero(item, lang, assetLang) {
   var playEl = item.playUrl
     ? '<a class="play-badge" href="' + esc(item.playUrl) + '" target="_blank" rel="noopener"><span><img src="' + esc(badgeUrl) + '" alt="' + esc(ui.playAlt) + '"></span></a>'
     : '<span class="btn btn-disabled">' + esc(ui.playSoon) + '</span>';
+  var privacyLink = item.privacyPath
+    ? '<a class="policy-link btn" href="' + esc(item.privacyPath) + '?lang=' + (lang === 'ko' ? 'ko' : 'en') + '">' + esc(t.privacy) + '</a>' : '';
   var webButton = item.webPath ? '<a class="demo" href="' + esc(item.webPath) + '?lang=' + lang + '"><span class="btn">' +
     '<svg viewBox="0 0 26 24" aria-hidden="true"><path d="M7 5h12c3 0 4 3 5 10 .7 5-2.5 6-5 3l-2.2-2.5H9.2L7 18c-2.5 3-5.7 2-5-3C3 8 4 5 7 5Z"/><path d="M6 10.5h5M8.5 8v5M16 11.8h.1M19 9h.1" /></svg>' + esc(t.webLabel || CONTROLS[lang][0]) + '</span></a>' : '';
   return (
@@ -698,7 +797,7 @@ function productHero(item, lang, assetLang) {
             '<p class="hero-tag">' + esc(t.tagline) + '</p>' +
           '</div>' +
         '</div>' +
-        '<div class="actions">' + webButton + playEl + '</div>' +
+        '<div class="actions">' + webButton + playEl + privacyLink + '</div>' +
       '</div>' +
     '</section>'
   );

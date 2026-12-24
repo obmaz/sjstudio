@@ -52,3 +52,39 @@ html[data-theme="overrun26"] {
   :is([data-theme="area26"],[data-theme="overrun26"]) .card {position:relative;padding-left:62px}
   :is([data-theme="area26"],[data-theme="overrun26"]) .card:before {position:absolute;left:14px;top:14px;width:34px}
 }
+
+html[data-theme="tankwar"] {
+  --bg:#f3f6e9;--bg-soft:#e5edcf;--line:#cbd8ba;--shadow:#18374716;
+  --text:#18354b;--muted:#395563;--soft:#506762;--accent:#225b46;--accent-hover:#163f32;
+}
+[data-theme="tankwar"] body {
+  background:
+    linear-gradient(transparent 0,#f3f6e9 760px),
+    repeating-linear-gradient(30deg,#2a6a5a0b 0 1px,transparent 1px 44px),
+    repeating-linear-gradient(-30deg,#2a6a5a0b 0 1px,transparent 1px 44px),
+    linear-gradient(#cde8f6,#edf5d9 700px);
+}
+[data-theme="tankwar"] .hero-title {line-height:1.4;text-wrap:balance}
+[data-theme="tankwar"] .hero-body {border-top:4px solid #efb636}
+[data-theme="tankwar"] .actions .btn {aspect-ratio:auto;text-align:center;line-height:1.35;min-height:52px;padding:6px 9px}
+[data-theme="tankwar"] .btn-disabled {opacity:1;color:#455943}
+[data-theme="tankwar"] .policy-link {background:white;color:var(--accent);border-color:var(--accent)}
+[data-theme="tankwar"] .policy-link:is(:hover,:focus-visible) {background:var(--accent);color:white}
+[data-theme="tankwar"] .section-title:before {content:"";display:inline-block;width:22px;height:13px;margin-right:10px;transform:skew(-25deg);background:repeating-linear-gradient(90deg,#29654b 0 5px,transparent 5px 8px)}
+[data-theme="tankwar"] .card {box-shadow:0 4px 0 var(--shadow);text-wrap:pretty}
+[data-theme="tankwar"] .card:before {content:"";display:block;width:80px;height:58px;margin-bottom:10px;background:var(--part) left center/contain no-repeat}
+[data-theme="tankwar"] .card:nth-child(1) {--part:url("../tankwar/assets/stage_03.png")}
+[data-theme="tankwar"] .card:nth-child(2) {--part:url("../tankwar/assets/tank_condor.png")}
+[data-theme="tankwar"] .card:nth-child(3) {--part:url("../tankwar/assets/arm_frost.png")}
+[data-theme="tankwar"] .card:nth-child(4) {--part:url("../tankwar/assets/tank_mammoth.png")}
+@media(min-width:641px) and (max-width:915px) {
+  [data-theme="tankwar"] .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:740px) {
+  [data-theme="tankwar"] .actions {width:100%}
+  [data-theme="tankwar"] .actions .btn {font-size:13px}
+}
+@media(max-width:640px) {
+  [data-theme="tankwar"] .card {position:relative;padding-left:88px}
+  [data-theme="tankwar"] .card:before {position:absolute;left:12px;top:14px;width:64px}
+}
