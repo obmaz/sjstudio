@@ -14,7 +14,7 @@ SJ Studio 게임·앱 소개, 웹 게임 및 앱별 개인정보처리방침을 
 [한국어 소개](https://sjstudio.co.kr/?game=tankwar&lang=ko) · [English](https://sjstudio.co.kr/?game=tankwar&lang=en) · [개인정보 처리방침](https://sjstudio.co.kr/tankwar/privacy.html)
 
 - 소개와 사진 설명은 6개 언어를 지원합니다. 배너와 세로 카드 8장은 게임 저장소의 `store/mobile/en/`을 사용하며, 방침은 한국어와 영어로 제공합니다.
-- Google Play 공개 후 `index.html`의 `tankwar` 항목에 `playUrl`을 추가하면 준비 중 표시가 다운로드 배지로 바뀝니다.
+- [Google Play](https://play.google.com/store/apps/details?id=com.sjstudio.tankwar) 배지는 공개 전에도 앱의 패키지 주소로 연결됩니다.
 
 ## 폴더 구조 (앱별)
 - `<slug>/assets/`: 공용 아이콘(`icon.png`) 및 언어별 하위 폴더(`<lang>/feature.jpg`, `<lang>/shot_01.jpg`~`shot_08.jpg`)
