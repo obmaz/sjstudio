@@ -64,14 +64,15 @@
     .hero-title{font-size:26px;font-weight:800;line-height:1.2;margin:0;letter-spacing:-0.3px}
     .hero-tag{font-size:14px;line-height:1.32;color:var(--muted);margin:3px 0 0;text-wrap:balance}
     .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:362px;max-width:100%;flex:none}
-    /* Reserve the first column for the optional web game. */
+    /* Keep Google Play on the right, even without a companion link. */
     .actions>:only-child{grid-column:2}
     .actions>*{display:flex;align-items:center;justify-content:center;min-width:0;min-height:44px}
     .actions .btn,.play-badge span{width:100%;aspect-ratio:176/52;display:flex;align-items:center;justify-content:center}
     .btn{padding:0 12px;border-radius:6px;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--bg-soft);color:var(--text)}
-    .demo .btn{gap:10px;color:white;background:var(--accent);border-color:var(--accent);white-space:nowrap;letter-spacing:-.2px}
-    .demo:is(:hover,:focus-visible) .btn{border-color:var(--accent-hover);background:var(--accent-hover)}
-    .demo svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .game-action .btn{gap:10px;color:white;background:var(--accent);border-color:var(--accent);white-space:nowrap;letter-spacing:-.2px}
+    .game-action:is(:hover,:focus-visible) .btn{border-color:var(--accent-hover);background:var(--accent-hover)}
+    .game-action svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .policy-link .btn{white-space:normal;text-align:center;line-height:1.25}
     .btn-disabled{opacity:0.65;cursor:default}
     .play-badge span{overflow:hidden;position:relative}
     .play-badge img{position:absolute;width:100%;height:auto;display:block}
@@ -165,8 +166,8 @@
       .hero-title{font-size:21px}
       .hero-tag{font-size:13px;margin-top:3px}
       .actions{padding-top:var(--inset);border-top:1px solid var(--line)}
-      .demo .btn{font-size:clamp(13px,3.4vw,15px);gap:8px;padding:0 8px}
-      .demo svg{width:clamp(21px,5.5vw,25px);height:auto}
+      .game-action .btn{font-size:clamp(13px,3.4vw,15px);gap:8px;padding:0 8px}
+      .game-action svg{width:clamp(21px,5.5vw,25px);height:auto}
       .lead{font-size:14px;line-height:1.68;margin-bottom:16px}
       .section-title{font-size:16px;margin:24px 0 10px}
       .grid{grid-template-columns:minmax(0,1fr);gap:10px}
@@ -191,6 +192,8 @@
     }
     @media(max-width:380px){
       :is(html:lang(en),html:lang(es),html:lang(pt),html:lang(fr)) .hero-id{min-height:85px}
+      /* Reserve room for two lines each of title and tagline. */
+      html .game-page .hero-id{min-height:88px}
     }
     @media(max-width:360px){
       .brand-mark svg{width:96px}
@@ -201,13 +204,13 @@
       .language:focus-within{outline:2px solid var(--accent);outline-offset:1px}
       .hero-body{--inset:12px}
       .actions{gap:8px}
-      .demo .btn{padding:0 6px;gap:6px;font-size:12px}
-      .demo svg{width:19px}
+      .game-action .btn{padding:0 6px;gap:6px;font-size:12px}
+      .game-action svg{width:19px}
     }
   </style>
-  <link rel="stylesheet" href="./possiblemission/theme.css?v=6">
+  <link rel="stylesheet" href="./possiblemission/theme.css?v=7">
   <link rel="stylesheet" href="./commuzip/theme.css?v=7">
-  <link rel="stylesheet" href="./assets/game-themes.css?v=4">
+  <link rel="stylesheet" href="./assets/game-themes.css?v=5">
 </head>
 <body>
 <header>
@@ -780,8 +783,8 @@ function productHero(item, lang, assetLang) {
     ? '<a class="play-badge" href="' + esc(item.playUrl) + '" target="_blank" rel="noopener"><span><img src="' + esc(badgeUrl) + '" alt="' + esc(ui.playAlt) + '"></span></a>'
     : '<span class="btn btn-disabled">' + esc(ui.playSoon) + '</span>';
   var privacyLink = item.privacyPath
-    ? '<a class="policy-link btn" href="' + esc(item.privacyPath) + '?lang=' + (lang === 'ko' ? 'ko' : 'en') + '">' + esc(t.privacy) + '</a>' : '';
-  var webButton = item.webPath ? '<a class="demo" href="' + esc(item.webPath) + '?lang=' + lang + '"><span class="btn">' +
+    ? '<a class="policy-link game-action" href="' + esc(item.privacyPath) + '?lang=' + (lang === 'ko' ? 'ko' : 'en') + '"><span class="btn">' + esc(t.privacy) + '</span></a>' : '';
+  var webButton = item.webPath ? '<a class="demo game-action" href="' + esc(item.webPath) + '?lang=' + lang + '"><span class="btn">' +
     '<svg viewBox="0 0 26 24" aria-hidden="true"><path d="M7 5h12c3 0 4 3 5 10 .7 5-2.5 6-5 3l-2.2-2.5H9.2L7 18c-2.5 3-5.7 2-5-3C3 8 4 5 7 5Z"/><path d="M6 10.5h5M8.5 8v5M16 11.8h.1M19 9h.1" /></svg>' + esc(t.webLabel || CONTROLS[lang][0]) + '</span></a>' : '';
   return (
     '<section class="hero">' +
@@ -794,7 +797,7 @@ function productHero(item, lang, assetLang) {
             '<p class="hero-tag">' + esc(t.tagline) + '</p>' +
           '</div>' +
         '</div>' +
-        '<div class="actions">' + webButton + playEl + privacyLink + '</div>' +
+        '<div class="actions">' + (webButton || privacyLink) + playEl + '</div>' +
       '</div>' +
     '</section>'
   );
@@ -817,6 +820,7 @@ function render() {
   renderTabs();
 
   var root = document.getElementById('app-root');
+  root.classList.toggle('game-page', state.section === 'game' && item.status !== 'soon');
   var t = item.i18n[lang];
   document.querySelector('meta[name="description"]').content = t.tagline || t.desc;
   document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach(function (link) {

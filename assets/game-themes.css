@@ -1,8 +1,36 @@
+/* Shared geometry for every game. Themes supply colors and artwork only. */
+.game-page {--shadow:#15385615}
+.game-page .hero-banner {transform:scale(1.014)}
+.game-page .card {box-shadow:0 4px 0 var(--shadow)}
+.game-page .card p {text-wrap:pretty}
+.game-page .card::before {
+  content:"";display:block;width:40px;height:40px;margin-bottom:10px;
+  background:var(--art,var(--features,none)) var(--icon,0%) center / var(--art-size,contain) no-repeat;
+}
+/* Four-panel sprite sheets use the same slots as individual illustrations. */
+.game-page .card:nth-child(2) {--icon:33.333%}
+.game-page .card:nth-child(3) {--icon:66.667%}
+.game-page .card:nth-child(4) {--icon:100%}
+@media(min-width:881px) {
+  /* Keep the action row aligned when a translated tagline wraps. */
+  .game-page .hero-id {min-height:77px}
+}
+@media(min-width:641px) {
+  .game-page .hero-title {line-height:1.4}
+}
+@media(min-width:641px) and (max-width:915px) {
+  .game-page .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px) {
+  .game-page .card {position:relative;padding-left:62px}
+  .game-page .card::before {position:absolute;left:14px;top:14px;width:34px;height:34px}
+}
+
 [data-theme="area26"] {
   --sky:url("../area26/assets/sky.svg");
   --horizon:url("../area26/assets/clouds.svg");
+  --art-size:400% 100%;
   --features:url("../area26/assets/features.svg");
-  --shadow:#1e589015;
 }
 html[data-theme="overrun26"] {
   --bg:#fff3eb;
@@ -15,8 +43,8 @@ html[data-theme="overrun26"] {
   --accent-hover:#962b0e;
   --sky:url("../overrun26/assets/sunset.svg");
   --horizon:url("../overrun26/assets/tide.svg");
+  --art-size:400% 100%;
   --features:url("../overrun26/assets/features.svg");
-  --shadow:#99432312;
 }
 :is([data-theme="area26"],[data-theme="overrun26"]) body {
   --scene-height:min(740px,calc(280px + 47vw));
@@ -24,9 +52,6 @@ html[data-theme="overrun26"] {
     var(--sky) center top / 100% var(--scene-height) no-repeat,
     var(--horizon) center bottom / 100% 500px no-repeat,var(--bg);
 }
-:is([data-theme="area26"],[data-theme="overrun26"],[data-theme="possiblemission"]) .hero-banner {transform:scale(1.014)}
-:is([data-theme="area26"],[data-theme="overrun26"]) .card {box-shadow:0 4px 0 var(--shadow)}
-:is([data-theme="area26"],[data-theme="overrun26"]) .card p {text-wrap:pretty}
 [data-theme="overrun26"] .section-title:before {
   content:"";display:inline-block;width:.85em;height:.8em;transform:skew(-24deg);
   margin:0 .65em 0 .15em;
@@ -37,24 +62,12 @@ html[data-theme="overrun26"] {
   background:linear-gradient(90deg,#1675b9,#4fb4e1);
   clip-path:polygon(0 0,50% 35%,100% 0,100% 27%,50% 63%,0 27%,0 39%,50% 73%,100% 39%,100% 66%,50% 100%,0 66%);
 }
-/* Each game's strip contains four equally sized illustrations in feature order. */
-:is([data-theme="area26"],[data-theme="overrun26"]) .card:before {
-  content:"";display:block;width:40px;aspect-ratio:1;margin-bottom:10px;
-  background:var(--features) var(--icon,0%) center / 400% 100% no-repeat;
-}
-.card:nth-child(2) {--icon:33.333%}
-.card:nth-child(3) {--icon:66.667%}
-.card:nth-child(4) {--icon:100%}
-@media(min-width:641px) and (max-width:915px) {
-  :is([data-theme="area26"],[data-theme="overrun26"],[data-theme="possiblemission"]) .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:640px) {
-  :is([data-theme="area26"],[data-theme="overrun26"]) .card {position:relative;padding-left:62px}
-  :is([data-theme="area26"],[data-theme="overrun26"]) .card:before {position:absolute;left:14px;top:14px;width:34px}
-}
-
+[data-theme="possiblemission"] .card:nth-child(1) {--art:url("../possiblemission/assets/differences.png")}
+[data-theme="possiblemission"] .card:nth-child(2) {--art:url("../possiblemission/assets/pairs.png")}
+[data-theme="possiblemission"] .card:nth-child(3) {--art:url("../possiblemission/assets/count.png")}
+[data-theme="possiblemission"] .card:nth-child(4) {--art:url("../possiblemission/assets/mosaic.png")}
 html[data-theme="tankwar"] {
-  --bg:#f3f6e9;--bg-soft:#e5edcf;--line:#cbd8ba;--shadow:#18374716;
+  --bg:#f3f6e9;--bg-soft:#e5edcf;--line:#cbd8ba;
   --text:#18354b;--muted:#395563;--soft:#506762;--accent:#225b46;--accent-hover:#163f32;
 }
 [data-theme="tankwar"] body {
@@ -64,27 +77,8 @@ html[data-theme="tankwar"] {
     repeating-linear-gradient(-30deg,#2a6a5a0b 0 1px,transparent 1px 44px),
     linear-gradient(#cde8f6,#edf5d9 700px);
 }
-[data-theme="tankwar"] .hero-title {line-height:1.4;text-wrap:balance}
-[data-theme="tankwar"] .hero-body {border-top:4px solid #efb636}
-[data-theme="tankwar"] .actions .btn {aspect-ratio:auto;text-align:center;line-height:1.35;min-height:52px;padding:6px 9px}
-[data-theme="tankwar"] .btn-disabled {opacity:1;color:#455943}
-[data-theme="tankwar"] .policy-link {background:white;color:var(--accent);border-color:var(--accent)}
-[data-theme="tankwar"] .policy-link:is(:hover,:focus-visible) {background:var(--accent);color:white}
 [data-theme="tankwar"] .section-title:before {content:"";display:inline-block;width:22px;height:13px;margin-right:10px;transform:skew(-25deg);background:repeating-linear-gradient(90deg,#29654b 0 5px,transparent 5px 8px)}
-[data-theme="tankwar"] .card {box-shadow:0 4px 0 var(--shadow);text-wrap:pretty}
-[data-theme="tankwar"] .card:before {content:"";display:block;width:80px;height:58px;margin-bottom:10px;background:var(--part) left center/contain no-repeat}
-[data-theme="tankwar"] .card:nth-child(1) {--part:url("../tankwar/assets/stage_03.png")}
-[data-theme="tankwar"] .card:nth-child(2) {--part:url("../tankwar/assets/tank_condor.png")}
-[data-theme="tankwar"] .card:nth-child(3) {--part:url("../tankwar/assets/arm_frost.png")}
-[data-theme="tankwar"] .card:nth-child(4) {--part:url("../tankwar/assets/tank_mammoth.png")}
-@media(min-width:641px) and (max-width:915px) {
-  [data-theme="tankwar"] .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:740px) {
-  [data-theme="tankwar"] .actions {width:100%}
-  [data-theme="tankwar"] .actions .btn {font-size:13px}
-}
-@media(max-width:640px) {
-  [data-theme="tankwar"] .card {position:relative;padding-left:88px}
-  [data-theme="tankwar"] .card:before {position:absolute;left:12px;top:14px;width:64px}
-}
+[data-theme="tankwar"] .card:nth-child(1) {--art:url("../tankwar/assets/stage_03.png")}
+[data-theme="tankwar"] .card:nth-child(2) {--art:url("../tankwar/assets/tank_condor.png")}
+[data-theme="tankwar"] .card:nth-child(3) {--art:url("../tankwar/assets/arm_frost.png")}
+[data-theme="tankwar"] .card:nth-child(4) {--art:url("../tankwar/assets/tank_mammoth.png")}
