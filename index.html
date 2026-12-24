@@ -191,7 +191,7 @@
       .language select{font-size:12px;padding-left:20px}
     }
     @media(max-width:380px){
-      :is(html:lang(en),html:lang(es),html:lang(pt),html:lang(fr)) .hero-id{min-height:85px}
+      html:lang(en) .hero-id{min-height:85px}
       /* Reserve room for two lines each of title and tagline. */
       html .game-page .hero-id{min-height:88px}
     }
@@ -210,7 +210,7 @@
   </style>
   <link rel="stylesheet" href="./possiblemission/theme.css?v=7">
   <link rel="stylesheet" href="./commuzip/theme.css?v=7">
-  <link rel="stylesheet" href="./assets/game-themes.css?v=5">
+  <link rel="stylesheet" href="./assets/game-themes.css?v=6">
 </head>
 <body>
 <header>
@@ -297,7 +297,6 @@ var GAMES = [
     name: '1945 Area26',
     icon: './area26/assets/icon.png',
     assetDir: './area26/assets',
-    assetLangs: ['en', 'ko', 'ja', 'es', 'pt', 'fr'],
     webPath: './area26/',
     playUrl: 'https://play.google.com/store/apps/details?id=com.sjstudio.area26',
     screenshotCount: 8,
@@ -551,12 +550,12 @@ var GAMES = [
     screenshotCount: 8,
     playUrl: 'https://play.google.com/store/apps/details?id=com.sjstudio.tankwar',
     privacyPath: './tankwar/privacy.html',
+    privacyLangs: ['en', 'ko'],
     i18n: {
       ko: {
         name: '탱크 워: 네스트브레이커',
         tagline: '기지를 지키고 적진을 돌파하는 3D 전차 액션',
         lead: '적 전차가 다리를 건너오기 시작합니다. 다리 앞에 버티고 설까요, 벽돌을 부수고 옆으로 돌아갈까요? 전차와 주포를 골라 나만의 돌파구를 찾아보세요.',
-        privacy: '개인정보 처리방침',
         featuresTitle: '전장에 나서기 전에',
         features: [
           ['여덟 번의 출격', '쌍둥이 다리에서 기지를 지키고, 숲길에서는 보급 트럭이 무사히 빠져나가도록 앞장서세요.'],
@@ -569,7 +568,6 @@ var GAMES = [
       en: {
         tagline: 'Defend your base in isometric 3D tank battles',
         lead: 'Enemy tanks are crossing the bridge. Do you hold the line or smash through a brick wall to flank them? Pick a tank and a gun, then find your own way through.',
-        privacy: 'Privacy Policy',
         featuresTitle: 'Before you roll out',
         features: [
           ['Eight missions', 'Hold the Twin Bridges, then clear a path through the forest for a supply truck.'],
@@ -582,7 +580,6 @@ var GAMES = [
       ja: {
         tagline: '基地を守り、敵陣を突破する3D戦車アクション',
         lead: '敵の戦車が橋を渡り始めた。橋の前で迎え撃つ？ それともレンガの壁を壊して側面に回り込む？ 戦車と主砲を選んで、自分だけの突破口を見つけよう。',
-        privacy: 'プライバシーポリシー',
         featuresTitle: '出撃の前に',
         features: [
           ['8つの任務', '双子の橋で基地を守り、森では補給トラックの進路を確保しよう。'],
@@ -595,7 +592,6 @@ var GAMES = [
       es: {
         tagline: 'Defiende tu base en batallas de tanques en 3D',
         lead: 'Los tanques enemigos cruzan el puente. ¿Mantienes la posición o derribas un muro para atacar por el flanco? Elige tu tanque y tu cañón y ábrete paso.',
-        privacy: 'Política de privacidad',
         featuresTitle: 'Antes de salir al frente',
         features: [
           ['Ocho misiones', 'Defiende los puentes gemelos y abre paso a un camión de suministros por el bosque.'],
@@ -608,7 +604,6 @@ var GAMES = [
       pt: {
         tagline: 'Defenda sua base em batalhas de tanques em 3D',
         lead: 'Os tanques inimigos estão cruzando a ponte. Você segura a posição ou derruba um muro para atacar pelo flanco? Escolha seu tanque e seu canhão e abra caminho.',
-        privacy: 'Política de privacidade',
         featuresTitle: 'Antes de partir',
         features: [
           ['Oito missões', 'Defenda as pontes gêmeas e abra caminho para um caminhão de suprimentos na floresta.'],
@@ -621,7 +616,6 @@ var GAMES = [
       fr: {
         tagline: 'Défendez votre base dans des combats de chars en 3D',
         lead: 'Les chars ennemis traversent le pont. Allez-vous tenir la position ou percer un mur pour les prendre de flanc ? Choisissez votre char et votre canon, puis frayez-vous un chemin.',
-        privacy: 'Confidentialité',
         featuresTitle: 'Avant le départ',
         features: [
           ['Huit missions', 'Défendez les ponts jumeaux puis ouvrez la voie à un camion de ravitaillement en forêt.'],
@@ -649,12 +643,12 @@ var GAMES = [
 ];
 
 var UI = {
-  ko: { playAlt: '다운로드하기 Google Play', playSoon: 'Google Play 준비 중', shots: '스크린샷' },
-  en: { playAlt: 'Get it on Google Play', playSoon: 'Coming to Google Play', shots: 'Screenshots' },
-  ja: { playAlt: 'Google Play で手に入れよう', playSoon: 'Google Play 準備中', shots: 'スクリーンショット' },
-  es: { playAlt: 'Disponible en Google Play', playSoon: 'Próximamente en Google Play', shots: 'Capturas' },
-  pt: { badge: 'pt-br', playAlt: 'Disponível no Google Play', playSoon: 'Em breve no Google Play', shots: 'Capturas de tela' },
-  fr: { playAlt: 'Disponible sur Google Play', playSoon: 'Bientôt sur Google Play', shots: 'Captures d’écran' }
+  ko: { playAlt: '다운로드하기 Google Play', playSoon: 'Google Play 준비 중', shots: '스크린샷', privacy: '개인정보 처리방침' },
+  en: { playAlt: 'Get it on Google Play', playSoon: 'Coming to Google Play', shots: 'Screenshots', privacy: 'Privacy Policy' },
+  ja: { playAlt: 'Google Play で手に入れよう', playSoon: 'Google Play 準備中', shots: 'スクリーンショット', privacy: 'プライバシーポリシー' },
+  es: { playAlt: 'Disponible en Google Play', playSoon: 'Próximamente en Google Play', shots: 'Capturas', privacy: 'Política de privacidad' },
+  pt: { badge: 'pt-br', playAlt: 'Disponível no Google Play', playSoon: 'Em breve no Google Play', shots: 'Capturas de tela', privacy: 'Política de privacidade' },
+  fr: { playAlt: 'Disponible sur Google Play', playSoon: 'Bientôt sur Google Play', shots: 'Captures d’écran', privacy: 'Confidentialité' }
 };
 
 var CONTROLS = {
@@ -772,6 +766,15 @@ function renderTabs() {
   };
 }
 
+// Fall back to the first listed language. No list means every site language is available.
+function supportedLang(langs, lang) {
+  return !langs || langs.includes(lang) ? lang : langs[0];
+}
+
+function actionLink(cls, path, lang, content) {
+  return '<a class="' + cls + '" href="' + esc(path) + '?lang=' + lang + '"><span class="btn">' + content + '</span></a>';
+}
+
 function productHero(item, lang, assetLang) {
   var t = item.i18n[lang];
   var name = t.name || item.name;
@@ -782,10 +785,11 @@ function productHero(item, lang, assetLang) {
   var playEl = item.playUrl
     ? '<a class="play-badge" href="' + esc(item.playUrl) + '" target="_blank" rel="noopener"><span><img src="' + esc(badgeUrl) + '" alt="' + esc(ui.playAlt) + '"></span></a>'
     : '<span class="btn btn-disabled">' + esc(ui.playSoon) + '</span>';
-  var privacyLink = item.privacyPath
-    ? '<a class="policy-link game-action" href="' + esc(item.privacyPath) + '?lang=' + (lang === 'ko' ? 'ko' : 'en') + '"><span class="btn">' + esc(t.privacy) + '</span></a>' : '';
-  var webButton = item.webPath ? '<a class="demo game-action" href="' + esc(item.webPath) + '?lang=' + lang + '"><span class="btn">' +
-    '<svg viewBox="0 0 26 24" aria-hidden="true"><path d="M7 5h12c3 0 4 3 5 10 .7 5-2.5 6-5 3l-2.2-2.5H9.2L7 18c-2.5 3-5.7 2-5-3C3 8 4 5 7 5Z"/><path d="M6 10.5h5M8.5 8v5M16 11.8h.1M19 9h.1" /></svg>' + esc(t.webLabel || CONTROLS[lang][0]) + '</span></a>' : '';
+  var action = item.webPath
+    ? actionLink('game-action', item.webPath, lang,
+        '<svg viewBox="0 0 26 24" aria-hidden="true"><path d="M7 5h12c3 0 4 3 5 10 .7 5-2.5 6-5 3l-2.2-2.5H9.2L7 18c-2.5 3-5.7 2-5-3C3 8 4 5 7 5Z"/><path d="M6 10.5h5M8.5 8v5M16 11.8h.1M19 9h.1" /></svg>' + esc(t.webLabel || CONTROLS[lang][0]))
+    : item.privacyPath
+      ? actionLink('policy-link game-action', item.privacyPath, supportedLang(item.privacyLangs, lang), esc(ui.privacy)) : '';
   return (
     '<section class="hero">' +
       '<div class="art">' + banner + '</div>' +
@@ -797,7 +801,7 @@ function productHero(item, lang, assetLang) {
             '<p class="hero-tag">' + esc(t.tagline) + '</p>' +
           '</div>' +
         '</div>' +
-        '<div class="actions">' + (webButton || privacyLink) + playEl + '</div>' +
+        '<div class="actions">' + action + playEl + '</div>' +
       '</div>' +
     '</section>'
   );
@@ -835,7 +839,7 @@ function render() {
     return;
   }
   document.title = (t.name || item.name) + ' — SJ Studio';
-  var assetLang = (!item.assetLangs || item.assetLangs.indexOf(lang) !== -1) ? lang : item.assetLangs[0];
+  var assetLang = supportedLang(item.assetLangs, lang);
   var screenshots = item.screenshots ? item.screenshots.map(function (file) {
     return item.assetDir + '/' + file + '.jpg';
   }) : [];

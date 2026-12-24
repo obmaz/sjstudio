@@ -5,7 +5,7 @@
 .game-page .card p {text-wrap:pretty}
 .game-page .card::before {
   content:"";display:block;width:40px;height:40px;margin-bottom:10px;
-  background:var(--art,var(--features,none)) var(--icon,0%) center / var(--art-size,contain) no-repeat;
+  background:var(--art) var(--icon,0%) center / var(--art-size,contain) no-repeat;
 }
 /* Four-panel sprite sheets use the same slots as individual illustrations. */
 .game-page .card:nth-child(2) {--icon:33.333%}
@@ -30,7 +30,7 @@
   --sky:url("../area26/assets/sky.svg");
   --horizon:url("../area26/assets/clouds.svg");
   --art-size:400% 100%;
-  --features:url("../area26/assets/features.svg");
+  --art:url("../area26/assets/features.svg");
 }
 html[data-theme="overrun26"] {
   --bg:#fff3eb;
@@ -44,7 +44,7 @@ html[data-theme="overrun26"] {
   --sky:url("../overrun26/assets/sunset.svg");
   --horizon:url("../overrun26/assets/tide.svg");
   --art-size:400% 100%;
-  --features:url("../overrun26/assets/features.svg");
+  --art:url("../overrun26/assets/features.svg");
 }
 :is([data-theme="area26"],[data-theme="overrun26"]) body {
   --scene-height:min(740px,calc(280px + 47vw));

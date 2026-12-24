@@ -245,35 +245,14 @@
   </footer>
 </main>
 <script src="../language.js?v=5"></script>
+<script src="../assets/privacy.js"></script>
 <script>
-(function () {
-  var TITLES = {
-    en: "OverRun '26 — Privacy Policy",
-    ko: "OverRun '26 — 개인정보처리방침",
-    pt: "OverRun '26 — Política de Privacidade",
-    fr: "OverRun '26 — Politique de confidentialité"
-  };
-  function apply(lang, pushUrl) {
-    document.documentElement.lang = lang;
-    document.title = TITLES[lang];
-    document.querySelectorAll('.policy-section').forEach(function (el) {
-      el.hidden = el.getAttribute('data-lang') !== lang;
-    });
-    document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
-      btn.setAttribute('aria-pressed', btn.getAttribute('data-set-lang') === lang ? 'true' : 'false');
-    });
-    if (pushUrl) {
-      studioLanguage.remember(lang);
-      var u = new URL(location.href);
-      u.searchParams.set('lang', lang);
-      history.replaceState(null, '', u.toString());
-    }
-  }
-  document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
-    btn.addEventListener('click', function () { apply(btn.getAttribute('data-set-lang'), true); });
-  });
-  apply(studioLanguage.resolve(Object.keys(TITLES)), false);
-})();
+setupPolicy({
+  en: "OverRun '26 — Privacy Policy",
+  ko: "OverRun '26 — 개인정보처리방침",
+  pt: "OverRun '26 — Política de Privacidade",
+  fr: "OverRun '26 — Politique de confidentialité"
+});
 </script>
 </body>
 </html>
