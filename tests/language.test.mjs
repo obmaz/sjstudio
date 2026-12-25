@@ -70,3 +70,43 @@ test('initializing a gallery entry keeps its screenshot and does not persist a s
   assert.equal(history.state.lang, 'es');
   assert.equal(storage.size, 0);
 });
+
+test('policy visits keep a supported language across reloads and ignore unsupported URL languages', () => {
+  const storage = new Map();
+  const history = { state: { lang: 'ja', extra: 1 }, replaceState(state) { this.state = state; } };
+  const visit = () => browser(['ko-KR'], '?lang=ja', storage, history).forEntry(['en', 'ko']);
+  assert.equal(visit(), 'ko');
+  assert.equal(history.state.extra, 1);
+  browser(['en'], '', storage).remember('en');
+  assert.equal(visit(), 'ko');
+  assert.equal(storage.get('sjstudio.language'), 'en');
+});
+
+test('switching a policy language preserves the rest of the address and history state', () => {
+  const policy = readFileSync(new URL('../assets/privacy.js', import.meta.url), 'utf8');
+  const storage = new Map();
+  const history = { state: { extra: 1 }, replaceState(state, _, url) { this.state = state; this.url = url; } };
+  const sections = [{ lang: 'ko' }, { lang: 'en' }];
+  const buttons = sections.map(({ lang }) => ({
+    lang,
+    addEventListener(type, handler) { this[type] = handler; },
+    setAttribute(name, value) { this[name] = value; },
+  }));
+  const document = {
+    documentElement: {},
+    querySelectorAll: selector => ({ '.lang-btn': buttons, '.policy-section': sections })[selector],
+  };
+  const studioLanguage = browser(['ko'], '', storage, history);
+  const location = new URL('https://example.org/privacy.html?from=app#contact');
+  runInNewContext(policy + "\nsetupPolicy({ko:'방침', en:'Policy'})", { studioLanguage, document, history, location, URL });
+  assert.equal(document.documentElement.lang, 'ko');
+  assert.equal(storage.size, 0);
+  buttons[1].click();
+  assert.equal(history.url.href, 'https://example.org/privacy.html?from=app&lang=en#contact');
+  assert.equal(history.state.lang, 'en');
+  assert.equal(history.state.extra, 1);
+  assert.equal(storage.get('sjstudio.language'), 'en');
+  assert.equal(document.title, 'Policy');
+  assert.deepEqual(sections.map(s => s.hidden), [true, false]);
+  assert.deepEqual(buttons.map(b => b['aria-pressed']), ['false', 'true']);
+});

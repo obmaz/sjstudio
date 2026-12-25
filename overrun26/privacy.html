@@ -41,14 +41,14 @@
 <body>
 <main>
   <div class="langs" role="group" aria-label="Language">
-    <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">English</button>
-    <button type="button" class="lang-btn" data-set-lang="ko" aria-pressed="true">한국어</button>
-    <button type="button" class="lang-btn" data-set-lang="pt" aria-pressed="false">Português</button>
-    <button type="button" class="lang-btn" data-set-lang="fr" aria-pressed="false">Français</button>
+    <button type="button" class="lang-btn" lang="en" aria-pressed="false">English</button>
+    <button type="button" class="lang-btn" lang="ko" aria-pressed="true">한국어</button>
+    <button type="button" class="lang-btn" lang="pt" aria-pressed="false">Português</button>
+    <button type="button" class="lang-btn" lang="fr" aria-pressed="false">Français</button>
   </div>
 
   <!-- EN -->
-  <section class="policy-section" data-lang="en" lang="en" hidden>
+  <section class="policy-section" lang="en" hidden>
     <div class="app-head">
       <img src="./assets/icon.png" alt="OverRun '26 icon" width="52" height="52">
       <div>
@@ -96,7 +96,7 @@
   </section>
 
   <!-- KO -->
-  <section class="policy-section" data-lang="ko" lang="ko">
+  <section class="policy-section" lang="ko">
     <div class="app-head">
       <img src="./assets/icon.png" alt="OverRun '26 아이콘" width="52" height="52">
       <div>
@@ -144,7 +144,7 @@
   </section>
 
   <!-- PT -->
-  <section class="policy-section" data-lang="pt" lang="pt" hidden>
+  <section class="policy-section" lang="pt" hidden>
     <div class="app-head">
       <img src="./assets/icon.png" alt="Ícone de OverRun '26" width="52" height="52">
       <div>
@@ -192,7 +192,7 @@
   </section>
 
   <!-- FR -->
-  <section class="policy-section" data-lang="fr" lang="fr" hidden>
+  <section class="policy-section" lang="fr" hidden>
     <div class="app-head">
       <img src="./assets/icon.png" alt="Icône d’OverRun '26" width="52" height="52">
       <div>
@@ -245,8 +245,8 @@
     <a href="mailto:commuzip@gmail.com">commuzip@gmail.com</a>
   </footer>
 </main>
-<script src="../language.js?v=5"></script>
-<script src="../assets/privacy.js"></script>
+<script src="../language.js?v=6"></script>
+<script src="../assets/privacy.js?v=2"></script>
 <script>
 setupPolicy({
   en: "OverRun '26 — Privacy Policy",

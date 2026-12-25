@@ -33,9 +33,9 @@ const studioLanguage = (() => {
   }
 
   // A visit keeps its language on Back/Forward even if another page changed the preference.
-  function forEntry() {
+  function forEntry(supported = languages) {
     const previous = history.state?.lang;
-    const lang = resolve(languages, previous);
+    const lang = resolve(supported, previous);
     if (lang !== previous) history.replaceState({ ...history.state, lang }, '');
     return lang;
   }
