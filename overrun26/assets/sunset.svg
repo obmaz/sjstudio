@@ -1,4 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <style>
+    #glint:target path {animation:glint 4.2s ease-in-out infinite}
+    #glint:target path:nth-child(2) {animation-delay:-1.4s}
+    #glint:target path:nth-child(3) {animation-delay:-2.8s}
+    @keyframes glint {
+      0%,100% {opacity:.24;transform:translateX(-12px)}
+      50% {opacity:1;transform:translateX(12px)}
+    }
+    /* On narrow pages the full horizon fits in the strip just above the cover. */
+    @media (max-width:1100px) {
+      #skyline {transform:translateY(144px) scaleY(.13)}
+      #sun {cy:24.8%;r:10px}
+      #shore {transform:translateY(98px) scaleY(.26)}
+      #sea {transform:translateY(-166px)}
+      #glint path {stroke-width:3}
+    }
+  </style>
   <svg viewBox="0 0 1440 740" preserveAspectRatio="none">
     <defs>
       <linearGradient id="sky" x2="0" y2="1">
@@ -19,26 +36,29 @@
         <stop offset=".98" stop-color="#fff3eb"/>
       </linearGradient>
     </defs>
-    <path fill="url(#sky)" d="M0 0h1440v359H0z"/>
-    <circle cx="116" cy="326" r="194" fill="url(#glow)"/>
-    <path fill="#fff6d2" opacity=".5" d="M0 187 200 218 34 203l70 13L0 205ZM159 257l150-33 43 7Zm1281-64-282 62 238-44-105 33 149-32Z"/>
+    <g id="skyline">
+      <path fill="url(#sky)" d="M0 0h1440v359H0z"/>
+      <circle cx="116" cy="326" r="194" fill="url(#glow)"/>
+      <path fill="#fff6d2" opacity=".5" d="M0 187 200 218 34 203l70 13L0 205ZM159 257l150-33 43 7Zm1281-64-282 62 238-44-105 33 149-32Z"/>
+    </g>
   </svg>
   <!-- Draw the sun outside the stretched scenery to keep it round. -->
-  <circle cx="8.06%" cy="44.05%" r="49" fill="#fffad4"/>
+  <circle id="sun" cx="8.06%" cy="44.05%" r="49" fill="#fffad4"/>
   <svg viewBox="0 0 1440 740" preserveAspectRatio="none">
-    <path fill="#ed91a0" d="m0 325 36 6 54 27h50l32-18 24-2 40-22 92 23 861-5 65-39 39 10 41-16 50 19 56-33v88H0Z"/>
-    <path fill="#b37899" d="m0 339 44 4 24 13h95l78-15 29-10 932 10 62-14 47 1 51-16 34 5 44-20v66H0Z"/>
-    <path fill="url(#water)" d="M0 356h1440v384H0Z"/>
-    <style>
-      #glint:target {animation:glint 2.3s ease-in-out 2}
-      @keyframes glint {50% {opacity:.52}}
-    </style>
-    <g id="glint" fill="none" stroke="#fff5c6" stroke-linecap="round">
-      <path stroke-width="3" d="M0 357h260m924 0h256M82 370h59m-97 9h82m8 0h21m-57 17h79m-89 0H70m-4 29h72m13 0h15m-89 33h48"/>
-      <path stroke-width="6" d="M69 362h90m-88 25h77m-51 21h50m-61 32h26"/>
-      <path stroke-width="3" opacity=".7" d="M0 398h36m-18 38h39m133-29h63m1010-28h86m21 0h58m-196 57h74m-41 31h90m26-55h59"/>
+    <g id="shore">
+      <path fill="#ed91a0" d="m0 325 36 6 54 27h50l32-18 24-2 40-22 92 23 861-5 65-39 39 10 41-16 50 19 56-33v88H0Z"/>
+      <path fill="#b37899" d="m0 339 44 4 24 13h95l78-15 29-10 932 10 62-14 47 1 51-16 34 5 44-20v66H0Z"/>
     </g>
-    <path fill="#fff3eb" opacity=".42" d="M0 545Q139 485 341 524T1090 516Q1290 536 1440 480V740H0Z"/>
-    <path fill="#fff3eb" d="M0 586Q158 524 341 565T1090 561Q1290 562 1440 520V740H0Z"/>
+    <g id="sea">
+      <path fill="url(#water)" d="M0 356h1440v384H0Z"/>
+      <path stroke="#fff5c6" stroke-width="3" opacity=".7" d="M0 357h1440"/>
+      <g id="glint" fill="none" stroke="#fff8cd" stroke-linecap="round">
+        <path stroke-width="4" d="M12 370h32M82 370h59M44 379h82m8 0h21M98 396h79M28 399h32M66 425h72m13 0h15M77 458h48M310 376h76M542 367h90M886 381h65M1150 368h120M1380 386h58M1340 433h71"/>
+        <path stroke-width="6" d="M69 363h90M71 387h77M97 408h50M6 425h33M86 440h26M218 384h78M435 365h63M717 374h84M988 365h112M1395 368h51M1280 407h79"/>
+        <path stroke-width="4" d="M-8 386h39M18 436h39M190 407h63M242 365h71M492 380h59M661 365h42M853 366h61M1061 383h79M1263 379h86m21 0h58M1232 436h74M1265 467h90M1381 412h59"/>
+      </g>
+      <path fill="#fff3eb" opacity=".42" d="M0 545Q139 485 341 524T1090 516Q1290 536 1440 480V740H0Z"/>
+      <path fill="#fff3eb" d="M0 586Q158 524 341 565T1090 561Q1290 562 1440 520V740H0Z"/>
+    </g>
   </svg>
 </svg>

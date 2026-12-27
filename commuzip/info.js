@@ -72,6 +72,6 @@ function communityList(t) {
     '<ul lang="ko">' + COMMUZIP.communities.map(name => '<li>' + esc(name) + '</li>').join('') + '</ul>' +
     '<div class="community-next">' +
       '<p>' + t.nextCommunity.map(esc).join('<br>') + '</p>' +
-      '<img src="./commuzip/assets/community-folder.svg?v=2" width="170" height="122" alt="">' +
+      '<img src="./commuzip/assets/community-folder.svg?v=3" width="170" height="122" alt="">' +
     '</div></section>';
 }

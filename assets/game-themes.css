@@ -27,7 +27,7 @@
 }
 
 [data-theme="area26"] {
-  --sky:url("../area26/assets/sky.svg?v=2");
+  --sky:url("../area26/assets/sky.svg?v=3");
   --horizon:url("../area26/assets/clouds.svg");
   --art-size:400% 100%;
   --art:url("../area26/assets/features.svg");
@@ -41,7 +41,7 @@ html[data-theme="overrun26"] {
   --soft:#765c64;
   --accent:#bc401b;
   --accent-hover:#962b0e;
-  --sky:url("../overrun26/assets/sunset.svg?v=2");
+  --sky:url("../overrun26/assets/sunset.svg?v=3");
   --horizon:url("../overrun26/assets/tide.svg");
   --art-size:400% 100%;
   --art:url("../overrun26/assets/features.svg");

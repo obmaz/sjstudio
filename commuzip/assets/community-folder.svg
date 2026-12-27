@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 122" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -5 170 122" fill="none" stroke-linejoin="round" stroke-linecap="round">
  <defs><linearGradient id="mint" x1="0" x2="0.9" y1="0.1" y2="1"><stop stop-color="#81dfbd"/><stop offset="1" stop-color="#40b9a7"/></linearGradient></defs>
  <ellipse cx="91" cy="109" rx="57" ry="6" fill="#aadace"/>
  <path d="M34 51q0-7 7-7h29l8 8 49-1q7 0 7 7l-4 43q0 6-8 6H48q-8 0-8-7Z" fill="#207079" stroke="#184e56" stroke-width="2.2"/>
@@ -8,8 +8,13 @@
  <path d="M37 67l94-3" stroke="#b8f3dc" stroke-width="2.5"/>
  <path d="m59 79 0 4m16-4v4m-12 3q4 5 8 0" stroke="#10525a" stroke-width="2.6"/><path d="M51 85h5m22 0h5" stroke="#ffbe8f" stroke-width="3"/>
  <style>
-   #speak:target {animation:speak 7s ease-in-out infinite}
-   @keyframes speak {0%,14%,100% {transform:none} 7% {transform:translateY(-3px)}}
+   @media (prefers-reduced-motion:no-preference) {
+     #speak:target {transform-origin:120px 25px;animation:speak 3.1s ease-in-out infinite}
+   }
+   @keyframes speak {
+     0%,100% {transform:translateY(2px)}
+     45% {transform:translateY(-7px) rotate(-5deg) scale(1.08)}
+   }
  </style>
  <g id="speak">
   <g transform="rotate(8 120 25)"><path d="M98 9h40q7 0 7 7v15q0 7-7 7h-16l-10 8 1-8H98q-7 0-7-7V16q0-7 7-7Z" fill="#fff" stroke="#184d56" stroke-width="2.2"/>

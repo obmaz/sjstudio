@@ -1,31 +1,67 @@
-/* Keep external SVGs still unless the page explicitly enables their motion. */
+/* On narrow screens, show the sky and the waterline above the card as well as beside it. */
+@media (max-width:1100px) {
+  :is([data-theme="area26"],[data-theme="overrun26"]):has(#app-root) body {
+    --scene-height:530px;
+    background-position:center env(safe-area-inset-top,0px),center bottom;
+  }
+  /* Keep the banners aligned as visitors switch tabs. */
+  main.wrap {padding-top:38px}
+}
+@media (max-width:640px) {
+  :is([data-theme="area26"],[data-theme="overrun26"]):has(#app-root) body {--scene-height:460px}
+}
+
+.effects-toggle {display:none}
+/* External SVGs can have their own media settings. Only target moving layers by opt-in. */
 @media screen and (prefers-reduced-motion:no-preference) {
-  [data-theme="area26"]:has(#app-root) {
-    --sky:url("../area26/assets/sky.svg?v=2#drift");
+  .effects-toggle {
+    display:inline-flex;align-items:center;gap:8px;min-height:44px;
+    cursor:pointer;color:var(--muted)
   }
-  [data-theme="overrun26"]:has(#app-root) {
-    --sky:url("../overrun26/assets/sunset.svg?v=2#glint");
+  .effects-toggle input {
+    appearance:none;cursor:pointer;margin:0;width:32px;height:18px;
+    background:var(--soft);border:1px solid transparent;border-radius:10px
   }
-  [data-theme="possiblemission"] .game-page > .section-title::before {
-    animation:mission-twinkle 2.4s ease-in-out 2;
+  .effects-toggle input::before {
+    content:"";display:block;width:12px;height:12px;margin:2px;
+    border-radius:50%;background:var(--card)
   }
-  #tab-tankwar[aria-selected="true"] img {
-    animation:tank-recoil .32s ease-out .12s;
+  .effects-toggle input:checked {background:var(--accent)}
+  .effects-toggle input:checked::before {transform:translateX(14px)}
+
+  [data-theme="area26"]:has(#page-effects:checked) {
+    --sky:url("../area26/assets/sky.svg?v=3#drift");
   }
-  .community-next img {
-    content:url("../commuzip/assets/community-folder.svg?v=2#speak");
+  [data-theme="overrun26"]:has(#page-effects:checked) {
+    --sky:url("../overrun26/assets/sunset.svg?v=3#glint");
   }
-  .coming img {
-    content:url("next-game.svg?v=2#float");
+  [data-theme="possiblemission"]:has(#page-effects:checked) .game-page > .section-title::before {
+    animation:mission-twinkle 3.2s ease-in-out infinite;
   }
+  html:has(#page-effects:checked) #tab-tankwar[aria-selected="true"] img {
+    animation:tank-recoil 4.6s ease-out .2s infinite;
+  }
+  html:has(#page-effects:checked) .community-next img {
+    content:url("../commuzip/assets/community-folder.svg?v=3#speak");
+  }
+  html:has(#page-effects:checked) .coming img {
+    content:url("next-game.svg?v=3#float");
+  }
+}
+@media (forced-colors:active) {
+  .effects-toggle input {appearance:auto}
+  .effects-toggle input::before {content:none}
 }
 
 @keyframes mission-twinkle {
-  20%,55% {transform:none;opacity:1}
-  31% {transform:rotate(-8deg) scale(.9);opacity:.7}
-  42% {transform:rotate(7deg) scale(1.12);opacity:1}
+  0%,48%,100% {transform:none;opacity:1}
+  10% {transform:rotate(-12deg) scale(.87);opacity:.65}
+  23% {transform:translateY(-2px) rotate(12deg) scale(1.29);opacity:1}
+  36% {transform:rotate(-4deg) scale(.98)}
 }
 @keyframes tank-recoil {
-  20% {transform:translate(-2px,-1px) rotate(-5deg)}
-  60% {transform:translateX(1px) rotate(2deg)}
+  0%,18%,100% {transform:none}
+  3% {transform:translate(-5px,-2px) rotate(-9deg)}
+  9% {transform:translateX(2px) rotate(4deg)}
+  13% {transform:translateX(-1px) rotate(-2deg)}
 }
