@@ -11,7 +11,7 @@
   :is([data-theme="area26"],[data-theme="overrun26"]):has(#app-root) body {--scene-height:460px}
 }
 
-/* External SVGs can have their own media settings. Only target moving layers by opt-in. */
+/* Static SVGs use the same files without the animation fragment. */
 @media screen and (prefers-reduced-motion:no-preference) {
   [data-theme="area26"]:has(#app-root) {
     --sky:url("../area26/assets/sky.svg?v=3#drift");
@@ -19,29 +19,30 @@
   [data-theme="overrun26"]:has(#app-root) {
     --sky:url("../overrun26/assets/sunset.svg?v=3#glint");
   }
-  [data-theme="possiblemission"] .game-page > .section-title::before {
-    animation:mission-twinkle 3.2s ease-in-out infinite;
+  [data-theme="possiblemission"]:has(#app-root) {
+    --scene:url("../possiblemission/assets/stars.svg#twinkle");
   }
-  #tab-tankwar[aria-selected="true"] img {
-    animation:tank-recoil 4.6s ease-out .2s infinite;
+  [data-theme="tankwar"]:has(#app-root) {
+    --scene:url("../tankwar/assets/ridge.svg#patrol");
   }
   .community-next img {
     content:url("../commuzip/assets/community-folder.svg?v=3#speak");
   }
-  .coming img {
+  [data-theme="upcoming"] .coming img {
     content:url("next-game.svg?v=3#float");
   }
 }
 
-@keyframes mission-twinkle {
-  0%,48%,100% {transform:none;opacity:1}
-  10% {transform:rotate(-12deg) scale(.87);opacity:.65}
-  23% {transform:translateY(-2px) rotate(12deg) scale(1.29);opacity:1}
-  36% {transform:rotate(-4deg) scale(.98)}
+[data-theme="possiblemission"] {--scene:url("../possiblemission/assets/stars.svg")}
+[data-theme="tankwar"] {--scene:url("../tankwar/assets/ridge.svg")}
+:is([data-theme="possiblemission"],[data-theme="tankwar"]) main.wrap {position:relative}
+:is([data-theme="possiblemission"],[data-theme="tankwar"]) main.wrap::before {
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  top:0;left:50%;transform:translateX(-50%);width:100vw;height:480px;
+  background:var(--scene) center top / 720px auto repeat-x;
 }
-@keyframes tank-recoil {
-  0%,18%,100% {transform:none}
-  3% {transform:translate(-5px,-2px) rotate(-9deg)}
-  9% {transform:translateX(2px) rotate(4deg)}
-  13% {transform:translateX(-1px) rotate(-2deg)}
+@media (max-width:1100px) {
+  :is([data-theme="possiblemission"],[data-theme="tankwar"]) main.wrap::before {
+    background-size:480px auto;
+  }
 }

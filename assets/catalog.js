@@ -7,12 +7,12 @@ const tabRail = (() => {
   const back = document.getElementById('tabs-back');
   const more = document.getElementById('tabs-more');
   const labels = {
-    ko: ['이전 게임 보기', '게임 더 보기'],
-    en: ['Show earlier games', 'Show more games'],
-    ja: ['前のゲームを表示', '次のゲームを表示'],
-    es: ['Ver juegos anteriores', 'Ver más juegos'],
-    pt: ['Ver jogos anteriores', 'Ver mais jogos'],
-    fr: ['Afficher les jeux précédents', 'Afficher plus de jeux'],
+    ko: ['이전 탭 보기', '탭 더 보기'],
+    en: ['Show earlier tabs', 'Show more tabs'],
+    ja: ['前のタブを表示', '次のタブを表示'],
+    es: ['Ver pestañas anteriores', 'Ver más pestañas'],
+    pt: ['Ver abas anteriores', 'Ver mais abas'],
+    fr: ['Afficher les onglets précédents', 'Afficher plus d’onglets'],
   };
 
   function edges() {
@@ -25,7 +25,7 @@ const tabRail = (() => {
     if ((focused === back || focused === more) && focused.hidden) {
       const other = focused === back ? more : back;
       const target = other.hidden ? strip.querySelector('[aria-selected="true"]') : other;
-      target?.focus({preventScroll:true});
+      target?.focus({ preventScroll: true });
     }
   }
 
@@ -33,8 +33,10 @@ const tabRail = (() => {
     const remaining = direction > 0 ? strip.scrollWidth - strip.clientWidth - strip.scrollLeft : strip.scrollLeft;
     // Avoid requiring one more tap just to reveal the last few pixels.
     const step = strip.clientWidth - 112;
-    strip.scrollBy({left: direction * (remaining < step + 60 ? remaining : step),
-      behavior: catalogMotion.matches ? 'smooth' : 'auto'});
+    strip.scrollBy({
+      left: direction * (remaining < step + 60 ? remaining : step),
+      behavior: catalogMotion.matches ? 'smooth' : 'auto',
+    });
   }
 
   function centerIfNeeded(active) {
@@ -59,9 +61,15 @@ const tabRail = (() => {
     active.classList.add('sliding');
   }
 
+  function replayIcon(tab) {
+    const icon = tab.querySelector('img');
+    const motion = icon?.getAnimations?.().find(animation => animation.animationName === 'tab-icon');
+    if (motion) motion.currentTime = 0;
+  }
+
   back.onclick = () => page(-1);
   more.onclick = () => page(1);
-  strip.addEventListener('scroll', edges, {passive:true});
+  strip.addEventListener('scroll', edges, { passive: true });
   // Mobile browser bars resize the height while the visitor scrolls.
   let width = window.innerWidth;
   window.addEventListener('resize', () => {
@@ -69,7 +77,7 @@ const tabRail = (() => {
     width = window.innerWidth;
     centerIfNeeded(strip.querySelector('[aria-selected="true"]'));
   });
-  return {reveal};
+  return { reveal, replayIcon };
 })();
 
 // Fade only the old artwork. Navigation, text and controls are live immediately.
@@ -88,7 +96,7 @@ function switchProduct(render) {
 
   function fade(element) {
     element.setAttribute('aria-hidden', 'true');
-    const transition = element.animate([{opacity:1}, {opacity:0}], {duration:180, easing:'ease-out'});
+    const transition = element.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'ease-out' });
     transition.onfinish = transition.oncancel = () => element.remove();
   }
   document.body.append(scene);

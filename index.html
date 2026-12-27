@@ -208,16 +208,15 @@
   <link rel="stylesheet" href="./possiblemission/theme.css?v=7">
   <link rel="stylesheet" href="./commuzip/theme.css?v=7">
   <link rel="stylesheet" href="./assets/game-themes.css?v=8">
-  <link rel="stylesheet" href="./assets/catalog.css?v=1">
+  <link rel="stylesheet" href="./assets/catalog.css?v=2">
   <link rel="stylesheet" href="./assets/gallery.css?v=1">
-  <link rel="stylesheet" href="./assets/accents.css?v=3">
+  <link rel="stylesheet" href="./assets/accents.css?v=4">
 </head>
 <body>
 <header>
   <div class="wrap head-row">
     <div class="brand">
       <a class="brand-mark" id="studio-link" href="./" aria-label="SJ Studio">
-        <!-- Settled Godot intro mark from SJRPG and OverRun '26. Exo 2 Italic 840, 124/64 px. -->
         <svg viewBox="-338 -50 582 138" width="164" height="39" aria-hidden="true">
           <g fill="var(--studio-trim)">
             <path d="M-334-44h80v10h-80Z"/>
@@ -295,12 +294,13 @@
 </footer>
 
 <script src="./language.js?v=5"></script>
-<script src="./assets/catalog.js?v=3"></script>
+<script src="./assets/catalog.js?v=4"></script>
 <script src="./gallery.js?v=5"></script>
 <script src="./commuzip/info.js?v=7"></script>
 <script>
-// 새 게임을 추가할 때 이 배열에 객체를 추가하면 상단 탭이 자동으로 생성됩니다.
-var GAMES = [
+'use strict';
+
+const GAMES = [
   {
     id: 'area26',
     status: 'released',
@@ -639,6 +639,7 @@ var GAMES = [
     id: 'upcoming',
     status: 'soon',
     name: 'Next Project',
+    icon: './assets/next-game.svg?v=3',
     i18n: {
       ko: { tab: '준비 중', title: '다음 프로젝트를 준비 중입니다', desc: 'SJ Studio의 새 게임을 이곳에서 만나보세요.' },
       en: { tab: 'Coming Soon', title: 'Next project in development', desc: 'Discover new games from SJ Studio here.' },
@@ -650,7 +651,7 @@ var GAMES = [
   }
 ];
 
-var UI = {
+const UI = {
   ko: { playAlt: '다운로드하기 Google Play', playSoon: 'Google Play 준비 중', shots: '스크린샷' },
   en: { playAlt: 'Get it on Google Play', playSoon: 'Coming to Google Play', shots: 'Screenshots' },
   ja: { playAlt: 'Google Play で手に入れよう', playSoon: 'Google Play 準備中', shots: 'スクリーンショット' },
@@ -659,7 +660,7 @@ var UI = {
   fr: { playAlt: 'Disponible sur Google Play', playSoon: 'Bientôt sur Google Play', shots: 'Captures d’écran' }
 };
 
-var CONTROLS = {
+const CONTROLS = {
   ko: ['웹 체험판', '이전 사진', '다음 사진', '닫기', '확대', '축소'],
   en: ['Play demo', 'Previous screenshot', 'Next screenshot', 'Close', 'Zoom in', 'Zoom out'],
   ja: ['体験版を遊ぶ', '前の画像', '次の画像', '閉じる', '拡大', '縮小'],
@@ -667,38 +668,38 @@ var CONTROLS = {
   pt: ['Jogar demo', 'Captura anterior', 'Próxima captura', 'Fechar', 'Ampliar', 'Reduzir'],
   fr: ['Essayer la démo', 'Capture précédente', 'Capture suivante', 'Fermer', 'Agrandir', 'Réduire']
 };
-var APPS = [COMMUZIP];
-var lastVisited = { game: GAMES[0].id, app: APPS[0].id };
-var state = {};
-var restoreGallery;
+const APPS = [COMMUZIP];
+const lastVisited = { game: GAMES[0].id, app: APPS[0].id };
+let state = {};
+let restoreGallery;
 
 function esc(s) {
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
 function restorePage() {
-  var params = new URLSearchParams(location.search);
-  var lang = studioLanguage.forEntry();
-  var hash = location.hash.slice(1).toLowerCase();
-  var section = params.has('app') || hash === 'apps' || hash === 'commuzip' ? 'app' : 'game';
-  var catalog = section === 'app' ? APPS : GAMES;
-  var id = (params.get(section) || hash).toLowerCase();
-  var item = catalog.find(function (entry) { return entry.id === id; }) || catalog[0];
+  const params = new URLSearchParams(location.search);
+  const lang = studioLanguage.forEntry();
+  const hash = location.hash.slice(1).toLowerCase();
+  const appHash = hash === 'apps' || APPS.some(function (app) { return app.id === hash; });
+  const section = params.has('app') || (!params.has('game') && appHash) ? 'app' : 'game';
+  const catalog = section === 'app' ? APPS : GAMES;
+  const id = (params.get(section) || hash).toLowerCase();
+  const item = catalog.find(function (entry) { return entry.id === id; }) || catalog[0];
 
   // Keep the current thumbnails, focus and scroll position on viewer-only navigation.
   if (state.item !== item || state.lang !== lang) {
     document.getElementById('viewer').close();
     lastVisited[section] = item.id;
-    // CommuZip is only in Korean and English. Its links still carry the visitor's own language.
-    var shown = item.i18n[lang] ? lang : 'en';
-    state = { item: item, catalog: catalog, section: section, lang: lang, shown: shown };
+    const shown = item.i18n[lang] ? lang : 'en';
+    state = { item, catalog, section, lang, shown };
     switchProduct(render);
   }
   if (restoreGallery) restoreGallery();
 }
 
 function linkFor(section, id, lang) {
-  var url = new URL(location.href);
+  const url = new URL(location.href);
   url.searchParams.delete(section === 'app' ? 'game' : 'app');
   url.searchParams.set(section, id);
   url.searchParams.set('lang', lang);
@@ -708,13 +709,13 @@ function linkFor(section, id, lang) {
 
 function navigate(section, id, lang) {
   if (state.item.id === id && state.lang === lang) return;
-  history.pushState({lang}, '', linkFor(section, id, lang));
+  history.pushState({ lang }, '', linkFor(section, id, lang));
   restorePage();
 }
 
 function renderTabs() {
   ['game', 'app'].forEach(function (section) {
-    var link = document.getElementById(section + 's-link');
+    const link = document.getElementById(section + 's-link');
     link.href = linkFor(section, lastVisited[section], state.lang);
     if (state.section === section) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -725,30 +726,35 @@ function renderTabs() {
     };
   });
 
-  var host = document.getElementById('game-tabs');
-  var hadFocus = host.contains(document.activeElement);
-  var previous = host.querySelector('[aria-selected="true"]')?.getBoundingClientRect();
+  const host = document.getElementById('game-tabs');
+  const hadFocus = host.contains(document.activeElement);
+  const previous = host.querySelector('[aria-selected="true"]')?.getBoundingClientRect();
   host.setAttribute('aria-label', state.section === 'game' ? 'Games' : 'Apps');
   host.innerHTML = state.catalog.map(function (item) {
-    var selected = item === state.item;
-    var t = item.i18n[state.shown];
-    var icon = item.icon ? '<img src="' + esc(item.icon) + '" alt="" width="20" height="20">' : '';
+    const selected = item === state.item;
+    const t = item.i18n[state.lang] || item.i18n.en;
+    const icon = item.icon ? '<img src="' + esc(item.icon) + '" alt="" width="20" height="20">' : '';
     return '<button type="button" class="tab-btn" role="tab" id="tab-' + item.id +
       '" aria-controls="app-root" aria-selected="' + selected + '" tabindex="' + (selected ? '0' : '-1') +
       '" data-' + state.section + '="' + item.id + '">' + icon + esc(t.tab || item.tab || t.name || item.name) + '</button>';
   }).join('');
-  var active = host.querySelector('[aria-selected="true"]');
+  const active = host.querySelector('[aria-selected="true"]');
   document.getElementById('app-root').setAttribute('aria-labelledby', active.id);
-  if (hadFocus) active.focus({preventScroll:true});
+  if (hadFocus) active.focus({ preventScroll: true });
   tabRail.reveal(active, previous, state.shown);
   host.onclick = function (event) {
-    var tab = event.target.closest('[role="tab"]');
-    if (tab) navigate(state.section, tab.dataset[state.section], state.lang);
+    const tab = event.target.closest('[role="tab"]');
+    if (!tab) return;
+    if (tab.getAttribute('aria-selected') === 'true') {
+      tabRail.replayIcon(tab);
+      return;
+    }
+    navigate(state.section, tab.dataset[state.section], state.lang);
   };
   host.onkeydown = function (event) {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
-    var size = state.catalog.length;
-    var index = state.catalog.indexOf(state.item);
+    const size = state.catalog.length;
+    let index = state.catalog.indexOf(state.item);
     if (event.key === 'Home') index = 0;
     else if (event.key === 'End') index = size - 1;
     else if (event.key === 'ArrowLeft') index = (index + size - 1) % size;
@@ -769,16 +775,16 @@ function gameLink(path, lang, content) {
 }
 
 function productHero(item, lang, assetLang) {
-  var t = item.i18n[lang];
-  var name = t.name || item.name;
-  var ui = UI[lang];
-  var banner = item.banner ? item.banner(t) :
+  const t = item.i18n[lang];
+  const name = t.name || item.name;
+  const ui = UI[lang];
+  const banner = item.banner ? item.banner(t) :
     '<img class="hero-banner" src="' + esc(item.assetDir + '/' + assetLang + '/feature.jpg') + '" alt="' + esc(name) + '">';
-  var badgeUrl = 'https://play.google.com/intl/en_us/badges/static/images/badges/' + (ui.badge || lang) + '_badge_web_generic.png';
-  var playEl = item.playUrl
+  const badgeUrl = 'https://play.google.com/intl/en_us/badges/static/images/badges/' + (ui.badge || lang) + '_badge_web_generic.png';
+  const playEl = item.playUrl
     ? '<a class="play-badge" href="' + esc(item.playUrl) + '" target="_blank" rel="noopener"><span><img src="' + esc(badgeUrl) + '" alt="' + esc(ui.playAlt) + '"></span></a>'
     : '<span class="btn btn-disabled">' + esc(ui.playSoon) + '</span>';
-  var action = item.webPath
+  const action = item.webPath
     ? gameLink(item.webPath, lang,
         '<svg viewBox="0 0 26 24" aria-hidden="true"><path d="M7 5h12c3 0 4 3 5 10 .7 5-2.5 6-5 3l-2.2-2.5H9.2L7 18c-2.5 3-5.7 2-5-3C3 8 4 5 7 5Z"/><path d="M6 10.5h5M8.5 8v5M16 11.8h.1M19 9h.1" /></svg>' + esc(t.webLabel || CONTROLS[lang][0]))
     : '';
@@ -800,24 +806,24 @@ function productHero(item, lang, assetLang) {
 }
 
 function render() {
-  var lang = state.shown;
-  var ui = UI[lang];
+  const lang = state.shown;
+  const ui = UI[lang];
   document.documentElement.lang = lang;
-  var item = state.item;
-  var isCommuZip = item === COMMUZIP;
+  const item = state.item;
+  const isCommuZip = item === COMMUZIP;
   document.documentElement.dataset.theme = item.id;
   document.querySelector('meta[name="theme-color"]').content =
     getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
   document.getElementById('studio-link').href = linkFor(state.section, item.id, state.lang);
-  var select = document.getElementById('language');
+  const select = document.getElementById('language');
   Array.from(select.options).forEach(function (option) { option.hidden = option.disabled = !item.i18n[option.value]; });
   select.value = lang;
-  var controls = CONTROLS[lang];
+  const controls = CONTROLS[lang];
   renderTabs();
 
-  var root = document.getElementById('app-root');
+  const root = document.getElementById('app-root');
   root.classList.toggle('game-page', state.section === 'game' && item.status !== 'soon');
-  var t = item.i18n[lang];
+  const t = item.i18n[lang];
   document.querySelector('meta[name="description"]').content = t.tagline || t.desc;
   document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach(function (link) {
     link.href = item.icon || GAMES[0].icon;
@@ -826,16 +832,16 @@ function render() {
     restoreGallery = null;
     window.onresize = null;
     document.title = 'SJ Studio — ' + t.tab;
-    root.innerHTML = '<div class="coming"><img src="./assets/next-game.svg?v=3" width="248" height="184" alt="">' +
+    root.innerHTML = '<div class="coming"><img src="' + esc(item.icon) + '" width="248" height="184" alt="">' +
       '<h1>' + esc(t.title) + '</h1><p>' + esc(t.desc) + '</p></div>';
     return;
   }
   document.title = (t.name || item.name) + ' — SJ Studio';
-  var assetLang = supportedLang(item.assetLangs, lang);
-  var screenshots = item.screenshots ? item.screenshots.map(function (file) {
+  const assetLang = supportedLang(item.assetLangs, lang);
+  const screenshots = item.screenshots ? item.screenshots.map(function (file) {
     return item.assetDir + '/' + file + '.jpg';
   }) : [];
-  for (var si = 1; si <= (item.screenshotCount || 0); si++) {
+  for (let si = 1; si <= (item.screenshotCount || 0); si++) {
     screenshots.push(item.assetDir + '/' + assetLang + '/shot_' + (si < 10 ? '0' + si : si) + '.jpg');
   }
   root.innerHTML =
@@ -845,7 +851,7 @@ function render() {
     '<h2 class="section-title">' + esc(t.featuresTitle) + '</h2>' +
     '<div class="grid">' +
       t.features.map(function (f, i) {
-        var icon = isCommuZip ? COMMUZIP_ICONS[i] : '';
+        const icon = isCommuZip ? COMMUZIP_ICONS[i] : '';
         return '<div class="card">' + icon + '<h3>' + esc(f[0]) + '</h3><p>' + esc(f[1]) + '</p></div>';
       }).join('') +
     '</div>' +

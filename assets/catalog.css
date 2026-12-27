@@ -26,6 +26,7 @@ body:has(#app-root){position:relative;isolation:isolate}
 .hero .art .banner-out{position:absolute;inset:0;z-index:2;pointer-events:none}
 
 @media(prefers-reduced-motion:no-preference){
+  .tab-btn[aria-selected="true"] > img{animation:tab-icon 4.6s ease-out .08s infinite}
   .tab-btn.sliding::after{transform-origin:left;animation:tab-slide 180ms cubic-bezier(.2,.75,.3,1)}
   .actions a span,.tab-pager svg,.sections a,.tab-btn{transition:translate 100ms ease-out,filter 100ms ease-out,background-color 120ms}
   .actions a:active span,.tab-pager:active svg,.sections a:active,.tab-btn:active{translate:0 1px}
@@ -40,3 +41,9 @@ body:has(#app-root){position:relative;isolation:isolate}
 }
 @keyframes studio-sweep{from{stroke-dashoffset:25}to{stroke-dashoffset:-100}}
 @keyframes tab-slide{from{transform:translateX(var(--from-x)) scaleX(var(--from-width))}}
+@keyframes tab-icon{
+  0%,18%,100%{transform:none}
+  3%{transform:translateY(-5px) rotate(-9deg)}
+  9%{transform:translateY(2px) rotate(4deg)}
+  13%{transform:translateY(-1px) rotate(-2deg)}
+}
