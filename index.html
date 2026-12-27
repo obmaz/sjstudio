@@ -210,7 +210,7 @@
   <link rel="stylesheet" href="./assets/game-themes.css?v=8">
   <link rel="stylesheet" href="./assets/catalog.css?v=1">
   <link rel="stylesheet" href="./assets/gallery.css?v=1">
-  <link rel="stylesheet" href="./assets/accents.css?v=2">
+  <link rel="stylesheet" href="./assets/accents.css?v=3">
 </head>
 <body>
 <header>
@@ -290,13 +290,12 @@
   <div class="wrap foot-row">
     <span>© 2026 SJ Studio</span>
     <a href="mailto:commuzip@gmail.com">commuzip@gmail.com</a>
-    <label class="effects-toggle"><span id="effects-label">반복 효과</span><input id="page-effects" type="checkbox" role="switch" checked></label>
   </div>
   <div class="wrap trademark">Google Play and the Google Play logo are trademarks of Google LLC.</div>
 </footer>
 
 <script src="./language.js?v=5"></script>
-<script src="./assets/catalog.js?v=2"></script>
+<script src="./assets/catalog.js?v=3"></script>
 <script src="./gallery.js?v=5"></script>
 <script src="./commuzip/info.js?v=7"></script>
 <script>
@@ -652,12 +651,12 @@ var GAMES = [
 ];
 
 var UI = {
-  ko: { playAlt: '다운로드하기 Google Play', playSoon: 'Google Play 준비 중', shots: '스크린샷', effects: '반복 효과' },
-  en: { playAlt: 'Get it on Google Play', playSoon: 'Coming to Google Play', shots: 'Screenshots', effects: 'Looping animations' },
-  ja: { playAlt: 'Google Play で手に入れよう', playSoon: 'Google Play 準備中', shots: 'スクリーンショット', effects: 'アニメーションの繰り返し' },
-  es: { playAlt: 'Disponible en Google Play', playSoon: 'Próximamente en Google Play', shots: 'Capturas', effects: 'Animaciones en bucle' },
-  pt: { badge: 'pt-br', playAlt: 'Disponível no Google Play', playSoon: 'Em breve no Google Play', shots: 'Capturas de tela', effects: 'Animações em loop' },
-  fr: { playAlt: 'Disponible sur Google Play', playSoon: 'Bientôt sur Google Play', shots: 'Captures d’écran', effects: 'Animations en boucle' }
+  ko: { playAlt: '다운로드하기 Google Play', playSoon: 'Google Play 준비 중', shots: '스크린샷' },
+  en: { playAlt: 'Get it on Google Play', playSoon: 'Coming to Google Play', shots: 'Screenshots' },
+  ja: { playAlt: 'Google Play で手に入れよう', playSoon: 'Google Play 準備中', shots: 'スクリーンショット' },
+  es: { playAlt: 'Disponible en Google Play', playSoon: 'Próximamente en Google Play', shots: 'Capturas' },
+  pt: { badge: 'pt-br', playAlt: 'Disponível no Google Play', playSoon: 'Em breve no Google Play', shots: 'Capturas de tela' },
+  fr: { playAlt: 'Disponible sur Google Play', playSoon: 'Bientôt sur Google Play', shots: 'Captures d’écran' }
 };
 
 var CONTROLS = {
@@ -804,7 +803,6 @@ function render() {
   var lang = state.shown;
   var ui = UI[lang];
   document.documentElement.lang = lang;
-  document.getElementById('effects-label').textContent = ui.effects;
   var item = state.item;
   var isCommuZip = item === COMMUZIP;
   document.documentElement.dataset.theme = item.id;

@@ -2,18 +2,6 @@
 
 const catalogMotion = matchMedia('(prefers-reduced-motion: no-preference)');
 
-// The footer switch controls only repeating accents. CSS always respects reduced motion.
-const effects = document.getElementById('page-effects');
-const effectsKey = 'sjstudio.pageEffects';
-try {
-  effects.checked = localStorage.getItem(effectsKey) !== 'off';
-} catch { /* The switch still works without storage. */ }
-effects.onchange = () => {
-  try {
-    localStorage.setItem(effectsKey, effects.checked ? 'on' : 'off');
-  } catch { /* Keep the choice for the current page. */ }
-};
-
 const tabRail = (() => {
   const strip = document.getElementById('game-tabs');
   const back = document.getElementById('tabs-back');
