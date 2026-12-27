@@ -33,7 +33,7 @@ SJ Studio 게임·앱 소개, 웹 게임 및 앱별 개인정보처리방침을 
 
 소개 페이지는 한국어, 영어, 일본어, 스페인어, 포르투갈어(브라질), 프랑스어를 지원합니다. 커뮤집은 한국 커뮤니티 전용 앱이라 한국어와 영어만 지원합니다. 다른 언어의 방문자에게 영어로 표시하고, GAMES로 돌아가면 원래 언어를 이어 씁니다. 언어별 스크린샷이 없는 게임은 `index.html`의 `assetLangs`에 있는 언어만 사용하고 나머지는 영어 이미지를 표시합니다.
 
-Tank War, Area26, OverRun '26, Possible Mission의 방침 페이지는 `assets/privacy.js`의 언어 전환을 함께 씁니다. 방침이 지원하는 언어는 각 페이지의 `setupPolicy`에 적고, 소개 페이지에 방침 버튼이 있으면 `index.html`의 `privacyLangs`에도 적습니다.
+Tank War, Area26, OverRun '26, Possible Mission의 방침 페이지는 `assets/privacy.js`의 언어 전환을 함께 씁니다. 방침이 지원하는 언어는 각 페이지의 `setupPolicy`에 적습니다.
 
 소개 페이지와 다국어 개인정보처리방침에서 뒤로 가기나 앞으로 가기를 누르면 각 화면을 방문했을 때의 언어가 복원됩니다. 스크린샷을 넘겨도 언어와 사진 번호가 함께 유지됩니다.
 
@@ -41,9 +41,10 @@ Tank War, Area26, OverRun '26, Possible Mission의 방침 페이지는 `assets/p
 
 - GAMES와 APPS는 각각 `?game=`과 `?app=`으로 연결됩니다. 같은 페이지에서 메뉴를 전환하면 마지막으로 본 게임과 언어를 기억합니다. 소개 페이지 하단에는 연락처 이메일만 표시합니다. 게임과 앱에서 직접 여는 각 제품의 `privacy.html`은 소개 페이지로 돌아가는 링크 없이 방침을 표시합니다.
 - `node build-site.mjs`로 배포용 `_site/`를 만듭니다. Possible Mission, Area26, OverRun '26의 시작 주소에 소개 페이지와 같은 헤더를 붙이고 그 아래에 실제 게임을 표시합니다. 전체화면에서도 SJ STUDIO 또는 GAMES를 누르면 해당 게임 소개로 돌아갑니다. 게임 파일은 상대 경로를 그대로 사용합니다.
-- 언어와 진행 중인 게임의 주소는 `player.js`에서 동기화합니다. 게임 전용 화면의 높이는 `player.css`에서 상단 메뉴를 제외한 공간에 맞춥니다.
+- 화면에 게임 탭이 다 들어오지 않으면 숨은 탭이 있는 방향에 화살표를 표시합니다. 스크린샷을 닫으면 마지막으로 본 사진으로 초점이 돌아갑니다. 기기에서 동작 줄이기를 켜면 탭 전환과 사진 확대 시 애니메이션이 꺼지고 페이지별 장식도 움직이지 않습니다.
+- 언어와 진행 중인 게임의 주소는 `player.js`에서 동기화합니다. Possible Mission과 OverRun '26은 플레이 도중 언어를 바꾸면 재시작 여부를 묻습니다. Area26은 진행 중인 게임을 유지하며 언어만 바꿉니다. 게임 전용 화면의 높이는 `player.css`에서 상단 메뉴를 제외한 공간에 맞춥니다.
 - 상단 SJ Studio 로고는 SJRPG의 `studio_intro.gd`와 OverRun '26의 `shader_preparation.gd`가 공유하는 인트로 로고입니다. Godot에서 Exo 2 Italic 840의 글자 윤곽을 추출해 `index.html`의 인라인 SVG로 넣었습니다. 밝은 헤더에서는 글자를 어둡게 표시하고, OverRun '26에서는 밑줄 끝에 원작의 체크무늬를 표시합니다.
-- 게임 소개 화면은 `index.html`의 `productHero`와 `assets/game-themes.css`의 `.game-page` 규칙을 공유합니다. Google Play는 오른쪽에 두고 왼쪽에는 웹 실행 또는 개인정보 처리방침 링크를 표시합니다. 게임별 테마는 색상, 배경, 그림을 지정하고 배너·버튼·카드 크기와 여백은 공통 규칙에서 관리합니다.
+- 게임 소개 화면은 `index.html`의 `productHero`와 `assets/game-themes.css`의 `.game-page` 규칙을 공유합니다. Google Play는 오른쪽에 두고 웹 버전이 있는 게임만 왼쪽에 실행 버튼을 표시합니다. 게임별 테마는 색상, 배경, 그림을 지정하고 배너·버튼·카드 크기와 여백은 공통 규칙에서 관리합니다.
 - Area26의 하늘과 OverRun '26의 노을 배경은 `assets/game-themes.css`에서 각 게임의 `assets/` 폴더에 있는 SVG를 불러옵니다. 준비 중 탭은 Possible Mission의 민트·크림 테마를 공유합니다.
 
 ## 커뮤집

@@ -7,7 +7,7 @@
 <meta name="description" content="Fly the first mission of 1945 Area26 in your browser. Choose your aircraft and face the ZK-31 in the desert canyon.">
 <title>1945 Area26 · Web Demo</title>
 <link rel="icon" href="./assets/icon.png">
-<link rel="stylesheet" href="game/guide.css?v=5">
+<link rel="stylesheet" href="game/guide.css?v=6">
 </head>
 <body>
 <div id="stage">
@@ -15,7 +15,8 @@
   <iframe title="1945 Area26" id="game" allow="autoplay; gamepad" inert></iframe>
   <div id="display" hidden>
     <button id="landscape" aria-pressed="false">
-      <svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="11" rx="2"/><path d="M18 12v3M3 5a7 7 0 0 1 10-1m-1-3 1 3-3 .6"/></svg>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="11" rx="2"/><path d="M18 12v3M3 5a7 7 0 0 1 10-1m-1-3 1 3-3 .6"/></svg>
+      <span id="landscape-label"></span>
     </button>
     <button id="fullscreen" aria-pressed="false">
       <svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
@@ -23,6 +24,6 @@
   </div>
   <div id="notice" role="status" hidden></div>
 </div>
-<script src="game/guide.js?v=7"></script>
+<script src="game/guide.js?v=8"></script>
 </body>
 </html>

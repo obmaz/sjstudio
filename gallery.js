@@ -11,8 +11,10 @@ function setupGallery(labels) {
   const next = document.getElementById('next');
   const close = document.getElementById('close');
   const zoom = document.getElementById('zoom');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
   let closing = false;
+  let animation;
 
   function updateArrows() {
     left.disabled = strip.scrollLeft < 2;
@@ -20,17 +22,52 @@ function setupGallery(labels) {
   }
 
   function scrollByOne(direction) {
+    if (shots.length < 2) return;
     const distance = shots[1].offsetLeft - shots[0].offsetLeft;
     strip.scrollBy({left: direction * distance,
-      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+      behavior: reducedMotion.matches ? 'auto' : 'smooth'});
   }
 
-  function magnify(active) {
+  function animatePhoto(from) {
+    if (reducedMotion.matches || !image.animate) return;
+    animation = image.animate([from, {transform: 'none', opacity: 1}],
+      {duration: 180, easing: 'ease-out'});
+  }
+
+  function magnify(active, event) {
+    const before = event && image.getBoundingClientRect();
+    animation?.cancel();
+    image.onload = null;
     photo.classList.toggle('zoom', active);
     zoom.textContent = active ? '−' : '+';
     zoom.setAttribute('aria-label', labels[active ? 5 : 4]);
-    photo.scrollLeft = (photo.scrollWidth - photo.clientWidth) / 2;
-    photo.scrollTop = (photo.scrollHeight - photo.clientHeight) / 2;
+    if (active) {
+      const tapped = event.target === image && event.detail && before.width && before.height;
+      const x = tapped ? (event.clientX - before.left) / before.width : 0.5;
+      const y = tapped ? (event.clientY - before.top) / before.height : 0.5;
+      photo.scrollLeft = image.offsetWidth * x - photo.clientWidth / 2;
+      photo.scrollTop = image.offsetHeight * y - photo.clientHeight / 2;
+    }
+    if (!event || !before.width) return;
+    // Animate between the two actual positions, including the browser's scroll limits.
+    const after = image.getBoundingClientRect();
+    animatePhoto({transform: `translate(${before.left - after.left}px, ${before.top - after.top}px) scale(${before.width / after.width})`});
+  }
+
+  function returnToShot() {
+    // Let the browser finish restoring the opener and its scroll position on Back.
+    if (viewer.open || !strip.isConnected) return;
+    const button = shots[current];
+    button.focus({preventScroll: true});
+    const target = button.getBoundingClientRect();
+    const bounds = strip.getBoundingClientRect();
+    if (target.bottom <= 0 || target.top >= window.innerHeight) {
+      button.scrollIntoView({block: 'nearest', inline: 'nearest'});
+    } else if (target.left < bounds.left || target.right > bounds.right) {
+      strip.scrollLeft = button.offsetLeft - shots[0].offsetLeft;
+    }
+    button.classList.add('returned');
+    button.onblur = () => button.classList.remove('returned');
   }
 
   // One history entry per open viewer, even when the user browses several shots.
@@ -40,7 +77,7 @@ function setupGallery(labels) {
     const entry = { ...history.state, shot };
     if (viewer.open) history.replaceState(entry, '');
     else history.pushState(entry, '');
-    restoreViewer();
+    restoreViewer(viewer.open ? Math.sign(index - current) : 0);
   }
 
   function dismiss() {
@@ -49,21 +86,29 @@ function setupGallery(labels) {
     history.back();
   }
 
-  function restoreViewer() {
+  function restoreViewer(direction = 0) {
     closing = false;
     const shot = history.state?.shot;
     if (!Number.isInteger(shot) || !shots[shot]) {
-      if (viewer.open) viewer.close();
+      if (viewer.open) {
+        viewer.close();
+        requestAnimationFrame(returnToShot);
+      }
       return;
     }
     current = shot;
     const thumb = shots[current].querySelector('img');
-    image.src = thumb.src;
     image.alt = thumb.alt;
     viewer.setAttribute('aria-label', thumb.alt);
     document.getElementById('count').textContent = (current + 1) + ' / ' + shots.length;
     if (!viewer.open) viewer.showModal();
     magnify(false);
+    if (direction && !reducedMotion.matches) {
+      image.onload = () => {
+        if (viewer.open) animatePhoto({transform: `translateX(${direction * 16}px)`, opacity: 0.55});
+      };
+    }
+    image.src = thumb.src;
   }
 
   left.onclick = () => scrollByOne(-1);
@@ -77,7 +122,7 @@ function setupGallery(labels) {
   close.setAttribute('aria-label', labels[3]);
   prev.onclick = () => show(current - 1);
   next.onclick = () => show(current + 1);
-  zoom.onclick = image.onclick = () => magnify(!photo.classList.contains('zoom'));
+  zoom.onclick = image.onclick = event => magnify(!photo.classList.contains('zoom'), event);
   close.onclick = dismiss;
   viewer.oncancel = event => {
     event.preventDefault();
@@ -89,9 +134,15 @@ function setupGallery(labels) {
   viewer.onkeydown = event => {
     // Alt+Left and Cmd+Left are browser shortcuts for Back.
     if (event.altKey || event.ctrlKey || event.metaKey) return;
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    const dx = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+    const dy = event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1 : 0;
+    if (photo.classList.contains('zoom') && (dx || dy)) {
       event.preventDefault();
-      show(current + (event.key === 'ArrowLeft' ? -1 : 1));
+      photo.scrollBy({left: dx * photo.clientWidth / 4, top: dy * photo.clientHeight / 4,
+        behavior: reducedMotion.matches || event.repeat ? 'auto' : 'smooth'});
+    } else if (dx) {
+      event.preventDefault();
+      show(current + dx);
     }
   };
   let start;

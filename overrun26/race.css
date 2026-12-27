@@ -20,6 +20,12 @@ p{margin:12px 0 0;font-weight:600;text-shadow:0 1px 4px #020b19;color:#eef6ff;fo
 .actions{margin-top:24px;flex-wrap:wrap}
 button,a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 24px;border:1px solid #9dc4e2;border-radius:6px;font:inherit;font-style:normal;background:#10253e;color:white;cursor:pointer;text-decoration:none}
 button{background:#ff902f;color:#071323;border-color:#ffad50}
+:is(button,a):active{filter:brightness(.85)}
+@media(prefers-reduced-motion:no-preference){
+  progress[value="100"] + #percent{animation:track-ready .18s ease-out}
+  :is(button,a):active{transform:translateY(1px)}
+}
+@keyframes track-ready{from{opacity:.45;transform:translateX(-4px)}}
 :is(button,a):is(:hover,:focus-visible){outline:3px solid white;outline-offset:3px}
 @media(max-height:460px){
   .logo{width:min(33vw,58vh);margin-bottom:5vh}

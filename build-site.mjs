@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { copyFile, cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 
 process.chdir(import.meta.dirname);
 const out = '_site';
@@ -9,7 +9,8 @@ await mkdir(out);
 for (const entry of ['index.html', 'language.js', 'gallery.js', 'player.js', 'player.css', 'assets', 'commuzip', 'area26', 'overrun26', 'possiblemission', 'tankwar']) {
   await cp(entry, join(out, entry), {
     recursive: true,
-    filter: path => !['possiblemission/play', 'possiblemission/play.zip'].includes(path),
+    filter: path => basename(path) !== '.codex-attachments' &&
+      !['possiblemission/play', 'possiblemission/play.zip'].includes(path),
   });
 }
 execFileSync('unzip', ['-q', 'possiblemission/play.zip', '-d', join(out, 'possiblemission/play')]);
@@ -44,7 +45,7 @@ for (const [game, path, base, title] of [
   await writeFile(join(dir, 'index.html'), `${shell}</header>
 <main><iframe id="player"${game === 'possiblemission' ? ' data-expandable' : ''} title="${title}" allow="autoplay; gamepad; fullscreen"></iframe></main>
 <script src="./language.js?v=5"></script>
-<script src="./player.js?v=4"></script>
+<script src="./player.js?v=5"></script>
 </body>
 </html>
 `);

@@ -15,7 +15,7 @@
 /build/
 /dist/
 /coverage/
-/.codex-attachments/
+.codex-attachments/
 /.vscode/
 /test-results/
 /playwright-report/

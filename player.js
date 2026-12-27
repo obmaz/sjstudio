@@ -11,6 +11,22 @@ entry.hash = location.hash;
 const requested = studioLanguage.resolve(locales);
 entry.searchParams.set('lang', requested);
 
+const restartWarning = {
+  ko: '언어를 바꾸면 이번 판이 처음부터 다시 시작돼요. 언어를 바꿀까요?',
+  en: 'Changing the language will restart this round. Change language?',
+  ja: '言語を変更すると、今回のプレイは最初からやり直しになります。変更しますか？',
+  es: 'Si cambias el idioma, esta partida volverá a empezar. ¿Cambiar el idioma?',
+  pt: 'Mudar o idioma vai reiniciar esta partida. Quer mudar o idioma?',
+  fr: 'Changer de langue relancera cette partie depuis le début. Changer de langue ?'
+};
+
+function roundInProgress(doc) {
+  if (product === 'overrun26') return doc.getElementById('cover')?.hidden;
+  // Possible Mission hides pause in the lobby and setup, and disables it on completion.
+  const pause = doc.getElementById('hud-pause-btn');
+  return product === 'possiblemission' && pause && !pause.hidden && !pause.disabled;
+}
+
 function updateHeader(lang) {
   language.value = lang;
   document.documentElement.lang = lang;
@@ -35,9 +51,16 @@ function syncLocation() {
 }
 
 language.onchange = () => {
+  const previous = document.documentElement.lang;
+  if (language.value === previous) return;
   if (product === 'area26' && frame.contentWindow.setDemoLanguage) {
     frame.contentWindow.setDemoLanguage(language.value);
     syncLocation();
+    return;
+  }
+  if (roundInProgress(frame.contentDocument) && !window.confirm(restartWarning[previous])) {
+    language.value = previous;
+    if (product === 'overrun26') frame.contentDocument.getElementById('canvas')?.focus({preventScroll:true});
     return;
   }
   const url = new URL(frame.contentWindow.location.href);

@@ -1,0 +1,31 @@
+/* Keep external SVGs still unless the page explicitly enables their motion. */
+@media screen and (prefers-reduced-motion:no-preference) {
+  [data-theme="area26"]:has(#app-root) {
+    --sky:url("../area26/assets/sky.svg?v=2#drift");
+  }
+  [data-theme="overrun26"]:has(#app-root) {
+    --sky:url("../overrun26/assets/sunset.svg?v=2#glint");
+  }
+  [data-theme="possiblemission"] .game-page > .section-title::before {
+    animation:mission-twinkle 2.4s ease-in-out 2;
+  }
+  #tab-tankwar[aria-selected="true"] img {
+    animation:tank-recoil .32s ease-out .12s;
+  }
+  .community-next img {
+    content:url("../commuzip/assets/community-folder.svg?v=2#speak");
+  }
+  .coming img {
+    content:url("next-game.svg?v=2#float");
+  }
+}
+
+@keyframes mission-twinkle {
+  20%,55% {transform:none;opacity:1}
+  31% {transform:rotate(-8deg) scale(.9);opacity:.7}
+  42% {transform:rotate(7deg) scale(1.12);opacity:1}
+}
+@keyframes tank-recoil {
+  20% {transform:translate(-2px,-1px) rotate(-5deg)}
+  60% {transform:translateX(1px) rotate(2deg)}
+}

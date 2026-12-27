@@ -2,32 +2,38 @@
 
 const messages = {
   ko: {
-    full:'전체화면', exit:'전체화면 종료', wide:'가로 모드', auto:'자동 회전',
+    full:'전체화면', exit:'전체화면 종료', wide:'가로로 크게 보기', auto:'자동 회전',
+    preparing:'이륙 준비 중…',
     unavailable:'이 브라우저에서는 전체화면을 사용할 수 없습니다. 가로 모드는 사용할 수 있습니다.',
     loading:'불러오는 중', error:'네트워크와 WebGL 2 지원 여부를 확인해 주세요.', retry:'다시 시도'
   },
   en: {
-    full:'Fullscreen', exit:'Exit fullscreen', wide:'Landscape', auto:'Auto-rotate',
+    full:'Fullscreen', exit:'Exit fullscreen', wide:'Play in landscape', auto:'Auto-rotate',
+    preparing:'Preparing for takeoff…',
     unavailable:'Fullscreen is unavailable in this browser. You can still use landscape mode.',
     loading:'Loading', error:'Check your connection and WebGL 2 support.', retry:'Retry'
   },
   ja: {
-    full:'全画面', exit:'全画面を終了', wide:'横向き', auto:'自動回転',
+    full:'全画面', exit:'全画面を終了', wide:'横向きで大きく表示', auto:'自動回転',
+    preparing:'離陸準備中…',
     unavailable:'このブラウザは全画面表示に対応していません。横向きでプレイできます。',
     loading:'読み込み中', error:'通信環境と WebGL 2 の対応状況をご確認ください。', retry:'再試行'
   },
   es: {
-    full:'Pantalla completa', exit:'Salir de pantalla completa', wide:'Horizontal', auto:'Automático',
+    full:'Pantalla completa', exit:'Salir de pantalla completa', wide:'Jugar en horizontal', auto:'Automático',
+    preparing:'Preparando el despegue…',
     unavailable:'Este navegador no permite usar la pantalla completa. Puedes jugar en horizontal.',
     loading:'Cargando', error:'Comprueba la conexión y la compatibilidad con WebGL 2.', retry:'Reintentar'
   },
   pt: {
-    full:'Tela cheia', exit:'Sair da tela cheia', wide:'Horizontal', auto:'Giro automático',
+    full:'Tela cheia', exit:'Sair da tela cheia', wide:'Jogar na horizontal', auto:'Giro automático',
+    preparing:'Preparando a decolagem…',
     unavailable:'Este navegador não permite usar a tela cheia. Você ainda pode jogar na horizontal.',
     loading:'Carregando', error:'Verifique a conexão e a compatibilidade com WebGL 2.', retry:'Tentar de novo'
   },
   fr: {
-    full:'Plein écran', exit:'Quitter le plein écran', wide:'Paysage', auto:'Rotation automatique',
+    full:'Plein écran', exit:'Quitter le plein écran', wide:'Jouer en mode paysage', auto:'Rotation automatique',
+    preparing:'Préparation au décollage…',
     unavailable:'Ce navigateur ne permet pas le plein écran. Tu peux quand même jouer en mode paysage.',
     loading:'Chargement', error:'Vérifie la connexion et la compatibilité avec WebGL 2.', retry:'Réessayer'
   }
@@ -64,6 +70,7 @@ function setupDisplay() {
     update(full, active(), active() ? labels.exit : labels.full);
     const landscape = stage.classList.contains('landscape');
     update(wide, landscape, landscape ? labels.auto : labels.wide);
+    byId('landscape-label').textContent = labels.wide;
     // The CSS viewport rotation also works when native orientation locking is unavailable.
     if (active() && landscape && screen.orientation?.lock) {
       lockRequested = true;
@@ -110,7 +117,10 @@ function setupDisplay() {
 let progress = 0;
 function showProgress() {
   const labels = messages[lang];
-  statusLine.textContent = retry.hidden ? labels.loading + (progress ? ' ' + progress + '%' : '…') : labels.error;
+  statusLine.classList.toggle('preparing', retry.hidden && progress === 100);
+  if (!retry.hidden) statusLine.textContent = labels.error;
+  else if (progress === 100) statusLine.textContent = labels.preparing;
+  else statusLine.textContent = labels.loading + (progress ? ' ' + progress + '%' : '…');
   retry.textContent = labels.retry;
 }
 
@@ -143,6 +153,9 @@ frame.onerror = failed;
 frame.onload = async () => {
   try {
     const run = await frame.contentWindow.prepareGame({onProgress, onExit: () => failed('Game stopped')});
+    // A cached file may finish without a final progress event.
+    progress = 100;
+    showProgress();
     frame.inert = false;
     const initialLang = lang;
     await run(initialLang, url.searchParams.get('craft') === 'swift' ? 'swift' : 'kestrel');

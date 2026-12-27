@@ -7,8 +7,14 @@
  <path d="m36 63 96-3q6 0 5 7l-9 35q-1 6-8 6H47q-6 0-7-6l-9-32q-2-7 5-7Z" fill="url(#mint)" stroke="#164d56" stroke-width="2.3"/>
  <path d="M37 67l94-3" stroke="#b8f3dc" stroke-width="2.5"/>
  <path d="m59 79 0 4m16-4v4m-12 3q4 5 8 0" stroke="#10525a" stroke-width="2.6"/><path d="M51 85h5m22 0h5" stroke="#ffbe8f" stroke-width="3"/>
- <g transform="rotate(8 120 25)"><path d="M98 9h40q7 0 7 7v15q0 7-7 7h-16l-10 8 1-8H98q-7 0-7-7V16q0-7 7-7Z" fill="#fff" stroke="#184d56" stroke-width="2.2"/>
- <path d="M107 24h.1m10.9 0h.1m10.9 0h.1" stroke="#258780" stroke-width="5.3"/></g>
+ <style>
+   #speak:target {animation:speak 7s ease-in-out infinite}
+   @keyframes speak {0%,14%,100% {transform:none} 7% {transform:translateY(-3px)}}
+ </style>
+ <g id="speak">
+  <g transform="rotate(8 120 25)"><path d="M98 9h40q7 0 7 7v15q0 7-7 7h-16l-10 8 1-8H98q-7 0-7-7V16q0-7 7-7Z" fill="#fff" stroke="#184d56" stroke-width="2.2"/>
+  <path d="M107 24h.1m10.9 0h.1m10.9 0h.1" stroke="#258780" stroke-width="5.3"/></g>
+ </g>
  <path d="m28 18 2.4 7.3L38 28l-7.6 2.7L28 38l-2.5-7.3L18 28l7.5-2.7ZM146 72l2.4 6.2L155 81l-6.6 2.5L146 90l-2.4-6.5L137 81l6.6-2.8Z" fill="#fab341"/>
  <path d="m40 12 4 4M17 52l6 1m120 5 7-5" stroke-width="3" stroke="#56b2a5"/>
 </svg>

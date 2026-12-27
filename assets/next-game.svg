@@ -1,6 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 184">
   <ellipse cx="124" cy="176" rx="58" ry="6" fill="#14304d" opacity=".1"/>
-  <g stroke="#142f50" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+  <style>
+    #float:target {animation:float 2.5s ease-in-out 2}
+    @keyframes float {50% {transform:translateY(4px)}}
+  </style>
+  <g id="float" stroke="#142f50" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
     <g transform="rotate(-10 124 87)">
       <rect x="74" y="14" width="108" height="144" rx="18" fill="#00a591"/>
       <rect x="67" y="10" width="108" height="144" rx="18" fill="#77efd2"/>

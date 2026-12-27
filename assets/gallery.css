@@ -1,0 +1,23 @@
+/* Keep the viewer controls still while the image moves inside its viewport. */
+.photo:not(.zoom){overflow:hidden;overflow:clip}
+.photo img{transform-origin:top left}
+.gallery-nav button:enabled:active{background:var(--bg-soft);border-color:var(--accent)}
+#viewer button:active::before{background:#153552ed;border-color:#86deff}
+.shot:active::after{border-color:var(--accent);background:#0001}
+
+@media (prefers-reduced-motion:no-preference){
+  .shot,.gallery-nav button,#viewer button{transition:translate 100ms ease-out}
+  .shot:active,.gallery-nav button:enabled:active,#viewer button:active{translate:0 1px}
+  .shot.returned::after{animation:shot-return 900ms ease-out}
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+  .shot img{transition:transform 180ms ease-out}
+  .shot:hover img{transform:scale(1.025)}
+}
+@keyframes shot-return{
+  0%,40%{box-shadow:inset 0 0 0 3px var(--accent),inset 0 0 0 5px white}
+  100%{box-shadow:inset 0 0 0 0 transparent,inset 0 0 0 0 transparent}
+}
+@media (prefers-reduced-motion:reduce){
+  .shot.returned:focus::after{box-shadow:inset 0 0 0 3px var(--accent)}
+}

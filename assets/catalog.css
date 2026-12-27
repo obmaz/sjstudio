@@ -1,0 +1,42 @@
+/* The arrows sit outside the tablist so they don't change the width being measured. */
+.tab-rail{position:relative}
+.tabs.has-left{--left-edge:32px;--left-fade:52px}
+.tabs.has-right{--right-edge:40px;--right-fade:60px}
+.tabs:is(.has-left,.has-right){
+  mask-image:linear-gradient(to right,transparent var(--left-edge,0px),#000 var(--left-fade,0px),
+    #000 calc(100% - var(--right-fade,0px)),transparent calc(100% - var(--right-edge,0px)))
+}
+.tab-pager{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:1;
+  width:44px;height:44px;padding:0;border:none;background:none;
+  display:grid;place-items:center;color:var(--accent);outline-offset:-3px
+}
+.tab-pager[hidden]{display:none}
+#tabs-back{left:-12px}
+#tabs-more{right:0}
+.tab-pager svg{
+  width:28px;height:28px;padding:5px;border-radius:50%;background:var(--bg-soft);
+  stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round
+}
+.tab-pager:active svg,.actions a:active span{filter:brightness(.90)}
+.tab-btn:active,.sections a:active{background:var(--bg-soft);color:var(--accent)}
+.studio-sweep{display:none}
+body:has(#app-root){position:relative;isolation:isolate}
+.scene-out{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hero .art .banner-out{position:absolute;inset:0;z-index:2;pointer-events:none}
+
+@media(prefers-reduced-motion:no-preference){
+  .tab-btn.sliding::after{transform-origin:left;animation:tab-slide 180ms cubic-bezier(.2,.75,.3,1)}
+  .actions a span,.tab-pager svg,.sections a,.tab-btn{transition:translate 100ms ease-out,filter 100ms ease-out,background-color 120ms}
+  .actions a:active span,.tab-pager:active svg,.sections a:active,.tab-btn:active{translate:0 1px}
+  .brand-mark:is(:hover,:focus-visible) .studio-sweep{
+    display:block;stroke:#fa6a17;stroke-width:6;stroke-dasharray:25 101;
+    animation:studio-sweep 500ms ease-out both
+  }
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .grid .card{transition:translate 160ms ease-out,box-shadow 160ms ease-out}
+  .grid .card:hover{translate:0 -3px;box-shadow:0 7px 12px var(--shadow,#15385612)}
+}
+@keyframes studio-sweep{from{stroke-dashoffset:25}to{stroke-dashoffset:-100}}
+@keyframes tab-slide{from{transform:translateX(var(--from-x)) scaleX(var(--from-width))}}
