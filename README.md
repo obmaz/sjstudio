@@ -8,7 +8,7 @@
 | OverRun '26 | [소개](https://sjstudio.co.kr/?game=overrun26) | [체험판](https://sjstudio.co.kr/overrun26/) | [방침](https://sjstudio.co.kr/overrun26/privacy.html) |
 | Possible Mission | [소개](https://sjstudio.co.kr/?game=possiblemission) | [웹 버전](https://sjstudio.co.kr/possiblemission/play/) | [방침](https://sjstudio.co.kr/possiblemission/privacy.html) |
 | Tank War | [소개](https://sjstudio.co.kr/?game=tankwar) | — | [방침](https://sjstudio.co.kr/tankwar/privacy.html) |
-| 지옥섬 대탈출 (제작 중) | [소개](https://sjstudio.co.kr/?gamebook=gamebook-hell) | [웹 버전](https://obmaz.github.io/gamebook_hell/) | — |
+| 지옥섬 대탈출 (제작 중) | [소개](https://sjstudio.co.kr/?gamebook=gamebook-hell) | [웹 버전](https://sjstudio.co.kr/gamebook-hell/play/) | — |
 | 커뮤집 | [소개](https://sjstudio.co.kr/?app=commuzip) | — | [방침](https://sjstudio.co.kr/commuzip/privacy.html) |
 
 ## 게임, 게임북, 앱 추가
@@ -45,7 +45,7 @@
 
 ## 지옥섬 대탈출
 
-- [gamebook_hell](https://github.com/obmaz/gamebook_hell) 저장소의 소개 페이지 초안입니다. 웹 버전 버튼은 [게임북 저장소의 GitHub Pages](https://obmaz.github.io/gamebook_hell/)로 연결됩니다. 이 사이트에 넣은 사본은 `gamebook-hell/play/`에 있습니다.
+- [gamebook_hell](https://github.com/obmaz/gamebook_hell) 저장소의 소개 페이지 초안입니다. 웹 버전 버튼은 이 사이트에 넣은 `gamebook-hell/play/`로 연결됩니다. 게임북을 고친 뒤에는 게임북 저장소에서 `node tools/site.mjs --site=../sjstudio`를 실행해 이 폴더를 갱신합니다.
 - `webOnly: true`인 제품은 Google Play 자리 없이 웹 버전 버튼만 표시합니다. 소개는 한국어와 영어로 제공합니다.
 - 배너는 게임북의 `images/ui/home-w.webp`와 `logo.webp`를 합친 그림입니다. 아이콘과 방식별 그림도 `images/ui/`에서 가져왔습니다. 스크린샷 8장은 웹 버전을 직접 찍은 것이므로 그림이 바뀌면 다시 찍습니다.
 - 작품이 완성되면 `index.html`의 `gamebook-hell` 항목에서 제작 중 안내(`notice`)를 지웁니다.
