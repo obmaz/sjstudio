@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <title>지옥섬 대탈출</title>
+  <style>
+    @media (max-width: 40px) {
+      .fine { display: none }
+    }
+    @media (min-width: 160px) {
+      .tile { rx: 0 }
+      .book { transform: translate(6.4px, 6.4px) scale(.9) }
+    }
+  </style>
+  <rect class="tile" width="128" height="128" rx="27" fill="#081c36"/>
+  <!-- 책등을 향해 올라가는 탈출 계단 -->
+  <g class="book">
+    <path fill="#ff8b2c" d="M9 31q26-4 55 9 29-13 55-9v72q-29-4-55 9-26-13-55-9Z"/>
+    <path fill="#081c36" d="M12 26q26-4 52 9 26-13 52-9v72q-27-3-52 10-25-13-52-10Z"/>
+    <path fill="#ffdf3b" d="M16 21Q43 15 64 30Q85 15 112 21V94Q86 89 64 104Q42 89 16 94Z"/>
+    <path fill="#ffec76" d="M16 21Q43 15 64 30V104Q42 89 16 94Z"/>
+    <g class="fine">
+      <path fill="#fff7c2" d="M16 21Q43 15 64 30Q85 15 112 21V24Q86 18 64 33Q42 18 16 24Z"/>
+      <path fill="#ffbd29" d="M64 30Q70 26 77 24L68 46V88L64 104Z"/>
+      <path fill="#ff6338" d="M89 19.8Q95 19.05 101 19.5V44L95 39L89 44Z"/>
+    </g>
+    <path fill="#081c36" d="M54 74a19 19 0 1 1 20 0l18 40H36Z"/>
+    <path class="fine" fill="#fff7c2" d="M60 42Q61 52 70 53Q61 54 60 64Q59 54 50 53Q59 52 60 42Z"/>
+    <path fill="#ffb533" d="M56 82H72L74 87H54Z"/>
+    <path fill="#ffdf3b" d="M51 93H77L80 99H48Z"/>
+    <path fill="#fff2a6" d="M45 105H83L86 112H42Z"/>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+.studio-intro, .studio-intro::backdrop { background: #112840; }
+.studio-intro {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; overflow: hidden;
+}
+.studio-intro button {
+  display: grid; place-items: center; width: 100%; height: 100%; border: 0;
+  padding: 0; background: transparent; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.studio-intro canvas {
+  display: block; width: min(96vw, 110vh, 720px); width: min(96vw, 110dvh, 720px); height: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .studio-intro canvas { animation: sj-exit 180ms 3020ms ease-in forwards; }
+}
+@keyframes sj-exit { to { opacity: 0; } }

@@ -1,0 +1,50 @@
+/* 종이 인형극(puppet.html)에만 쓴다 */
+.play { background: radial-gradient(circle at 50% 42%, #2c4468, #0d1a30 75%); }
+.story-label { display: inline-block; vertical-align: .08em; padding: 1px 5px; border: 1.5px solid; border-radius: 3px; color: #a32b1b; font-size: .8em; font-weight: 900; line-height: 1.25; white-space: nowrap; }
+.theatre { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+.tags { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.tags .spot { pointer-events: auto; touch-action: none; min-height: 44px; box-shadow: 3px 4px 0 rgb(20 14 6 / .35); }
+/* 손짓 대신 쓰는 단추: 글쇠로 짚었을 때만 보인다 */
+.aids { position: absolute; right: 16px; top: -56px; display: flex; gap: 8px; pointer-events: none; }
+.aid { min-height: 44px; padding: 0 14px; opacity: 0; border: 3px solid var(--ink); background: var(--beam); color: var(--ink); font-weight: 700; font-size: 16px; }
+.aid:focus-visible { opacity: 1; pointer-events: auto; }
+.loading { position: absolute; z-index: 5; left: 50%; top: 45%; translate: -50% 0; margin: 0; font: 400 20px var(--head); color: var(--paper); }
+.notes { display: grid; gap: 8px; }
+.note { padding: 12px 14px; border: 0; background: var(--paper); color: var(--ink); font: 700 15px/1.45 var(--body, "Gothic A1", sans-serif); text-align: left; cursor: pointer; box-shadow: 3px 4px 0 rgb(0 0 0 / .35); clip-path: polygon(0 3%, 12% 0, 30% 4%, 55% 0, 80% 4%, 100% 1%, 99% 97%, 75% 100%, 50% 96%, 22% 100%, 1% 97%); }
+.note:nth-child(2) { rotate: .5deg; } .note:nth-child(3) { rotate: -.6deg; }
+.note:disabled { opacity: .45; }
+.note.torn { background: #ffe95c; scale: 1.03; }
+@media (prefers-reduced-motion: no-preference) { .note.torn { animation: tear-note .6s .15s ease-in forwards; } }
+@keyframes tear-note { to { translate: 40px 90px; rotate: 14deg; opacity: 0; } }
+
+/* 한 장면에 말풍선이 여러 개일 때만 '계속' 옆에 차례를 적는다. */
+.dialogue-count { padding-right: 12px; margin-right: 12px; border-right: 1px solid #698098; color: var(--paper); font: 700 15px var(--body); font-variant-numeric: tabular-nums; }
+.peek-tip { margin: 0; padding: 10px 12px; background: var(--night-deep); border-radius: 4px; font-size: 14px; color: #d7e4ed; }
+.open-page::after, .page-head button::before { content: ''; width: 9px; height: 9px; border: solid var(--beam); border-width: 2px 2px 0 0; rotate: 45deg; margin: 0 5px 0 auto; }
+.subpage { grid-template-rows: auto minmax(0, 1fr) auto; min-height: 0; animation: none; gap: 14px; }
+.page-head { display: flex; align-items: center; gap: 16px; border-bottom: 1px solid rgb(255 255 255 / .24); }
+.page-head h2 { font-size: 23px; margin: 0; }
+.page-head button { display: flex; align-items: center; min-height: 44px; color: var(--paper); padding: 0 5px; }
+.page-head button::before { rotate: -135deg; }
+.transcript ol { list-style: none; margin: 0; padding: 4px 8px; overflow-y: auto; overscroll-behavior: contain; font: 700 16px/1.55 var(--body); overflow-wrap: anywhere; }
+.transcript li + li { margin-top: 18px; }
+.transcript .speech { position: relative; margin-left: 6px; padding: 10px 14px; color: var(--ink); background: var(--paper); border-radius: 6px; box-shadow: 0 3px 0 rgb(0 0 0 / .3); }
+.transcript .speech::before { content: ''; position: absolute; left: -6px; top: 16px; width: 12px; height: 12px; background: inherit; rotate: 45deg; }
+.transcript strong { display: block; margin-bottom: 2px; color: #2c5278; font-size: 14px; font-weight: 900; }
+.transcript .story-label { color: var(--beam); }
+
+.settings-list { display: grid; align-content: start; gap: 10px; padding: 5px; margin: 0 -5px; overflow-y: auto; overscroll-behavior: contain; }
+.settings-list .pick { min-height: 50px; }
+.settings-list small { color: #c6d5e3; }
+@media (max-width: 360px) {
+  .settings-list .seg button { padding: 0 7px; }
+  .settings-list .pick span { font-size: 15px; }
+  .page-head h2 { font-size: 21px; }
+}
+.next.auto { position: relative; color: var(--paper); }
+.next.auto::after { content: ' Ⅱ'; font-weight: 900; }
+.next.auto::before { content: ''; position: absolute; inset: auto 0 0; height: 2px; background: var(--beam); transform: scaleX(var(--read, 0)); transform-origin: left; }
+.tell .next.auto { color: #98311d; }
+.tell .next.auto::before { bottom: -3px; background: currentColor; }
+.ui .ready { justify-content: center; align-items: center; background: var(--beam); font: 400 21px var(--head); }
+.ui .ready::after { content: '▶'; margin-left: 10px; font-size: 14px; }

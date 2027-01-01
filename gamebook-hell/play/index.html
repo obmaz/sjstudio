@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>지옥섬 대탈출</title>
+<meta name="description" content="당신이 주인공이 되어 페이지를 넘나드는 90년대 게임북, 지옥섬 대탈출">
+<meta name="theme-color" content="#0b2c4d">
+<meta property="og:title" content="지옥섬 대탈출">
+<meta property="og:description" content="몇 페이지로 갈 것인가? 당신의 선택으로 탈옥하는 게임북">
+<meta property="og:image" content="https://sjstudio.co.kr/gamebook-hell/play/images/modern/cover.jpg">
+<link rel="icon" type="image/png" sizes="192x192" href="images/ui/escape-192.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="images/ui/escape.svg">
+<link rel="apple-touch-icon" href="images/ui/escape-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Gothic+Coding&family=Gothic+A1:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/cover.css?v=7">
+<link rel="stylesheet" href="css/studio.css?v=2">
+</head>
+<body>
+<script src="js/studio.js?v=2"></script>
+<div id="title" hidden>
+  <main id="modes" class="home cover" data-kind="home">
+    <picture class="bg"><source media="(min-aspect-ratio: 1/1)" srcset="images/ui/home-w.webp"><img src="images/ui/home-t.webp" alt="" fetchpriority="high"></picture>
+    <nav class="cover-top"><span hidden></span></nav>
+    <header class="cover-head"><h1 class="logo"><img src="images/ui/logo.webp" width="1100" height="224" alt="지옥섬 대탈출"></h1></header>
+    <div class="cover-body">
+      <div class="modes">
+        <button id="openBook" class="mode book"><img src="images/ui/mode-book.webp" alt=""><span class="mode-text"><strong>오리지널</strong><span>90년대 책 그대로</span><small id="bookNote"></small></span></button>
+        <a href="play.html" class="mode play"><img src="images/ui/mode-play.webp" alt=""><span class="mode-text"><strong>인터랙티브</strong><span>움직이는 만화, 엔딩 7개</span><small id="playNote"></small></span></a>
+        <a href="puppet.html" class="mode paper"><img src="images/ui/mode-paper.webp" alt=""><span class="mode-text"><strong>종이 인형극</strong><span>손으로 움직이는 종이 무대</span><small id="paperNote"></small></span></a>
+      </div>
+    </div>
+  </main>
+  <main id="bookMenu" class="home cover" data-kind="book" hidden>
+    <picture class="bg"><source media="(min-aspect-ratio: 1/1)" srcset="images/ui/book-w.webp"><img src="images/ui/book-t.webp" alt=""></picture>
+    <nav class="cover-top"><button id="toModes" class="back">다른 방식으로 즐기기</button></nav>
+    <header class="cover-head"><h1 class="logo"><img src="images/ui/logo.webp" width="1100" height="224" alt="지옥섬 대탈출"></h1><p class="kind">오리지널</p></header>
+    <div class="cover-body">
+      <div class="arts" role="group" aria-label="그림">
+        <button class="art" data-art="new"><img src="images/ui/art-new.webp" width="480" height="190" alt=""><span></span></button>
+        <button class="art" data-art="old"><img src="images/ui/art-old.webp" width="480" height="190" alt=""><span></span></button>
+      </div>
+      <div id="titleButtons" class="rows"></div>
+    </div>
+  </main>
+</div>
+
+<main id="game" class="game" hidden>
+  <header class="reader-top">
+    <button id="toTitle" class="back"></button>
+    <output id="where" class="where"></output>
+    <div id="arts" class="seg" role="group" aria-label="그림"><button data-art="new"></button><button data-art="old"></button></div>
+  </header>
+  <div id="page" class="page">
+    <div id="crop" class="crop">
+      <img id="art" width="640" height="938" alt="">
+      <div id="words" class="overlay words"></div>
+      <div id="overlay" class="overlay"></div>
+    </div>
+  </div>
+  <section class="desk">
+    <div id="dice" class="dice-row" hidden></div>
+    <div id="choices" class="ribbons" aria-live="polite"></div>
+    <nav class="undo">
+      <button id="back" class="link">이전으로</button>
+    </nav>
+  </section>
+</main>
+
+<main id="result" class="result" hidden></main>
+
+<noscript>이 게임북은 자바스크립트가 필요합니다.</noscript>
+<script type="module" src="js/app.js?v=10"></script>
+</body>
+</html>
