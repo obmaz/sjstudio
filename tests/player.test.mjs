@@ -11,7 +11,7 @@ function player(theme, controls, confirm) {
   const game = { location: { href: location.href, replace(url) { requests.push(url.href); } } };
   const frame = { contentWindow: game, contentDocument: { getElementById: id => controls[id] } };
   const language = { options: [{ value:'ko' }, { value:'en' }] };
-  const elements = { player: frame, language, 'studio-link': { setAttribute() {} }, 'games-link': {}, 'apps-link': {} };
+  const elements = { player: frame, language, 'studio-link': { setAttribute() {} }, 'games-link': {}, 'gamebooks-link': {}, 'apps-link': {} };
   const document = {
     documentElement: { dataset: { theme } },
     getElementById: id => elements[id],

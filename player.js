@@ -33,6 +33,7 @@ function updateHeader(lang) {
   const home = './?game=' + product + '&lang=' + lang;
   document.getElementById('studio-link').href = home;
   document.getElementById('games-link').href = home;
+  document.getElementById('gamebooks-link').href = './?gamebook=gamebook-hell&lang=' + lang;
   document.getElementById('apps-link').href = './?app=commuzip&lang=' + lang;
 }
 

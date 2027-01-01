@@ -82,3 +82,31 @@ html[data-theme="tankwar"] {
 [data-theme="tankwar"] .card:nth-child(2) {--art:url("../tankwar/assets/tank_condor.png")}
 [data-theme="tankwar"] .card:nth-child(3) {--art:url("../tankwar/assets/arm_frost.png")}
 [data-theme="tankwar"] .card:nth-child(4) {--art:url("../tankwar/assets/tank_mammoth.png")}
+
+html[data-theme="gamebook-hell"] {
+  --bg:#f5f1e4;--bg-soft:#ece5d0;--line:#d9cfb4;
+  --text:#14243d;--muted:#414b5c;--soft:#5d6270;--accent:#1d4677;--accent-hover:#12315a;
+}
+[data-theme="gamebook-hell"] body {background:linear-gradient(#d3dce8,#f5f1e4 620px)}
+[data-theme="gamebook-hell"] .section-title:before {
+  content:"";display:inline-block;width:.5em;height:1em;vertical-align:-.12em;margin-right:.5em;
+  background:#f2cf1d;box-shadow:.14em .14em 0 #14243d;
+}
+/* These cards show a picture of each way to read instead of an icon. */
+[data-theme="gamebook-hell"] .card::before {
+  width:100%;height:auto;aspect-ratio:3/2;border-radius:7px;--icon:50%;--art-size:cover;
+}
+[data-theme="gamebook-hell"] .card:nth-child(1) {--art:url("../gamebook-hell/assets/mode-book.webp")}
+[data-theme="gamebook-hell"] .card:nth-child(2) {--art:url("../gamebook-hell/assets/mode-play.webp")}
+[data-theme="gamebook-hell"] .card:nth-child(3) {--art:url("../gamebook-hell/assets/mode-paper.webp")}
+@media(min-width:641px) {
+  [data-theme="gamebook-hell"] .grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:640px) {
+  [data-theme="gamebook-hell"] .card {padding-left:118px;min-height:92px}
+  [data-theme="gamebook-hell"] .card::before {width:92px;height:auto}
+}
+@media(max-width:880px) {
+  /* Without a store badge, center the only button. */
+  [data-theme="gamebook-hell"] .actions > :only-child {grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}
+}

@@ -45,7 +45,7 @@ for (const [game, path, base, title] of [
   await writeFile(join(dir, 'index.html'), `${shell}</header>
 <main><iframe id="player"${game === 'possiblemission' ? ' data-expandable' : ''} title="${title}" allow="autoplay; gamepad; fullscreen"></iframe></main>
 <script src="./language.js?v=5"></script>
-<script src="./player.js?v=5"></script>
+<script src="./player.js?v=6"></script>
 </body>
 </html>
 `);

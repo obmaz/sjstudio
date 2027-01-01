@@ -30,7 +30,7 @@
     .studio-finish,[data-theme="overrun26"] .studio-rule{display:none}
     [data-theme="overrun26"] .studio-finish{display:inline}
     .brand-mark:hover{color:var(--accent)}
-    .sections{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:2px;padding-left:16px}
+    .sections{position:relative;display:grid;grid-template-columns:repeat(3,auto);gap:2px;padding-left:16px}
     .sections:before{content:"";position:absolute;left:0;top:12px;height:20px;width:1px;background:var(--line)}
     .sections a{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;min-width:44px;height:44px;font-size:12px;font-weight:700;letter-spacing:.35px;color:var(--muted)}
     .sections svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -180,12 +180,18 @@
       .foot-row{flex-direction:column;gap:6px}
       .trademark{margin-top:10px;font-size:10.5px}
     }
-    @media(max-width:455px){
+    @media(max-width:560px){
       .brand-mark svg{width:min(28vw,112px)}
       .brand{gap:10px}
-      .sections{padding-left:8px}
+      .sections{padding-left:6px;gap:0}
+      .sections a{padding:0 5px;min-width:40px;letter-spacing:0}
       .sections svg{display:none}
-      .language select{font-size:12px;padding-left:20px}
+      /* Three sections leave room for the language icon only. */
+      .language{width:40px;height:44px;justify-content:center}
+      .language svg{left:6px;width:18px;height:18px}
+      .language:after{right:4px}
+      .language select{position:absolute;inset:0;width:100%;opacity:0}
+      .language:focus-within{outline:2px solid var(--accent);outline-offset:1px}
     }
     @media(max-width:380px){
       html:lang(en) .hero-id{min-height:85px}
@@ -193,21 +199,22 @@
       html .game-page .hero-id{min-height:88px}
     }
     @media(max-width:360px){
-      .brand-mark svg{width:96px}
-      .language{width:44px;height:44px;justify-content:center}
-      .language svg{left:6px;width:18px;height:18px}
-      .language:after{right:5px}
-      .language select{position:absolute;inset:0;width:100%;opacity:0}
-      .language:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+      .brand-mark svg{width:min(26vw,96px)}
+      .brand{gap:6px}
+      .sections{padding-left:4px}
+      .sections a{padding:0 4px;font-size:10.5px}
       .hero-body{--inset:12px}
       .actions{gap:8px}
       .game-action .btn{padding:0 6px;gap:6px;font-size:12px}
       .game-action svg{width:19px}
     }
+    @media(max-width:340px){
+      .sections a{font-size:9.5px}
+    }
   </style>
   <link rel="stylesheet" href="./possiblemission/theme.css?v=7">
   <link rel="stylesheet" href="./commuzip/theme.css?v=7">
-  <link rel="stylesheet" href="./assets/game-themes.css?v=8">
+  <link rel="stylesheet" href="./assets/game-themes.css?v=9">
   <link rel="stylesheet" href="./assets/catalog.css?v=2">
   <link rel="stylesheet" href="./assets/gallery.css?v=1">
   <link rel="stylesheet" href="./assets/accents.css?v=4">
@@ -243,6 +250,9 @@
       <nav class="sections" aria-label="SJ Studio">
         <a id="games-link" href="?game=area26" aria-current="page">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10c3 0 4 3 5 10 .7 5-2.5 6-5 3l-2-2.5H9L7 18c-2.5 3-5.7 2-5-3C3 8 4 5 7 5Z"/><path d="M5.5 10.5h5M8 8v5M15 12h.1M18 9h.1"/></svg>GAMES
+        </a>
+        <a id="gamebooks-link" href="?gamebook=gamebook-hell">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2.5-2-6-2.5-10-2v14c4-.5 7.5 0 10 2 2.5-2 6-2.5 10-2V4c-4-.5-7.5 0-10 2Zm0 0v14"/></svg>GAMEBOOKS
         </a>
         <a id="apps-link" href="?app=commuzip">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>APPS
@@ -668,8 +678,51 @@ const CONTROLS = {
   pt: ['Jogar demo', 'Captura anterior', 'Próxima captura', 'Fechar', 'Ampliar', 'Reduzir'],
   fr: ['Essayer la démo', 'Capture précédente', 'Capture suivante', 'Fermer', 'Agrandir', 'Réduire']
 };
+const GAMEBOOKS = [
+  {
+    id: 'gamebook-hell',
+    icon: './gamebook-hell/assets/icon.png',
+    assetDir: './gamebook-hell/assets',
+    assetLangs: ['ko'],
+    webPath: 'https://obmaz.github.io/gamebook_hell/',
+    webOnly: true,
+    screenshotCount: 8,
+    i18n: {
+      ko: {
+        name: '지옥섬 대탈출',
+        webLabel: '웹 버전 보기',
+        tagline: '책장을 넘나들며 탈옥하는 90년대 게임북',
+        notice: ['제작 중인 작품입니다', '지금 웹에서 볼 수 있지만 그림과 내용은 계속 바뀔 수 있습니다.'],
+        lead: '누명을 쓰고 감옥에 갇힌 이사무. 폭동의 밤에 뛰쳐나갈지, 그대로 머무를지는 당신이 정합니다. 90년대 게임북을 원작 그대로 읽거나, 새로 이어 쓴 이야기를 움직이는 만화와 종이 인형극으로 즐겨 보세요.',
+        featuresTitle: '세 가지로 즐기는 탈옥',
+        features: [
+          ['오리지널', '선택지에 적힌 쪽으로 책장을 넘기며 읽습니다. 새로 그린 그림과 원본 그림을 바꿔 볼 수 있습니다.'],
+          ['인터랙티브', '움직이는 만화와 미니게임으로 새 이야기를 풀어 갑니다. 잘못 골라도 끝나지 않으며 엔딩은 7개입니다.'],
+          ['종이 인형극', '같은 이야기를 종이 무대에서 펼칩니다. 관절 인형을 손으로 움직여 장면을 이어 가세요.']
+        ],
+        shots: ['세 가지 방식을 고르는 첫 화면', '오리지널: 비 내리는 담 앞', '인터랙티브: 폭동이 일어난 감방', '인터랙티브: 뛰쳐나갈지 머무를지 고르는 갈림길', '인터랙티브: 앨리스에게 건 전화', '종이 인형극: 열쇠를 빼앗은 죄수들', '종이 인형극: 부두에서 붙잡힌 이사무', '종이 인형극: 감방 앞의 갈림길']
+      },
+      en: {
+        name: 'Escape from Hell Island',
+        webLabel: 'View on the web',
+        tagline: 'A 1990s gamebook about breaking out of prison',
+        notice: ['Work in progress, in Korean only', 'You can already view it on the web, but the art and story may still change.'],
+        lead: 'Isamu has been framed and locked up. When a riot breaks out, you decide whether he runs or stays. Read the 1990s gamebook as it was, or follow a new, longer story as a moving comic or a paper puppet show.',
+        featuresTitle: 'Three ways to escape',
+        features: [
+          ['Original', 'Make a choice and turn to the page it gives you. Switch between the redrawn art and the original.'],
+          ['Interactive', 'Play the new story through moving comic panels and minigames. A wrong choice never ends it, and there are seven endings.'],
+          ['Paper puppet show', 'See the same story on a paper stage, and move the jointed puppets by hand.']
+        ],
+        shots: ['Choosing one of three modes', 'Original: at the wall in the rain', 'Interactive: a riot in the cells', 'Interactive: choosing to run or stay', 'Interactive: calling Alice', 'Paper puppet show: prisoners with the stolen keys', 'Paper puppet show: Isamu caught at the dock', 'Paper puppet show: a choice at the cell door']
+      }
+    }
+  }
+];
 const APPS = [COMMUZIP];
-const lastVisited = { game: GAMES[0].id, app: APPS[0].id };
+const CATALOGS = { game: GAMES, gamebook: GAMEBOOKS, app: APPS };
+const SECTIONS = Object.keys(CATALOGS);
+const lastVisited = { game: GAMES[0].id, gamebook: GAMEBOOKS[0].id, app: APPS[0].id };
 let state = {};
 let restoreGallery;
 
@@ -681,9 +734,11 @@ function restorePage() {
   const params = new URLSearchParams(location.search);
   const lang = studioLanguage.forEntry();
   const hash = location.hash.slice(1).toLowerCase();
-  const appHash = hash === 'apps' || APPS.some(function (app) { return app.id === hash; });
-  const section = params.has('app') || (!params.has('game') && appHash) ? 'app' : 'game';
-  const catalog = section === 'app' ? APPS : GAMES;
+  const section = SECTIONS.find(function (name) { return params.has(name); }) ||
+    SECTIONS.find(function (name) {
+      return hash === name + 's' || CATALOGS[name].some(function (entry) { return entry.id === hash; });
+    }) || 'game';
+  const catalog = CATALOGS[section];
   const id = (params.get(section) || hash).toLowerCase();
   const item = catalog.find(function (entry) { return entry.id === id; }) || catalog[0];
 
@@ -700,7 +755,7 @@ function restorePage() {
 
 function linkFor(section, id, lang) {
   const url = new URL(location.href);
-  url.searchParams.delete(section === 'app' ? 'game' : 'app');
+  SECTIONS.forEach(function (name) { url.searchParams.delete(name); });
   url.searchParams.set(section, id);
   url.searchParams.set('lang', lang);
   url.hash = '';
@@ -714,7 +769,7 @@ function navigate(section, id, lang) {
 }
 
 function renderTabs() {
-  ['game', 'app'].forEach(function (section) {
+  SECTIONS.forEach(function (section) {
     const link = document.getElementById(section + 's-link');
     link.href = linkFor(section, lastVisited[section], state.lang);
     if (state.section === section) link.setAttribute('aria-current', 'page');
@@ -729,7 +784,7 @@ function renderTabs() {
   const host = document.getElementById('game-tabs');
   const hadFocus = host.contains(document.activeElement);
   const previous = host.querySelector('[aria-selected="true"]')?.getBoundingClientRect();
-  host.setAttribute('aria-label', state.section === 'game' ? 'Games' : 'Apps');
+  host.setAttribute('aria-label', { game: 'Games', gamebook: 'Gamebooks', app: 'Apps' }[state.section]);
   host.innerHTML = state.catalog.map(function (item) {
     const selected = item === state.item;
     const t = item.i18n[state.lang] || item.i18n.en;
@@ -781,12 +836,13 @@ function productHero(item, lang, assetLang) {
   const banner = item.banner ? item.banner(t) :
     '<img class="hero-banner" src="' + esc(item.assetDir + '/' + assetLang + '/feature.jpg') + '" alt="' + esc(name) + '">';
   const badgeUrl = 'https://play.google.com/intl/en_us/badges/static/images/badges/' + (ui.badge || lang) + '_badge_web_generic.png';
-  const playEl = item.playUrl
+  const playEl = item.webOnly ? '' : item.playUrl
     ? '<a class="play-badge" href="' + esc(item.playUrl) + '" target="_blank" rel="noopener"><span><img src="' + esc(badgeUrl) + '" alt="' + esc(ui.playAlt) + '"></span></a>'
     : '<span class="btn btn-disabled">' + esc(ui.playSoon) + '</span>';
   const action = item.webPath
-    ? gameLink(item.webPath, lang,
-        '<svg viewBox="0 0 26 24" aria-hidden="true"><path d="M7 5h12c3 0 4 3 5 10 .7 5-2.5 6-5 3l-2.2-2.5H9.2L7 18c-2.5 3-5.7 2-5-3C3 8 4 5 7 5Z"/><path d="M6 10.5h5M8.5 8v5M16 11.8h.1M19 9h.1" /></svg>' + esc(t.webLabel || CONTROLS[lang][0]))
+    ? gameLink(item.webPath, lang, (item.webOnly
+        ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2.5-2-6-2.5-10-2v14c4-.5 7.5 0 10 2 2.5-2 6-2.5 10-2V4c-4-.5-7.5 0-10 2Zm0 0v14"/></svg>'
+        : '<svg viewBox="0 0 26 24" aria-hidden="true"><path d="M7 5h12c3 0 4 3 5 10 .7 5-2.5 6-5 3l-2.2-2.5H9.2L7 18c-2.5 3-5.7 2-5-3C3 8 4 5 7 5Z"/><path d="M6 10.5h5M8.5 8v5M16 11.8h.1M19 9h.1" /></svg>') + esc(t.webLabel || CONTROLS[lang][0]))
     : '';
   return (
     '<section class="hero">' +
@@ -822,7 +878,7 @@ function render() {
   renderTabs();
 
   const root = document.getElementById('app-root');
-  root.classList.toggle('game-page', state.section === 'game' && item.status !== 'soon');
+  root.classList.toggle('game-page', state.section !== 'app' && item.status !== 'soon');
   const t = item.i18n[lang];
   document.querySelector('meta[name="description"]').content = t.tagline || t.desc;
   document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach(function (link) {

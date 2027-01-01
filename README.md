@@ -1,6 +1,6 @@
 # SJ Studio
 
-[SJ Studio](https://sjstudio.co.kr/)의 게임·앱 소개, 웹 게임과 개인정보처리방침을 관리합니다.
+[SJ Studio](https://sjstudio.co.kr/)의 게임·게임북·앱 소개, 웹 게임과 개인정보처리방침을 관리합니다.
 
 | 제품 | 소개 | 웹 게임 | 개인정보처리방침 |
 |---|---|---|---|
@@ -8,11 +8,12 @@
 | OverRun '26 | [소개](https://sjstudio.co.kr/?game=overrun26) | [체험판](https://sjstudio.co.kr/overrun26/) | [방침](https://sjstudio.co.kr/overrun26/privacy.html) |
 | Possible Mission | [소개](https://sjstudio.co.kr/?game=possiblemission) | [웹 버전](https://sjstudio.co.kr/possiblemission/play/) | [방침](https://sjstudio.co.kr/possiblemission/privacy.html) |
 | Tank War | [소개](https://sjstudio.co.kr/?game=tankwar) | — | [방침](https://sjstudio.co.kr/tankwar/privacy.html) |
+| 지옥섬 대탈출 (제작 중) | [소개](https://sjstudio.co.kr/?gamebook=gamebook-hell) | [웹 버전](https://obmaz.github.io/gamebook_hell/) | — |
 | 커뮤집 | [소개](https://sjstudio.co.kr/?app=commuzip) | — | [방침](https://sjstudio.co.kr/commuzip/privacy.html) |
 
-## 게임과 앱 추가
+## 게임, 게임북, 앱 추가
 
-1. `index.html`에서 게임은 `GAMES`의 준비 중 항목 앞에, 앱은 `APPS`에 등록합니다. 배열 순서가 탭 순서입니다. 게임과 앱 전체에서 고유한 소문자 `id`를 사용합니다. 소개 주소는 각각 `?game=<id>`와 `?app=<id>`입니다.
+1. `index.html`에서 게임은 `GAMES`의 준비 중 항목 앞에, 게임북은 `GAMEBOOKS`, 앱은 `APPS`에 등록합니다. 배열 순서가 탭 순서입니다. 세 목록 전체에서 고유한 소문자 `id`를 사용합니다. 소개 주소는 각각 `?game=<id>`, `?gamebook=<id>`, `?app=<id>`입니다.
 2. 기존 제품 항목을 기준으로 `name`, 정사각형 이미지 경로 `icon`, `assetDir`, `playUrl`, 언어별 `i18n`을 채웁니다. 영어 항목 `i18n.en`은 다른 언어가 없을 때 사용합니다. 탭 이름은 언어별 `tab`, 공통 `tab`, 언어별 `name`, 공통 `name` 순으로 선택합니다.
 3. 기본 이미지는 `<id>/assets/<lang>/feature.jpg`와 `shot_01.jpg`부터 순서대로 둡니다. `screenshotCount`와 각 언어의 `shots` 설명 수를 맞춥니다. 일부 언어만 이미지가 있으면 `assetLangs`의 첫 항목을 기본 언어로 둡니다. 커뮤집처럼 파일명이 별도인 앱은 `screenshots`와 `banner`를 사용합니다.
 4. `build-site.mjs`의 복사 목록에 새 제품 폴더를 추가합니다. 배포할 웹 게임이 있으면 `webPath`와 실행 경로를 연결합니다. 공통 헤더를 쓸 때는 빌드의 게임 목록과 `player.js`도 확인합니다. 방침 주소는 `<id>/privacy.html`입니다.
@@ -41,6 +42,13 @@
 
 - Tank War는 게임 저장소의 `store/mobile/en/` 배너와 세로 카드 8장을 사용합니다. 소개와 사진 설명은 6개 언어, 방침은 한국어와 영어로 제공합니다.
 - 커뮤집의 소개, 지원 커뮤니티 목록과 사진 순서는 `commuzip/info.js`에서 관리합니다. 이전 [소개](https://obmaz.github.io/commuzip_info/)와 [방침](https://obmaz.github.io/commuzip_info/privacy.html)은 기존 설치 버전과 스토어의 참조를 확인한 뒤에만 종료합니다.
+
+## 지옥섬 대탈출
+
+- [gamebook_hell](https://github.com/obmaz/gamebook_hell) 저장소의 소개 페이지 초안입니다. 웹 버전 버튼은 [게임북 저장소의 GitHub Pages](https://obmaz.github.io/gamebook_hell/)로 연결됩니다. 이 사이트에 넣은 사본은 `gamebook-hell/play/`에 있습니다.
+- `webOnly: true`인 제품은 Google Play 자리 없이 웹 버전 버튼만 표시합니다. 소개는 한국어와 영어로 제공합니다.
+- 배너는 게임북의 `images/ui/home-w.webp`와 `logo.webp`를 합친 그림입니다. 아이콘과 방식별 그림도 `images/ui/`에서 가져왔습니다. 스크린샷 8장은 웹 버전을 직접 찍은 것이므로 그림이 바뀌면 다시 찍습니다.
+- 작품이 완성되면 `index.html`의 `gamebook-hell` 항목에서 제작 중 안내(`notice`)를 지웁니다.
 
 ## Possible Mission
 - `index.html`의 `possiblemission` 항목에서 언어별 소개와 스크린샷 대체 텍스트를 관리합니다. 이 탭은 `possiblemission/theme.css`로 앱과 같은 민트·크림 테마를 사용합니다.
