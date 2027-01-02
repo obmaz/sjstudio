@@ -39,7 +39,14 @@ export function inkSequenceOf(id) {
 
 // 3D 카툰 시네마틱으로 제작한 컷(30fps 연속 영상). 값은 .github/art-sources/interactive/ 보관 폴더명과 맞춘다.
 const cinema3d = new Map([
+  ['225A', '3d-pro-v2/225A'],
+  ['226A', '3d-pro-v2/226A'],
   ['274A', '3d-sample-v6'],
+  ['242A', '3d-pro-v2/242A'],
+  ['288A', '3d-pro-v2/288A'],
+  ['256A', '3d-pro-v2/256A'],
+  ['258A', '3d-pro-v2/258A'],
+  ['262A', '3d-pro-v2/262A'],
 ]);
 export const version3d = id => cinema3d.get(id) ?? null;
 export const is3d = id => cinema3d.has(id);
