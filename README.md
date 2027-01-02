@@ -9,6 +9,7 @@
 | Possible Mission | [소개](https://sjstudio.co.kr/?game=possiblemission) | [웹 버전](https://sjstudio.co.kr/possiblemission/play/) | [방침](https://sjstudio.co.kr/possiblemission/privacy.html) |
 | Tank War | [소개](https://sjstudio.co.kr/?game=tankwar) | — | [방침](https://sjstudio.co.kr/tankwar/privacy.html) |
 | RADERS (출시 전) | — | — | [방침](https://sjstudio.co.kr/raders/privacy.html) |
+| Lane Rush | — | — | [방침](https://sjstudio.co.kr/lanerush/privacy.html) |
 | 지옥섬 대탈출 (제작 중) | [소개](https://sjstudio.co.kr/?gamebook=gamebook-hell) | [웹 버전](https://sjstudio.co.kr/gamebook-hell/play/) | — |
 | 커뮤집 | [소개](https://sjstudio.co.kr/?app=commuzip) | — | [방침](https://sjstudio.co.kr/commuzip/privacy.html) |
 
@@ -42,6 +43,7 @@
 ## Tank War와 커뮤집
 
 - Tank War는 게임 저장소의 `store/mobile/en/` 배너와 세로 카드 8장을 사용합니다. 소개와 사진 설명은 6개 언어, 방침은 한국어와 영어로 제공합니다.
+- Lane Rush는 아직 소개 없이 방침만 있습니다. 방침은 영어 한 가지이며 게임의 앱 정보 화면에서 엽니다.
 - 커뮤집의 소개, 지원 커뮤니티 목록과 사진 순서는 `commuzip/info.js`에서 관리합니다. 이전 [소개](https://obmaz.github.io/commuzip_info/)와 [방침](https://obmaz.github.io/commuzip_info/privacy.html)은 기존 설치 버전과 스토어의 참조를 확인한 뒤에만 종료합니다.
 
 ## 지옥섬 대탈출
