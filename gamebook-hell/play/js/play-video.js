@@ -37,8 +37,12 @@ export function inkSequenceOf(id) {
   return laterChapters.has(id) ? 'ch2-8-v3' : null;
 }
 
-// 3D 카툰 시네마틱으로 제작한 컷(30fps 연속 영상).
-const cinema3d = new Set(['274A', '225A']);
+// 3D 카툰 시네마틱으로 제작한 컷(30fps 연속 영상). 값은 .github/art-sources/interactive/ 보관 폴더명과 맞춘다.
+const cinema3d = new Map([
+  ['274A', '3d-sample-v6'],
+  ['225A', '3d-ch1-225a'],
+]);
+export const version3d = id => cinema3d.get(id) ?? null;
 export const is3d = id => cinema3d.has(id);
 
 // 창고 앞은 처음부터 컬러로 그린 원화를 그대로 쓴다.
@@ -47,7 +51,7 @@ export function sequenceOf(id) {
   return inkSequenceOf(id) && 'color-v6';
 }
 export const hasColor = id => id === '211B' || id === '298A' || !!sequenceOf(id);
-export const mediaVersion = id => is3d(id) ? '?v=3d-v6' : hasColor(id) ? '?v=color-v6' : '';
+export const mediaVersion = id => is3d(id) ? `?v=${version3d(id)}` : hasColor(id) ? '?v=color-v6' : '';
 
 function download(id, priority) {
   const controller = new AbortController();
