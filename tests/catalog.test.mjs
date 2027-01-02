@@ -43,6 +43,20 @@ test('all game, gamebook and app tabs have unique IDs, local icons and English f
   }
 });
 
+test('Tank War ships eight screens and cover art for both gallery languages', () => {
+  const { context } = catalog();
+  const game = context.GAMES.find(item => item.id === 'tankwar');
+  assert.equal(game.screenshotCount, 8);
+  for (const lang of ['ko', 'en']) {
+    assert.ok(game.assetLangs.includes(lang));
+    const dir = new URL(game.assetDir + '/' + lang + '/', root);
+    const files = Array.from({ length: game.screenshotCount }, (_, i) => 'shot_' + String(i + 1).padStart(2, '0'));
+    for (const name of ['feature', ...files]) {
+      assert.ok(statSync(new URL(name + '.jpg', dir)).size > 0, lang + '/' + name);
+    }
+  }
+});
+
 test('every localized gallery describes each screenshot in order', () => {
   const { context } = catalog();
   for (const item of Object.values(context.CATALOGS).flat()) {
