@@ -3,6 +3,10 @@
 const studioLanguage = (() => {
   const key = 'sjstudio.language';
   const languages = ['ko', 'en', 'ja', 'es', 'pt', 'fr'];
+  const selectorLabel = {
+    ko: '언어 선택', en: 'Choose language', ja: '言語を選択',
+    es: 'Elegir idioma', pt: 'Escolher idioma', fr: 'Choisir la langue',
+  };
   const base = tag => tag?.toLowerCase().split(/[-_]/, 1)[0];
 
   function resolve(supported = languages, previous) {
@@ -46,5 +50,5 @@ const studioLanguage = (() => {
     } catch { /* Navigation still carries the selection in the URL. */ }
   }
 
-  return { resolve, forEntry, remember };
+  return { resolve, forEntry, remember, selectorLabel };
 })();

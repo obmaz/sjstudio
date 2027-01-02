@@ -10,7 +10,7 @@ function player(theme, controls, confirm) {
   const requests = [];
   const game = { location: { href: location.href, replace(url) { requests.push(url.href); } } };
   const frame = { contentWindow: game, contentDocument: { getElementById: id => controls[id] } };
-  const language = { options: [{ value:'ko' }, { value:'en' }] };
+  const language = { setAttribute() {}, options: [{ value:'ko' }, { value:'en' }] };
   const elements = { player: frame, language, 'studio-link': { setAttribute() {} }, 'games-link': {}, 'gamebooks-link': {}, 'apps-link': {} };
   const document = {
     documentElement: { dataset: { theme } },
@@ -18,7 +18,7 @@ function player(theme, controls, confirm) {
     querySelector: () => ({}),
   };
   const remembered = [];
-  const studioLanguage = { resolve: () => 'ko', remember: lang => remembered.push(lang) };
+  const studioLanguage = { selectorLabel: {}, resolve: () => 'ko', remember: lang => remembered.push(lang) };
   const getComputedStyle = () => ({ getPropertyValue: () => '' });
   const history = { replaceState(_state, _title, url) { location.href = url.href; } };
   runInNewContext(script, { document, location, history, studioLanguage, window: { confirm }, URL, getComputedStyle });

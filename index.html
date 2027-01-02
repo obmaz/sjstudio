@@ -303,10 +303,10 @@
   <div class="wrap trademark">Google Play and the Google Play logo are trademarks of Google LLC.</div>
 </footer>
 
-<script src="./language.js?v=5"></script>
+<script src="./language.js?v=7"></script>
 <script src="./assets/catalog.js?v=4"></script>
 <script src="./gallery.js?v=5"></script>
-<script src="./commuzip/info.js?v=7"></script>
+<script src="./commuzip/info.js?v=8"></script>
 <script>
 'use strict';
 
@@ -330,7 +330,8 @@ const GAMES = [
           ['전투기와 파일럿', '전투기 7종과 파일럿 6명 중에서 내 전투 스타일에 맞는 조합을 찾아보세요.'],
           ['출격 준비는 보급소에서', '주포부터 회피 모듈까지 15종의 장비를 조합하고 5단계까지 강화해 보세요.'],
           ['친구와 함께 출격', '퀵플레이의 2인 협동 모드에서 친구와 서로를 엄호하며 싸워 보세요.']
-        ]
+        ],
+        shots: ['전투기 7종과 파일럿 6명으로 도전하는 27개 임무', '탄막을 피하며 이어 가는 연속 공격', '궤도 공격, EMP, 미사일 등 특수 무기', '거대 전함과의 보스전', '전투기와 파일럿 선택', '5단계까지 강화할 수 있는 장비 15종', '세 전선의 임무 27개가 표시된 지도', '키보드나 게임패드로 즐기는 2인 협동 플레이']
       },
       en: {
         tagline: 'A classic arcade jet shooter',
@@ -339,9 +340,10 @@ const GAMES = [
         features: [
           ['27 missions, 3 fronts', 'Fly through desert canyons and over stormy seas to face giant bosses.'],
           ['Choose your crew', 'Pair one of 7 jets with one of 6 pilots to find your fighting style.'],
-          ['Gear up for takeoff', 'Mix and match 15 pieces of gear, from cannons to evasion modules. Upgrade them to level 5.'],
+          ['Gear up for takeoff', 'Pick from 15 types of gear, including cannons and evasion modules. Upgrade each one to level 5.'],
           ['Fly with a friend', 'Team up in local two-player Quick Play and cover each other in the thick of battle.']
-        ]
+        ],
+        shots: ['27 missions, 7 jets and 6 pilots', 'Dodging enemy fire and chaining attacks', 'Special weapons including orbital strikes, EMPs and missiles', 'Boss battle against a giant battleship', 'Jet and pilot selection', '15 types of gear with 5 upgrade levels', 'Map of 27 missions across 3 fronts', 'Two-player co-op with a keyboard or gamepad']
       },
       ja: {
         tagline: '懐かしのアーケード風シューティング',
@@ -350,9 +352,10 @@ const GAMES = [
         features: [
           ['3つの戦線、全27ミッション', '砂漠の峡谷から嵐の海まで、各地を飛び回り巨大ボスに立ち向かおう。'],
           ['機体とパイロット', '7機の戦闘機と6人のパイロットから、自分の戦い方に合う組み合わせを選ぼう。'],
-          ['補給所で装備を強化', '主砲や回避モジュールなど15種類の装備を組み合わせて、レベル5まで強化できます。'],
+          ['補給所で装備を強化', '主砲や回避モジュールなど15種類の装備を組み合わせて、レベル5まで強化しよう。'],
           ['仲間と一緒に出撃', 'クイックプレイのローカル2人協力モードで、友だちと一緒に難しい任務に挑戦しよう。']
-        ]
+        ],
+        shots: ['戦闘機7機とパイロット6人で挑む全27ミッション', '弾幕をかわしながら連続攻撃', '軌道攻撃、EMP、ミサイルなどの特殊武器', '巨大戦艦とのボス戦', '機体とパイロットの選択画面', 'レベル5まで強化できる15種類の装備', '3つの戦線と全27ミッションのマップ', 'キーボードやゲームパッドで遊べる2人協力プレイ']
       },
       es: {
         tagline: 'Combate aéreo al estilo arcade',
@@ -360,10 +363,11 @@ const GAMES = [
         featuresTitle: 'Antes de despegar',
         features: [
           ['27 misiones en 3 frentes', 'Sobrevuela cañones desérticos y mares en plena tormenta para enfrentarte a jefes gigantes.'],
-          ['Tu caza y tu piloto', 'Combina 7 cazas y 6 pilotos hasta dar con la pareja que mejor encaje con tu estilo.'],
-          ['Prepara tu equipo', 'Combina 15 piezas de equipo, desde cañones hasta módulos de evasión, y mejóralas hasta el nivel 5.'],
-          ['Vuela en compañía', 'En una partida rápida, invita a un amigo a volar contigo en el modo cooperativo local para dos.']
-        ]
+          ['Tu caza y tu piloto', 'Elige uno de los 7 cazas y uno de los 6 pilotos para dar con tu combinación ideal.'],
+          ['Prepara tu equipo', 'Elige entre 15 tipos de equipamiento, desde cañones hasta módulos de evasión, y mejóralos hasta el nivel 5.'],
+          ['Vuela en compañía', 'Juega una partida rápida con un amigo en modo cooperativo local y cúbrele las espaldas.']
+        ],
+        shots: ['27 misiones, 7 cazas y 6 pilotos', 'Esquivar el fuego enemigo y encadenar ataques', 'Armas especiales como ataques orbitales, pulsos electromagnéticos y misiles', 'Batalla contra un acorazado gigante', 'Selección de caza y piloto', '15 tipos de equipamiento con 5 niveles de mejora', 'Mapa de las 27 misiones en 3 frentes', 'Juego cooperativo para dos con teclado o mando']
       },
       pt: {
         tagline: 'Combate aéreo no estilo fliperama',
@@ -371,10 +375,11 @@ const GAMES = [
         featuresTitle: 'Antes de decolar',
         features: [
           ['27 missões em 3 frentes', 'Voe por cânions no deserto e sobre mares em plena tempestade para enfrentar chefes gigantes.'],
-          ['Seu caça e seu piloto', 'Combine 7 caças e 6 pilotos até achar a dupla que mais combina com seu estilo.'],
-          ['Prepare o equipamento', 'Misture 15 equipamentos, de canhões a módulos de evasão, e melhore cada um até o nível 5.'],
-          ['Voe com um amigo', 'No jogo rápido, chame um amigo para o modo cooperativo local e protejam um ao outro no combate.']
-        ]
+          ['Seu caça e seu piloto', 'Escolha um dos 7 caças e um dos 6 pilotos para formar sua dupla ideal.'],
+          ['Prepare o equipamento', 'Escolha entre 15 tipos de equipamento, de canhões a módulos de evasão, e aprimore cada um até o nível 5.'],
+          ['Voe com um amigo', 'Jogue uma partida rápida com um amigo no modo cooperativo local e dê cobertura a ele.']
+        ],
+        shots: ['27 missões, 7 caças e 6 pilotos', 'Desvios e ataques em sequência sob fogo inimigo', 'Armas especiais como ataques orbitais, pulsos eletromagnéticos e mísseis', 'Batalha contra um encouraçado gigante', 'Seleção de caça e piloto', '15 tipos de equipamento com 5 níveis de melhoria', 'Mapa das 27 missões em 3 frentes', 'Modo cooperativo para dois com teclado ou controle']
       },
       fr: {
         tagline: 'Combat aérien façon borne d’arcade',
@@ -383,9 +388,10 @@ const GAMES = [
         features: [
           ['27 missions sur 3 fronts', 'Survole des canyons désertiques et des mers déchaînées pour affronter des boss géants.'],
           ['Ton avion, ton pilote', 'Associe l’un des 7 chasseurs à l’un des 6 pilotes pour trouver ton style de combat.'],
-          ['Prépare ton équipement', 'Combine 15 équipements, des canons aux modules d’esquive, et améliore-les jusqu’au niveau 5.'],
-          ['Vole avec un ami', 'En partie rapide, joue à deux en coopération locale et couvrez-vous en plein combat.']
-        ]
+          ['Prépare ton équipement', 'Choisis parmi 15 types d’équipement, des canons aux modules d’esquive, et améliore-les jusqu’au niveau 5.'],
+          ['Vole avec un ami', 'En partie rapide, joue en coopération locale avec un ami et couvre ses arrières.']
+        ],
+        shots: ['27 missions, 7 chasseurs et 6 pilotes', 'Esquive des tirs ennemis et enchaînement des attaques', 'Armes spéciales\xa0: frappes orbitales, impulsions électromagnétiques et missiles', 'Combat contre un cuirassé géant', 'Choix du chasseur et du pilote', '15 types d’équipement avec 5 niveaux d’amélioration', 'Carte des 27 missions sur 3 fronts', 'Coopération à deux au clavier ou à la manette']
       }
     }
   },
@@ -405,33 +411,36 @@ const GAMES = [
         lead: '해변에서 화산까지, 갈림길마다 원하는 길을 골라 나만의 코스를 달려 보세요.',
         featuresTitle: '레이스 가이드',
         features: [
-          ['갈림길이 만드는 16개 코스', '15개 지역을 지나는 투어에서 경로를 바꿔 가며 다섯 곳의 목적지를 모두 찾아보세요.'],
+          ['갈림길이 만드는 16개 코스', '갈림길에서 다른 길을 택해 보세요. 15개 지역에 걸쳐 다섯 곳의 목적지가 기다립니다.'],
           ['서킷마다 다른 풍경', '호숫가에서 한밤의 항구까지, 시간과 날씨에 따라 달라지는 다섯 서킷을 달려 보세요.'],
           ['내 손으로 꾸미는 차', '니트로 특성이 다른 차 8대 중 한 대를 골라 색상부터 휠, 윙까지 바꿔 보세요.'],
           ['내게 맞는 시점', '차를 내려다보거나 보닛 너머를 바라보세요. 세 가지 시점과 가로·세로 화면을 지원해요.']
-        ]
+        ],
+        shots: ['투어 코스 16개와 서킷 5개, 차량 8종', '해변에서 화산까지 이어지는 갈림길', '알프스에서 한밤의 항구까지 서킷 선택', '코너에서 드리프트 후 부스트 사용', '차량 8종 중 한 대 선택', '차체 색상과 휠, 리어 윙 꾸미기', '노을 진 다리에서 장애물을 피하며 달리는 장면', '가로·세로 화면과 카메라 시점 선택']
       },
       en: {
         tagline: 'Arcade racing into the sunset',
         lead: 'From the beach to the volcano, pick a direction at each fork and carve out your own route.',
         featuresTitle: 'Race guide',
         features: [
-          ['16 routes to explore', 'Take a different turn on each tour through 15 regions and discover all 5 destinations.'],
+          ['16 routes to explore', 'Take different routes through 15 regions to discover all 5 destinations.'],
           ['5 distinct circuits', 'Race along a lakeshore or through a harbor at midnight. See how the weather and light change each track.'],
           ['Make it yours', 'Choose from 8 cars, each with its own nitro boost. Customize the paint, wheels and wing.'],
           ['Choose your view', 'Look down on your car or out over the hood. Switch between 3 camera views and play in portrait or landscape.']
-        ]
+        ],
+        shots: ['16 tour routes, 5 circuits and 8 cars', 'Branching routes from the beach to the volcano', 'Circuit selection from the Alps to a harbor at midnight', 'Drifting through a corner and boosting out of it', 'Choosing one of 8 cars', 'Custom paint, wheels and rear wing', 'Dodging obstacles on a bridge at sunset', 'Camera views and controls in portrait and landscape']
       },
       ja: {
         tagline: '夕日を追いかけるアーケードレース',
         lead: '海辺から火山まで、分かれ道で行き先を選んで自分だけのコースを走ろう。',
         featuresTitle: 'レースガイド',
         features: [
-          ['分かれ道で選ぶ16ルート', '15のエリアを巡るツアーで、道を変えながら5つのゴールを目指そう。'],
+          ['分かれ道で選ぶ16ルート', '分かれ道で違うルートを選び、15のエリアを巡って5つのゴールをすべて見つけよう。'],
           ['表情を変える5つのサーキット', '湖畔から真夜中の港まで、時間や天候で変わる景色の中を駆け抜けよう。'],
           ['自分だけの一台', 'ニトロの特性が異なる8台から愛車を選び、ボディカラーやホイール、ウイングをカスタマイズ。'],
           ['好きな視点で走ろう', '見下ろしやボンネット視点など3つの視点が選べます。縦画面でも横画面でも遊べます。']
-        ]
+        ],
+        shots: ['ツアーの16ルート、5つのサーキット、8台の車', '海辺から火山まで続く分かれ道', 'アルプスから真夜中の港までのサーキット選択', 'ドリフトでコーナーを抜けてブーストで加速', '8台から愛車を選ぶ画面', 'ボディカラー、ホイール、リアウイングのカスタマイズ', '夕暮れの橋で障害物をかわすレース', '縦画面と横画面の操作方法とカメラ視点']
       },
       es: {
         tagline: 'Carreras arcade al atardecer',
@@ -442,29 +451,32 @@ const GAMES = [
           ['5 circuitos diferentes', 'Corre junto al lago o por el puerto a medianoche. Descubre cómo cambian los circuitos con la luz y el clima.'],
           ['Tu coche, a tu gusto', 'Elige entre 8 coches con distintos tipos de nitro. Personaliza la pintura, las llantas y el alerón.'],
           ['Elige tu vista', 'Prueba las 3 cámaras, desde la vista elevada hasta la del capó. Juega en vertical o en horizontal.']
-        ]
+        ],
+        shots: ['16 rutas, 5 circuitos y 8 coches', 'Desvíos entre la playa y el volcán', 'Selección de circuitos desde los Alpes hasta el puerto a medianoche', 'Derrape en la curva y aceleración con nitro a la salida', 'Selección entre 8 coches', 'Personalización de la pintura, las llantas y el alerón trasero', 'Carrera con obstáculos en un puente al atardecer', 'Cámaras y controles en vertical y horizontal']
       },
       pt: {
         tagline: 'Corrida arcade rumo ao pôr do sol',
         lead: 'Da praia ao vulcão, escolha um caminho em cada bifurcação e trace a sua própria rota.',
         featuresTitle: 'Guia de corrida',
         features: [
-          ['16 rotas para explorar', 'Mude de direção a cada tour por 15 regiões e descubra os 5 destinos.'],
+          ['16 rotas para explorar', 'Experimente novos caminhos a cada bifurcação para explorar 15 regiões e chegar aos 5 destinos.'],
           ['5 circuitos diferentes', 'Corra à beira do lago ou pelo porto à meia-noite. Veja como a luz e o clima mudam cada pista.'],
-          ['Um carro com a sua cara', 'Escolha entre 8 carros com nitros diferentes. Personalize a pintura, as rodas e o aerofólio.'],
+          ['Um carro com a sua cara', 'Cada um dos 8 carros responde de um jeito ao nitro. Personalize a pintura, as rodas e o aerofólio.'],
           ['Escolha sua câmera', 'São 3 câmeras, da vista do alto à do capô. Jogue na vertical ou na horizontal.']
-        ]
+        ],
+        shots: ['16 rotas, 5 circuitos e 8 carros', 'Bifurcações entre a praia e o vulcão', 'Seleção de circuitos dos Alpes ao porto à meia-noite', 'Derrapagem na curva e impulso na saída', 'Escolha entre 8 carros', 'Personalização da pintura, das rodas e do aerofólio traseiro', 'Desvio de obstáculos na ponte ao pôr do sol', 'Câmeras e controles na vertical e na horizontal']
       },
       fr: {
         tagline: 'Course arcade vers le soleil couchant',
         lead: 'De la plage au volcan, choisis ta direction à chaque embranchement et trace ta propre route.',
         featuresTitle: 'Guide de course',
         features: [
-          ['16 itinéraires à explorer', 'Change de route à chaque voyage à travers 15 régions et découvre les 5 destinations.'],
-          ['5 circuits différents', 'Roule au bord d’un lac ou dans un port à minuit. Vois comment la météo et la lumière changent chaque piste.'],
-          ['Une voiture à ton goût', 'Choisis parmi 8 voitures, chacune avec sa nitro. Personnalise la peinture, les jantes et l’aileron.'],
-          ['Choisis ta vue', 'Choisis parmi 3 caméras, de la vue d’en haut à celle du capot. Joue en portrait ou en paysage.']
-        ]
+          ['16 itinéraires à explorer', 'Varie tes itinéraires pour explorer les 15 régions et atteindre les 5 destinations.'],
+          ['5 circuits différents', 'Roule au bord d’un lac ou dans un port à minuit. Chaque piste change au gré de la météo et de la lumière.'],
+          ['Une voiture à ton goût', 'Les 8 voitures réagissent différemment quand tu actives la nitro. Personnalise la peinture, les jantes et l’aileron.'],
+          ['Choisis ta vue', 'Trois angles de vue sont disponibles, dont la vue aérienne et la vue capot. Joue en portrait ou en paysage.']
+        ],
+        shots: ['16 itinéraires, 5 circuits et 8 voitures', 'Embranchements entre la plage et le volcan', 'Choix du circuit, des Alpes au port à minuit', 'Dérapage dans le virage et accélération à la sortie', 'Choix parmi 8 voitures', 'Personnalisation de la peinture, des jantes et de l’aileron arrière', 'Obstacles à éviter sur un pont au soleil couchant', 'Vues et commandes en mode portrait et paysage']
       }
     }
   },
@@ -480,7 +492,7 @@ const GAMES = [
     screenshotCount: 8,
     i18n: {
       ko: {
-        webLabel: '웹 버전',
+        webLabel: '웹에서 플레이',
         tagline: '다양한 미니게임으로 즐기는 두뇌 트레이닝',
         lead: '오늘은 기억력을 시험해 볼까요, 순발력을 발휘해 볼까요? 매일 바뀌는 추천 게임으로 가볍게 한 판 시작해 보세요.',
         featuresTitle: '두뇌 미션 즐기기',
@@ -503,7 +515,7 @@ const GAMES = [
           ['Play at your pace', 'Start on Easy and turn up the difficulty when you’re ready. See if you can beat your personal best.'],
           ['Share a screen', 'Gather friends or family around one screen. In group mode, everyone can work together without keeping score.']
         ],
-        shots: ['Daily workout and game selection', 'Spot the Difference: five changes at the café', 'Penguin Slide', 'Number Pop', 'Rail Link', 'Stars and challenges in the brain notes', 'Pixel Reveal in group mode', 'More games']
+        shots: ['Daily workout and game selection', 'Spot the Difference: five differences at the café', 'Penguin Slide', 'Number Pop', 'Rail Link', 'Stars and challenges in Brain notes', 'Pixel Reveal in group mode', 'More games']
       },
       ja: {
         webLabel: 'Web版で遊ぶ',
@@ -519,23 +531,23 @@ const GAMES = [
         shots: ['今日の脳トレとゲーム選択画面', '間違い探し：カフェで違いを5つ探そう', 'ペンギンスライド', '数字バルーン', '線路つなぎ', '脳ノートの星とチャレンジ', 'みんなで遊ぶモザイククイズ', 'ほかにもたくさんのゲーム']
       },
       es: {
-        webLabel: 'Jugar online',
+        webLabel: 'Jugar en línea',
         tagline: 'Minijuegos variados para ejercitar la mente',
         lead: '¿Hoy te apetece poner a prueba tu memoria o tu rapidez mental? Aprovecha una pausa para probar el juego recomendado del día.',
-        featuresTitle: 'Cómo jugar',
+        featuresTitle: 'Formas de jugar',
         features: [
           ['Cada vez más juegos', 'Elige entre juegos de números, imágenes y palabras. Seguimos añadiendo nuevos retos.'],
           ['Memoria y atención', 'Ejercita la memoria al recordar lo que viste en un instante y concéntrate en los pequeños detalles.'],
           ['Avanza a tu ritmo', 'Empieza por el nivel fácil. Cuando te sientas a gusto, sube la dificultad e intenta superar tu récord.'],
           ['Una pantalla para todos', 'Comparte la pantalla con tu familia o tus amigos. En grupo podéis buscar la respuesta sin contar puntos.']
         ],
-        shots: ['Reto diario y selección de juegos', 'Busca diferencias: cinco cambios en la cafetería', 'Pingüino veloz', 'Globos en orden', 'Conecta vías', 'Estrellas y desafíos en Mis notas', 'Imagen oculta en modo de grupo', 'Más juegos']
+        shots: ['Reto diario y selección de juegos', 'Busca diferencias: cinco diferencias en la cafetería', 'Pingüino veloz', 'Globos en orden', 'Conecta vías', 'Estrellas y desafíos en Mis notas', 'Imagen oculta en modo de grupo', 'Más juegos']
       },
       pt: {
         webLabel: 'Jogar online',
         tagline: 'Minijogos variados para exercitar a mente',
         lead: 'Que tal testar sua memória ou sua rapidez de raciocínio? Aproveite uma pausa para experimentar o jogo recomendado do dia.',
-        featuresTitle: 'Como jogar',
+        featuresTitle: 'Jeitos de jogar',
         features: [
           ['Cada vez mais jogos', 'Escolha entre jogos com números, imagens e palavras. Sempre chegam novos desafios.'],
           ['Memória e atenção', 'Exercite a memória ao lembrar o que viu num instante e preste atenção aos pequenos detalhes.'],
@@ -548,14 +560,14 @@ const GAMES = [
         webLabel: 'Jouer en ligne',
         tagline: 'Des mini-jeux variés pour exercer ton esprit',
         lead: 'Envie de tester ta mémoire ou ta vivacité d’esprit ? Profite d’une pause pour essayer le jeu recommandé du jour.',
-        featuresTitle: 'Comment jouer',
+        featuresTitle: 'Façons de jouer',
         features: [
           ['Toujours plus de jeux', 'Choisis parmi des jeux de nombres, d’images et de mots. De nouveaux défis arrivent régulièrement.'],
-          ['Mémoire et attention', 'Exerce ta mémoire en retrouvant ce que tu as vu un instant et repère les petits détails.'],
+          ['Mémoire et attention', 'Mémorise une image en un coup d’œil et repère les petites différences.'],
           ['À ton rythme', 'Commence par le niveau facile. Une fois à l’aise, augmente la difficulté et essaie de battre ton record.'],
-          ['Un écran pour tous', 'Réunis ta famille ou tes amis autour d’un écran. En mode groupe, cherchez la réponse ensemble sans compter les points.']
+          ['Un écran pour tous', 'Réunis ta famille ou tes amis autour d’un écran. En groupe, tout le monde cherche la réponse sans compter les points.']
         ],
-        shots: ['Défi du jour et choix des jeux', 'Jeu des différences : cinq changements au café', 'Glisse pingouin', 'Ballons en ordre', 'Relie les rails', 'Étoiles et défis dans le Carnet', 'Image mystère en mode groupe', 'Plus de jeux']
+        shots: ['Défi du jour et choix des jeux', 'Jeu des différences : cinq différences au café', 'Glisse pingouin', 'Ballons en ordre', 'Relie les rails', 'Étoiles et défis dans le Carnet', 'Image mystère en mode groupe', 'Plus de jeux']
       }
     }
   },
@@ -615,7 +627,7 @@ const GAMES = [
           ['Ocho misiones', 'Defiende los puentes gemelos y abre paso a un camión de suministros por el bosque.'],
           ['Cinco tanques', 'Escóndete entre los árboles con Sparrow o derriba muros de ladrillo con Condor.'],
           ['14 cañones', 'Congela un río para cruzarlo o haz rebotar un proyectil contra el acero para alcanzar a un enemigo oculto.'],
-          ['El Mamut de Hierro', 'Esquiva sus disparos y contraataca. Tras el cañón te espera la última fortaleza, el Nido Negro.']
+          ['El Mamut de Hierro', 'Esquiva sus disparos y contraataca. Más allá de la Garganta Roja te espera la última fortaleza, el Nido Negro.']
         ],
         shots: ['Pantalla de inicio', 'Defensa de los puentes', 'Escolta del convoy', 'Batalla contra el Mamut de Hierro', 'Selección de tanque', 'Selección de cañón', 'Garganta Roja', 'Asalto al Nido Negro']
       },
@@ -627,19 +639,19 @@ const GAMES = [
           ['Oito missões', 'Defenda as pontes gêmeas e abra caminho para um caminhão de suprimentos na floresta.'],
           ['Cinco tanques', 'Use o Sparrow para se esconder entre as árvores ou o Condor para derrubar paredes de tijolos.'],
           ['14 canhões', 'Congele um rio para atravessá-lo ou faça um tiro ricochetear no aço para acertar um tanque escondido.'],
-          ['O Mamute de Ferro', 'Desvie dos disparos do gigante e revide. Depois do cânion fica a última fortaleza, o Ninho Negro.']
+          ['O Mamute de Ferro', 'Desvie dos disparos do gigante e revide. Depois do Desfiladeiro Vermelho fica a última fortaleza, o Ninho Negro.']
         ],
         shots: ['Tela inicial', 'Defesa das pontes', 'Escolta do comboio', 'Batalha contra o Mamute de Ferro', 'Escolha do tanque', 'Escolha do canhão', 'Desfiladeiro Vermelho', 'Ataque ao Ninho Negro']
       },
       fr: {
-        tagline: 'Défendez votre base dans des combats de chars en 3D',
-        lead: 'Les chars ennemis traversent le pont. Allez-vous tenir la position ou percer un mur pour les prendre de flanc ? Choisissez votre char et votre canon, puis frayez-vous un chemin.',
+        tagline: 'Défends ta base dans des combats de chars en 3D',
+        lead: 'Les chars ennemis traversent le pont. Vas-tu tenir la position ou percer un mur pour les prendre de flanc ? Choisis ton char et ton canon, puis fraie-toi un chemin.',
         featuresTitle: 'Avant le départ',
         features: [
-          ['Huit missions', 'Défendez les ponts jumeaux puis ouvrez la voie à un camion de ravitaillement en forêt.'],
-          ['Cinq chars', 'Cachez le Sparrow entre les arbres ou foncez dans un mur de briques avec le Condor.'],
-          ['14 canons', 'Gelez une rivière pour la traverser ou faites ricocher un obus sur l’acier pour toucher un ennemi à couvert.'],
-          ['Le Mammouth de fer', 'Évitez les tirs du géant et ripostez. Au-delà du canyon se dresse la dernière forteresse, le Nid noir.']
+          ['Huit missions', 'Défends les ponts jumeaux puis ouvre la voie à un camion de ravitaillement en forêt.'],
+          ['Cinq chars', 'Cache le Sparrow entre les arbres ou défonce un mur de briques avec le Condor.'],
+          ['14 canons', 'Gèle une rivière pour la traverser ou fais ricocher un obus sur l’acier pour toucher un ennemi à couvert.'],
+          ['Le Mammouth de fer', 'Évite les tirs du géant et riposte. Au-delà du canyon se dresse la dernière forteresse, le Nid noir.']
         ],
         shots: ['Écran titre', 'Défense des ponts', 'Escorte du convoi', 'Combat contre le Mammouth de fer', 'Choix du char', 'Choix du canon', 'Gorge rouge', 'Assaut du Nid noir']
       }
@@ -662,20 +674,20 @@ const GAMES = [
 ];
 
 const UI = {
-  ko: { playAlt: '다운로드하기 Google Play', playSoon: 'Google Play 준비 중', shots: '스크린샷' },
-  en: { playAlt: 'Get it on Google Play', playSoon: 'Coming to Google Play', shots: 'Screenshots' },
-  ja: { playAlt: 'Google Play で手に入れよう', playSoon: 'Google Play 準備中', shots: 'スクリーンショット' },
-  es: { playAlt: 'Disponible en Google Play', playSoon: 'Próximamente en Google Play', shots: 'Capturas' },
-  pt: { badge: 'pt-br', playAlt: 'Disponível no Google Play', playSoon: 'Em breve no Google Play', shots: 'Capturas de tela' },
-  fr: { playAlt: 'Disponible sur Google Play', playSoon: 'Bientôt sur Google Play', shots: 'Captures d’écran' }
+  ko: { sections: { game: '게임', gamebook: '게임북', app: '앱' }, playAlt: 'Google Play에서 다운로드', playSoon: 'Google Play 준비 중', shots: '스크린샷' },
+  en: { sections: { game: 'Games', gamebook: 'Gamebooks', app: 'Apps' }, playAlt: 'Get it on Google Play', playSoon: 'Coming to Google Play', shots: 'Screenshots' },
+  ja: { sections: { game: 'ゲーム', gamebook: 'ゲームブック', app: 'アプリ' }, playAlt: 'Google Play で手に入れよう', playSoon: 'Google Play 準備中', shots: 'スクリーンショット' },
+  es: { sections: { game: 'Juegos', gamebook: 'Librojuegos', app: 'Aplicaciones' }, playAlt: 'Disponible en Google Play', playSoon: 'Próximamente en Google Play', shots: 'Capturas' },
+  pt: { badge: 'pt-br', sections: { game: 'Jogos', gamebook: 'Livros-jogo', app: 'Aplicativos' }, playAlt: 'Disponível no Google Play', playSoon: 'Em breve no Google Play', shots: 'Capturas de tela' },
+  fr: { sections: { game: 'Jeux', gamebook: 'Livres-jeux', app: 'Applications' }, playAlt: 'Disponible sur Google Play', playSoon: 'Bientôt sur Google Play', shots: 'Captures d’écran' }
 };
 
 const CONTROLS = {
-  ko: ['웹 체험판', '이전 사진', '다음 사진', '닫기', '확대', '축소'],
+  ko: ['웹 체험판', '이전 스크린샷', '다음 스크린샷', '닫기', '확대', '축소'],
   en: ['Play demo', 'Previous screenshot', 'Next screenshot', 'Close', 'Zoom in', 'Zoom out'],
   ja: ['体験版を遊ぶ', '前の画像', '次の画像', '閉じる', '拡大', '縮小'],
-  es: ['Jugar demo', 'Captura anterior', 'Captura siguiente', 'Cerrar', 'Ampliar', 'Reducir'],
-  pt: ['Jogar demo', 'Captura anterior', 'Próxima captura', 'Fechar', 'Ampliar', 'Reduzir'],
+  es: ['Probar la demo', 'Captura anterior', 'Captura siguiente', 'Cerrar', 'Ampliar', 'Reducir'],
+  pt: ['Jogar a demo', 'Captura anterior', 'Próxima captura', 'Fechar', 'Ampliar', 'Reduzir'],
   fr: ['Essayer la démo', 'Capture précédente', 'Capture suivante', 'Fermer', 'Agrandir', 'Réduire']
 };
 const GAMEBOOKS = [
@@ -685,12 +697,13 @@ const GAMEBOOKS = [
     assetDir: './gamebook-hell/assets',
     assetLangs: ['ko'],
     webPath: './gamebook-hell/play/',
+    webLang: 'ko',
     webOnly: true,
     screenshotCount: 8,
     i18n: {
       ko: {
         name: '지옥섬 대탈출',
-        webLabel: '웹 버전 보기',
+        webLabel: '게임북 열기',
         tagline: '책장을 넘나들며 탈옥하는 90년대 게임북',
         notice: ['제작 중인 작품입니다', '지금 웹에서 볼 수 있지만 그림과 내용은 계속 바뀔 수 있습니다.'],
         lead: '누명을 쓰고 감옥에 갇힌 이사무. 폭동의 밤에 뛰쳐나갈지, 그대로 머무를지는 당신이 정합니다. 90년대 게임북을 원작 그대로 읽거나, 새로 이어 쓴 이야기를 움직이는 만화와 종이 인형극으로 즐겨 보세요.',
@@ -704,17 +717,17 @@ const GAMEBOOKS = [
       },
       en: {
         name: 'Escape from Hell Island',
-        webLabel: 'View on the web',
-        tagline: 'A 1990s gamebook about breaking out of prison',
-        notice: ['Work in progress, in Korean only', 'You can already view it on the web, but the art and story may still change.'],
-        lead: 'Isamu has been framed and locked up. When a riot breaks out, you decide whether he runs or stays. Read the 1990s gamebook as it was, or follow a new, longer story as a moving comic or a paper puppet show.',
+        webLabel: 'Read in Korean',
+        tagline: 'A prison escape gamebook from the 1990s',
+        notice: ['Available only in Korean', 'This gamebook is still in development. The artwork and story may change.'],
+        lead: 'Isamu has been framed and locked up. When a riot breaks out, you decide whether he runs or stays. Read the original 1990s gamebook or explore an expanded story as a motion comic or a paper puppet show.',
         featuresTitle: 'Three ways to escape',
         features: [
-          ['Original', 'Make a choice and turn to the page it gives you. Switch between the redrawn art and the original.'],
-          ['Interactive', 'Play the new story through moving comic panels and minigames. A wrong choice never ends it, and there are seven endings.'],
-          ['Paper puppet show', 'See the same story on a paper stage, and move the jointed puppets by hand.']
+          ['Original', 'Each choice takes you to a new page. Switch between the original illustrations and the new artwork.'],
+          ['Interactive', 'Follow the animated panels, play minigames and discover seven endings. Even a wrong turn lets the story continue.'],
+          ['Paper puppet show', 'Move the jointed puppets to act out the expanded story on a paper stage.']
         ],
-        shots: ['Choosing one of three modes', 'Original: at the wall in the rain', 'Interactive: a riot in the cells', 'Interactive: choosing to run or stay', 'Interactive: calling Alice', 'Paper puppet show: prisoners with the stolen keys', 'Paper puppet show: Isamu caught at the dock', 'Paper puppet show: a choice at the cell door']
+        shots: ['Three modes on the start screen', 'Original: at the wall in the rain', 'Interactive: a riot in the cells', 'Interactive: choosing to run or stay', 'Interactive: calling Alice', 'Paper puppet show: prisoners with the stolen keys', 'Paper puppet show: Isamu caught at the dock', 'Paper puppet show: a choice at the cell door']
       }
     }
   }
@@ -784,7 +797,7 @@ function renderTabs() {
   const host = document.getElementById('game-tabs');
   const hadFocus = host.contains(document.activeElement);
   const previous = host.querySelector('[aria-selected="true"]')?.getBoundingClientRect();
-  host.setAttribute('aria-label', { game: 'Games', gamebook: 'Gamebooks', app: 'Apps' }[state.section]);
+  host.setAttribute('aria-label', UI[state.shown].sections[state.section]);
   host.innerHTML = state.catalog.map(function (item) {
     const selected = item === state.item;
     const t = item.i18n[state.lang] || item.i18n.en;
@@ -840,7 +853,7 @@ function productHero(item, lang, assetLang) {
     ? '<a class="play-badge" href="' + esc(item.playUrl) + '" target="_blank" rel="noopener"><span><img src="' + esc(badgeUrl) + '" alt="' + esc(ui.playAlt) + '"></span></a>'
     : '<span class="btn btn-disabled">' + esc(ui.playSoon) + '</span>';
   const action = item.webPath
-    ? gameLink(item.webPath, lang, (item.webOnly
+    ? gameLink(item.webPath, item.webLang || lang, (item.webOnly
         ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2.5-2-6-2.5-10-2v14c4-.5 7.5 0 10 2 2.5-2 6-2.5 10-2V4c-4-.5-7.5 0-10 2Zm0 0v14"/></svg>'
         : '<svg viewBox="0 0 26 24" aria-hidden="true"><path d="M7 5h12c3 0 4 3 5 10 .7 5-2.5 6-5 3l-2.2-2.5H9.2L7 18c-2.5 3-5.7 2-5-3C3 8 4 5 7 5Z"/><path d="M6 10.5h5M8.5 8v5M16 11.8h.1M19 9h.1" /></svg>') + esc(t.webLabel || CONTROLS[lang][0]))
     : '';
@@ -874,6 +887,7 @@ function render() {
   const select = document.getElementById('language');
   Array.from(select.options).forEach(function (option) { option.hidden = option.disabled = !item.i18n[option.value]; });
   select.value = lang;
+  select.setAttribute('aria-label', studioLanguage.selectorLabel[lang]);
   const controls = CONTROLS[lang];
   renderTabs();
 

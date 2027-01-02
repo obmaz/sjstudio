@@ -26,7 +26,7 @@ function catalog() {
   };
   const context = runInNewContext([
     read('commuzip/info.js'), inline,
-    '({ GAMES, GAMEBOOKS, APPS, CATALOGS, linkFor, location, restorePage, renderTabs, get state() { return state; } })',
+    '({ GAMES, GAMEBOOKS, APPS, CATALOGS, productHero, linkFor, location, restorePage, renderTabs, get state() { return state; } })',
   ].join('\n'), browser);
   return { context, tabs };
 }
@@ -41,6 +41,29 @@ test('all game, gamebook and app tabs have unique IDs, local icons and English f
     assert.ok(item.i18n.en, item.id);
     assert.ok(item.icon && statSync(new URL(item.icon, root)).isFile(), item.id);
   }
+});
+
+test('every localized gallery describes each screenshot in order', () => {
+  const { context } = catalog();
+  for (const item of Object.values(context.CATALOGS).flat()) {
+    const count = item.screenshotCount || item.screenshots?.length;
+    if (!count) continue;
+    for (const [lang, copy] of Object.entries(item.i18n)) {
+      const label = item.id + ' ' + lang;
+      assert.equal(copy.shots?.length, count, label);
+      for (const description of copy.shots) assert.ok(description.trim(), label);
+    }
+  }
+});
+
+test('English launch links distinguish the Korean-only gamebook from localized games', () => {
+  const { context } = catalog();
+  const book = context.GAMEBOOKS.find(item => item.id === 'gamebook-hell');
+  const hero = context.productHero(book, 'en', 'ko');
+  assert.ok(hero.includes('href="./gamebook-hell/play/?lang=ko"'));
+  assert.match(hero, /in Korean/);
+  const game = context.GAMES.find(item => item.id === 'area26');
+  assert.ok(context.productHero(game, 'en', 'en').includes('href="./area26/?lang=en"'));
 });
 
 test('new games, gamebooks and apps use the shared tab markup even with fewer translations', () => {

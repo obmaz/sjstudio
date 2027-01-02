@@ -44,8 +44,8 @@ for (const [game, path, base, title] of [
     .replace('</head>', '<link rel="stylesheet" href="./player.css?v=6">\n</head>');
   await writeFile(join(dir, 'index.html'), `${shell}</header>
 <main><iframe id="player"${game === 'possiblemission' ? ' data-expandable' : ''} title="${title}" allow="autoplay; gamepad; fullscreen"></iframe></main>
-<script src="./language.js?v=5"></script>
-<script src="./player.js?v=6"></script>
+<script src="./language.js?v=7"></script>
+<script src="./player.js?v=7"></script>
 </body>
 </html>
 `);

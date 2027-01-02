@@ -12,12 +12,12 @@ const requested = studioLanguage.resolve(locales);
 entry.searchParams.set('lang', requested);
 
 const restartWarning = {
-  ko: '언어를 바꾸면 이번 판이 처음부터 다시 시작돼요. 언어를 바꿀까요?',
-  en: 'Changing the language will restart this round. Change language?',
+  ko: '언어를 바꾸면 이번 판을 처음부터 다시 시작해야 해요. 언어를 바꿀까요?',
+  en: 'If you switch languages, you’ll lose your progress in this round. Switch languages?',
   ja: '言語を変更すると、今回のプレイは最初からやり直しになります。変更しますか？',
-  es: 'Si cambias el idioma, esta partida volverá a empezar. ¿Cambiar el idioma?',
-  pt: 'Mudar o idioma vai reiniciar esta partida. Quer mudar o idioma?',
-  fr: 'Changer de langue relancera cette partie depuis le début. Changer de langue ?'
+  es: 'Si cambias de idioma, perderás el progreso de esta partida. ¿Quieres continuar?',
+  pt: 'Se mudar o idioma, você perderá o progresso desta partida. Quer continuar?',
+  fr: 'Si tu changes de langue, tu perdras ta progression dans cette partie. Continuer ?'
 };
 
 function roundInProgress(doc) {
@@ -29,6 +29,7 @@ function roundInProgress(doc) {
 
 function updateHeader(lang) {
   language.value = lang;
+  language.setAttribute('aria-label', studioLanguage.selectorLabel[lang]);
   document.documentElement.lang = lang;
   const home = './?game=' + product + '&lang=' + lang;
   document.getElementById('studio-link').href = home;

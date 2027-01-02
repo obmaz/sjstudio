@@ -33,7 +33,7 @@
 
 ## 언어와 웹 게임
 
-- `language.js`는 URL의 `lang`, 방문 기록의 언어, 브라우저에 저장된 선택, 브라우저 선호 언어, 지역 코드, 영어 순으로 확인합니다. 직접 선택한 언어만 저장합니다. 커뮤집은 한국어와 영어를 지원하며 게임으로 돌아가면 원래 언어를 유지합니다.
+- `language.js`는 URL의 `lang`, 방문 기록의 언어, 브라우저에 저장된 선택, 브라우저 선호 언어, 지역 코드, 영어 순으로 확인합니다. 직접 선택한 언어만 저장합니다. 커뮤집과 지옥섬 대탈출의 소개는 한국어와 영어로 제공합니다. 다른 언어에서 넘어오면 영어 소개를 표시하고, 게임 탭으로 돌아가면 원래 언어를 유지합니다.
 - `assets/privacy.js`의 `setupPolicy`에 다국어 방침의 언어별 제목을 전달합니다. 커뮤집의 한국어 방침은 앱이 읽는 `main` 구조를 유지합니다.
 - 웹 게임의 공통 헤더와 게임 주소는 `player.js`에서 동기화합니다. Possible Mission과 OverRun '26은 플레이 중 언어를 변경하면 재시작 여부를 묻습니다. Area26은 현재 게임을 유지합니다.
 - 상단 로고는 SJRPG와 OverRun '26의 인트로에서 가져온 인라인 SVG입니다. Google Play 배지는 오른쪽에 두고 웹 게임이 있는 제품만 왼쪽에 실행 버튼을 표시합니다.
@@ -46,9 +46,9 @@
 ## 지옥섬 대탈출
 
 - [gamebook_hell](https://github.com/obmaz/gamebook_hell) 저장소의 소개 페이지 초안입니다. 웹 버전 버튼은 이 사이트에 넣은 `gamebook-hell/play/`로 연결됩니다. 게임북을 고친 뒤에는 게임북 저장소에서 `node tools/site.mjs --site=../sjstudio`를 실행해 이 폴더를 갱신합니다.
-- `webOnly: true`인 제품은 Google Play 자리 없이 웹 버전 버튼만 표시합니다. 소개는 한국어와 영어로 제공합니다.
+- `webOnly: true`인 제품은 Google Play 자리 없이 웹 버전 버튼만 표시합니다. 게임북 본편은 한국어 전용이므로 `webLang: 'ko'`로 실행 언어를 고정합니다. 본편에 번역을 추가할 때는 실행 언어와 소개 문구를 함께 갱신합니다.
 - 배너는 게임북의 `images/ui/home-w.webp`와 `logo.webp`를 합친 그림입니다. 아이콘과 방식별 그림도 `images/ui/`에서 가져왔습니다. 스크린샷 8장은 웹 버전을 직접 찍은 것이므로 그림이 바뀌면 다시 찍습니다.
-- 작품이 완성되면 `index.html`의 `gamebook-hell` 항목에서 제작 중 안내(`notice`)를 지웁니다.
+- 작품이 완성되면 `index.html`의 `gamebook-hell` 항목에서 제작 중 문구를 지우고 실제 지원 언어 안내는 유지합니다.
 
 ## Possible Mission
 - `index.html`의 `possiblemission` 항목에서 언어별 소개와 스크린샷 대체 텍스트를 관리합니다. 이 탭은 `possiblemission/theme.css`로 앱과 같은 민트·크림 테마를 사용합니다.

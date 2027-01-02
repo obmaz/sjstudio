@@ -7,32 +7,32 @@ const copy = {
   },
   en: {
     preparing:'Preparing the track…',
-    keys:'← → Steer · ↓ Brake · Space Drift · Shift Nitro', touch:'Auto acceleration · Steer on the left · Brake on the right',
-    finish:'FINISH!', timeout:"TIME’S UP", retry:'Race again', home:'About the game', time:'Race time',
+    keys:'← → Steer · ↓ Brake · Space Drift · Shift Nitro', touch:'Automatic acceleration · Steer with the left stick · Brake with the right pedal',
+    finish:'Race complete!', timeout:'Time’s up!', retry:'Race again', home:'About the game', time:'Race time',
     error:'Unable to load', help:'Check your connection and WebGL 2 support.', reload:'Try again'
   },
   ja: {
     preparing:'コース準備中…',
-    keys:'矢印キーで運転 · Space でドリフト · Shift でニトロ', touch:'自動加速 · 左スティックで操作 · 右ペダルでブレーキ',
+    keys:'← → ハンドル操作 · ↓ ブレーキ · Space ドリフト · Shift ニトロ', touch:'自動加速 · 左のスティックでハンドル操作 · 右のペダルでブレーキ',
     finish:'完走！', timeout:'タイムアップ', retry:'もう一度走る', home:'ゲーム紹介', time:'走行タイム',
     error:'読み込み失敗', help:'接続とブラウザの WebGL 2 対応をご確認ください。', reload:'再試行'
   },
   es: {
     preparing:'Preparando la pista…',
-    keys:'Flechas para conducir · Espacio para derrapar · Mayús para nitro', touch:'Aceleración automática · Gira a la izquierda y frena a la derecha',
-    finish:'¡META!', timeout:'Fin del tiempo', retry:'Volver a correr', home:'Ver el juego', time:'Tiempo',
+    keys:'← → Girar · ↓ Frenar · Espacio para derrapar · Mayús para nitro', touch:'Aceleración automática · Joystick izquierdo para girar · Pedal derecho para frenar',
+    finish:'¡Carrera completada!', timeout:'Se acabó el tiempo', retry:'Volver a correr', home:'Sobre el juego', time:'Tiempo de carrera',
     error:'Error de carga', help:'Comprueba la conexión y la compatibilidad con WebGL 2.', reload:'Reintentar'
   },
   pt: {
     preparing:'Preparando a pista…',
-    keys:'Setas para dirigir · Espaço para derrapar · Shift para nitro', touch:'Aceleração automática · Direção à esquerda · Freio à direita',
-    finish:'CHEGADA!', timeout:'Tempo esgotado', retry:'Correr de novo', home:'Ver o jogo', time:'Tempo',
+    keys:'← → Virar · ↓ Frear · Espaço para derrapar · Shift para nitro', touch:'Aceleração automática · Controle à esquerda para virar · Pedal à direita para frear',
+    finish:'Corrida concluída!', timeout:'Tempo esgotado', retry:'Correr de novo', home:'Sobre o jogo', time:'Tempo de corrida',
     error:'Erro ao carregar', help:'Verifique a conexão e a compatibilidade com WebGL 2.', reload:'Tentar de novo'
   },
   fr: {
     preparing:'Préparation du circuit…',
-    keys:'Flèches pour conduire · Espace pour déraper · Maj pour la nitro', touch:'Accélération automatique · Direction à gauche · Frein à droite',
-    finish:'ARRIVÉE !', timeout:'Temps écoulé', retry:'Rejouer', home:'Voir le jeu', time:'Temps',
+    keys:'← → Tourner · ↓ Freiner · Espace pour déraper · Maj pour la nitro', touch:'Accélération automatique · Joystick à gauche pour tourner · Pédale à droite pour freiner',
+    finish:'Course terminée !', timeout:'Temps écoulé', retry:'Recommencer', home:'Fiche du jeu', time:'Temps de course',
     error:'Échec du chargement', help:'Vérifie la connexion et la compatibilité avec WebGL 2.', reload:'Réessayer'
   }
 };
